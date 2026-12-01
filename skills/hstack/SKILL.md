@@ -17,6 +17,7 @@ then do the task.
 
 ## 1. Size
 - **S:** the S card (section 2). When unsure between S and M, pick S.
+- Every size starts with step 0 of the S card: the language guide.
 - **M** (a feature over several files) and **L** (a new subsystem, a migration on shared data, auth,
   money flows): follow `ROUTES.md` next to this file (`~/.config/hstack/skills/hstack/ROUTES.md`).
 - A one-line fix or a question: just do it.
@@ -24,6 +25,11 @@ then do the task.
 ## 2. The S card
 **Budget: about 6 tool calls.** Every call resends the whole conversation, so steps cost more than
 words. Combine them:
+
+0. **Language guide first, always (every size).** Look at the project's files:
+   - `go.mod` or `.go` files → read `languages/go/SKILL.md` (next to this file) before anything else.
+   - `package.json`, `tsconfig*.json`, or `.ts` / `.tsx` files → read `languages/typescript/SKILL.md`.
+   - Both → read both. Neither → skip. This step is required even for a one-function task.
 
 1. **One call to read everything:** `cat README.md src/<file> test/<file>` (and run the tests in the
    same command: `…; bun test 2>&1 | tail -5`). Note the counts.
@@ -62,7 +68,6 @@ For each numeric input, first say what it **is** (a count, an amount, a share, a
 | A date for a user | the user's time zone, not the server's |
 
 ## 4. Triggers (any size)
-- Go code: `languages/go/SKILL.md`. TypeScript code: `languages/typescript/SKILL.md`.
 - A schema change, migration or bulk write: `engineering/data/SKILL.md`.
 - A handler taking input or touching another user's data: `engineering/security/SKILL.md`.
 - A failure you can't explain after one look: `engineering/debug/SKILL.md`.
