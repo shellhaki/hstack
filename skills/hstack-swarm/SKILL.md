@@ -1,6 +1,6 @@
 ---
 name: hstack-swarm
-description: Solo parallel mode. Use for /hstack-swarm when the work splits into independent parts (separate modules, pages, services or files). The running model plans the split, builds shared contracts first, starts parallel copies of itself on the parts (same model, same hstack guides), has an independent reviewer try to break the result, then merges and verifies. For a frontier directing smaller workers, use /hstack-team-swarm.
+description: Split independent parts across parallel copies of this model, then review. Use for /hstack-swarm.
 purpose: Finish large tasks faster on one model, without letting parallel work skip review.
 author: shellhaki
 version: 1.0.0

@@ -1,6 +1,6 @@
 ---
 name: hstack-research
-description: Market and technical research under hstack. Use for /hstack-research or whenever a decision needs evidence first ("should we build X", "who competes with Y", "which library or approach for Z", "what do users pay for"). Workers search and read in parallel and write sourced notes; the frontier reads only the notes and writes one report with a recommendation.
+description: Research a decision from sourced web notes into one report with a recommendation. Use for /hstack-research.
 purpose: Decisions backed by cited evidence, at small-model reading prices.
 author: shellhaki
 version: 0.1.0

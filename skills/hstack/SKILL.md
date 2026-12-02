@@ -1,6 +1,6 @@
 ---
 name: hstack
-description: Engineering superpowers for any model, working on its own. Use for /hstack, and for any real coding task once it's on (features, bugs, refactors, UI, tests). Routes to thinking guides (understand, explore, plan, verify, debug…) and to domain skills (hstack-ui, hstack-motion, hstack-research, hstack-update). For a frontier model directing a smaller worker, use /hstack-team instead.
+description: Senior-engineer guides for the model you're using: understand, plan, verify, debug, Go/TypeScript. Use for /hstack and any real coding task.
 purpose: Make a smaller model work like a strong senior engineer, with no orchestration needed.
 author: shellhaki
 version: 1.3.0

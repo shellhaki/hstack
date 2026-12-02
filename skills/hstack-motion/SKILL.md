@@ -1,6 +1,6 @@
 ---
 name: hstack-motion
-description: Motion-graphics videos under hstack. Use only when the user invokes /hstack-motion to make a promo, launch, teaser, explainer or product video (YouTube, social, landing-page hero) from a prompt or from a codebase. The worker writes a storyboard and script first, picks one of three creative directions drawn from the product's own world, writes a storyboard, builds original scenes in Remotion on a kit of primitives (springs, transitions, voice and sound timed to words), and the frontier reviews stills before anything is rendered in full.
+description: Make a product video in Remotion: direction, storyboard, morph transitions, sound. Use only for /hstack-motion.
 purpose: Launch-quality motion graphics from a small model that look like this product and no other, with no slideshow fades, no robotic voice and no invented claims.
 author: shellhaki
 version: 0.3.0

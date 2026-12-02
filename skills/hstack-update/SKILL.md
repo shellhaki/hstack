@@ -1,6 +1,6 @@
 ---
 name: hstack-update
-description: Update hstack to the latest skills and sub-agents. Use only when the user invokes /hstack-update. Detects every harness hstack is installed in (Claude Code, Muse Code, Codex, Hermes Agent) and whether it came from the hstack CLI or a git clone, fetches the latest, reinstalls each, and reports the skill versions that changed.
+description: Update hstack to the latest skills for every installed agent. Use only for /hstack-update.
 purpose: One command to get the latest hstack everywhere it is installed.
 author: shellhaki
 version: 0.1.0

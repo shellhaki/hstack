@@ -1,6 +1,6 @@
 ---
 name: hstack-team
-description: Senior-engineer orchestration. Use for /hstack-team (turns it on for the session and picks the smaller worker model) and, once it is on, for real implementation work (features, multi-file changes, test suites); skip it for one-line fixes and questions. The frontier writes the brief, a smaller worker plans, builds and tests, and the frontier reviews and corrects.
+description: A frontier model directs a cheaper worker model that builds and tests. Use for /hstack-team.
 purpose: Same results as the frontier model alone at about half the cost (measured 53% cheaper on benchmark 2).
 author: shellhaki
 version: 0.4.0

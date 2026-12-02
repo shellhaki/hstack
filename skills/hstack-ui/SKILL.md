@@ -1,6 +1,6 @@
 ---
 name: hstack-ui
-description: UI work under hstack. Use for /hstack-ui or whenever a task builds, restyles or reviews any interface (landing pages, app screens, dashboards, settings, forms). The worker writes a design system from compiled design principles (learned from nine strong products), builds only from that system and a component library, and the frontier reviews screenshots before anything is accepted.
+description: Build or restyle any interface from a design system and real components, reviewed by screenshot. Use for /hstack-ui and UI work.
 purpose: Production-grade UI from a small model, with no invented styling (no "AI slop").
 author: shellhaki
 version: 0.5.0

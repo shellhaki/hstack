@@ -1,6 +1,6 @@
 ---
 name: hstack-team-swarm
-description: Parallel orchestration. Use for /hstack-team-swarm when hstack-team is active and the work splits into independent parts. The worker plans the split, several workers build the parts in parallel, and an independent reviewer tries to break the result.
+description: A frontier directs several cheaper workers in parallel, then review. Use for /hstack-team-swarm.
 purpose: Finish large tasks faster without letting parallel work skip review.
 author: shellhaki
 version: 0.2.0

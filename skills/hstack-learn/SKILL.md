@@ -1,6 +1,6 @@
 ---
 name: hstack-learn
-description: Compile a codebase into a ready-to-use agent skill. Use only when the user invokes /hstack-learn with a local path, a repo URL or a dependency name. Reads the code at the exact version in use, writes a skill (how it works inside, how to use it, where to fix what, how to fix it upstream), proves its usage examples against the installed version, and installs it for this agent globally or for this project only.
+description: Compile a library's codebase into a version-pinned skill for this project or agent. Use only for /hstack-learn.
 purpose: Give agents a real understanding of a library or tool, beyond its README, pinned to the version in use.
 author: shellhaki
 version: 0.1.0
