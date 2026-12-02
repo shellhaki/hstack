@@ -1,6 +1,6 @@
 ---
 name: hstack
-description: Senior-engineer guides for the model you're using: understand, plan, verify, debug, Go/TypeScript. Use for /hstack and any real coding task.
+description: Senior-engineer guides for the model you're using: understand, plan, verify, debug, Go/TypeScript/Python. Use for /hstack and any real coding task.
 purpose: Make a smaller model work like a strong senior engineer, with no orchestration needed.
 author: shellhaki
 version: 1.3.0
@@ -29,7 +29,8 @@ words. Combine them:
 0. **Language guide first, always (every size).** Look at the project's files:
    - `go.mod` or `.go` files → read `languages/go/SKILL.md` (next to this file) before anything else.
    - `package.json`, `tsconfig*.json`, or `.ts` / `.tsx` files → read `languages/typescript/SKILL.md`.
-   - Both → read both. Neither → skip. This step is required even for a one-function task.
+   - `pyproject.toml`, `requirements*.txt`, `setup.cfg`, or `.py` files → read `languages/python/SKILL.md`.
+   - Several → read each. None → skip. This step is required even for a one-function task.
 
 1. **One call to read everything:** `cat README.md src/<file> test/<file>` (and run the tests in the
    same command: `…; bun test 2>&1 | tail -5`). Note the counts.

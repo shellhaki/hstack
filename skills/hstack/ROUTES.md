@@ -63,6 +63,7 @@ follow its topic table. Log it as a ROUTE.
 |---|---|
 | `.go`, `go.mod`, `go.work` | `languages/go/SKILL.md` |
 | `.ts`, `.tsx`, `tsconfig*.json` | `languages/typescript/SKILL.md` |
+| `.py`, `pyproject.toml`, `requirements*.txt`, `setup.cfg`, `uv.lock` | `languages/python/SKILL.md` |
 
 More languages will be added here. For a language not listed, the general guides still apply.
 
