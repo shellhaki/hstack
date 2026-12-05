@@ -14,7 +14,8 @@ function parse(c) {
     return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   }
   if ((m = c.match(/^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/))) return [m[1], m[2], m[3]].map((x) => +x / 255);
-  if ((m = c.match(/^hsla?\(\s*([\d.]+)(?:deg)?[ ,]+([\d.]+)%[ ,]+([\d.]+)%/))) {
+  // hsl(...), or shadcn's classic bare triplet "H S% L%" (used as hsl(var(--x))).
+  if ((m = c.match(/^(?:hsla?\(\s*)?([\d.]+)(?:deg)?[ ,]+([\d.]+)%[ ,]+([\d.]+)%/))) {
     const [h, s, l] = [+m[1], +m[2] / 100, +m[3] / 100];
     const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
     return [0, 8, 4].map((n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)));
@@ -44,6 +45,7 @@ const PAIRS = [
 ];
 
 let fail = 0;
+let checked = 0;
 const args = process.argv.slice(2);
 if (args.length === 2 && parse(args[0])) {
   const r = ratio(parse(args[0]), parse(args[1]));
@@ -58,10 +60,13 @@ for (const [scope, re] of [[":root", /:root\s*\{([^}]*)\}/], [".dark", /\.dark\s
   for (const [fg, bg, min] of PAIRS) {
     if (!vars[fg] || !vars[bg]) continue;
     const a = parse(vars[fg]), b = parse(vars[bg]);
-    if (!a || !b) { console.log(`${scope} ${fg}/${bg}: can't read "${vars[fg]}" or "${vars[bg]}"`); continue; }
+    // An unreadable pair is an unchecked pair: fail, never pass silently.
+    if (!a || !b) { fail++; console.log(`${scope} ${fg}/${bg}: can't read "${vars[fg]}" or "${vars[bg]}" FAIL`); continue; }
+    checked++;
     const r = ratio(a, b), ok = r >= min;
     if (!ok) fail++;
     console.log(`${scope} ${fg} on ${bg}: ${r.toFixed(2)}:1 (min ${min}) ${ok ? "ok" : "FAIL"}`);
   }
 }
+if (checked === 0) { console.log("no color pairs found to check (expected --foreground/--background in :root or .dark) FAIL"); fail++; }
 process.exit(fail ? 1 : 0);
