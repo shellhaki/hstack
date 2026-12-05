@@ -3,7 +3,7 @@ name: hstack
 description: Senior-engineer guides for the model you're using: understand, plan, verify, debug, Go/TypeScript/Python. Use for /hstack and any real coding task.
 purpose: Make a smaller model work like a strong senior engineer, with no orchestration needed.
 author: shellhaki
-version: 1.3.0
+version: 1.4.1
 ---
 
 # hstack
@@ -34,7 +34,15 @@ words. Combine them:
 
 1. **One call to read everything:** `cat README.md src/<file> test/<file>` (and run the tests in the
    same command: `…; bun test 2>&1 | tail -5`). Note the counts.
-2. **List the cases** (in your head or a comment, not a file):
+2. **List the cases** in one `hstack-cases` block in your reply (not a file; tools like hstackade
+   show it live). One case per line, `input → expected`, then the test's name in brackets once you
+   have named it:
+   ```hstack-cases
+   size: S
+   split(100, 3) → [34, 33, 33]  [splits cents evenly]
+   seats(2.5) → throws  [rejects fractional seats]
+   ```
+   Cover:
    - each requirement, with an exact input and the exact expected output
    - boundaries: empty, one, the limit, one over the limit
    - values that make sense, expected to **work** (see the trap table)
@@ -45,6 +53,8 @@ words. Combine them:
 4. **Prove the main test can fail, in one command:**
    `mkdir -p .hstack/work/tmp && cp src/f.ts .hstack/work/tmp/ && sed -i '' 's/<good>/<broken>/' src/f.ts && bun test 2>&1 | tail -3; cp .hstack/work/tmp/f.ts src/f.ts && bun test 2>&1 | tail -3 && rm -rf .hstack/work/tmp`
    (GNU sed: `sed -i` without `''`). The first run must fail, the second pass. Never write to `/tmp`.
+   Python: put `PYTHONDONTWRITEBYTECODE=1` before each test run in this command. A restored file can
+   match the broken one's size and mtime second, and Python then runs the stale `.pyc`.
 5. **Trap check:** read your code once against the trap table. Fix what doesn't match.
 6. **Report** in at most 8 lines: what changed, test counts (before → after), what you didn't
    verify.
