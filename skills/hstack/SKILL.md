@@ -3,7 +3,7 @@ name: hstack
 description: Senior-engineer guides for the model you're using: understand, plan, verify, debug, Go/TypeScript/Python. Use for /hstack and any real coding task.
 purpose: Make a smaller model work like a strong senior engineer, with no orchestration needed.
 author: shellhaki
-version: 1.4.1
+version: 1.5.0
 ---
 
 # hstack
@@ -84,6 +84,9 @@ For each numeric input, first say what it **is** (a count, an amount, a share, a
 - A failure you can't explain after one look: `engineering/debug/SKILL.md`.
 - A library API you haven't read in this task: `think/sources/SKILL.md`.
 - `.hstack/plugins/` exists: `head -4 .hstack/plugins/*/SKILL.md`, load what matches.
+- Asked for a document (a spec, plan, report, README draft, comparison, diagram, a page): write it
+  to `.hstack/docs/<short-name>.md` (or `.html` for a page, `.csv` for a table) and say its path.
+  Tools like hstackade open it as a live document. Mermaid diagrams go in ```mermaid blocks.
 - UI work: `hstack-ui`. Videos: `hstack-motion`. Web research: `hstack-research`. Turning a library
   into a skill: `hstack-learn`. Updating: `hstack-update`. Directing a cheaper worker:
   `hstack-team`. Parallel parts: `hstack-swarm` / `hstack-team-swarm`.
