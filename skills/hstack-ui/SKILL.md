@@ -47,7 +47,9 @@ anything none of them answers is a `QUESTION`, never a guess:
 Motion and imagery follow the same rule: animated backgrounds and animations come from motion
 registries (`guides/motion/SKILL.md`), smooth scrolling from Lenis where it fits (`guides/scroll/SKILL.md`),
 colors from palette sources checked by a script (`guides/color/SKILL.md`), icons from one icon library and logos from the brands themselves
-(`guides/icons/SKILL.md`), each chosen once in `DESIGN.md`.
+(`guides/icons/SKILL.md`), each chosen once in `DESIGN.md`. **A logo, app icon or favicon for the
+product itself** follows `guides/logo/SKILL.md` (brief, three concepts, 16 px and one-color tests, a
+checkpoint with the user, then the full set of versions).
 
 ## Files in the user's project (`.hstack/ui/`)
 ```
@@ -144,3 +146,6 @@ states.
 The section screenshot script (`shoot.mjs`), the copy tells, the type pairings and the palettes come
 from tasteskill by [Leonxlnx](https://github.com/Leonxlnx/taste-skill) (MIT), vendored unchanged at
 commit `f6b7657`; see `<skill>/vendor/taste-skill/NOTICE.md`. Several rules in `guides/anti-slop/SKILL.md` are adapted from it.
+The logo tools (`svg_audit.py`, `render_png.py`, `preview_sheet.py`, `concept_sheet.py`, `export_variants.py`) come from
+[kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT), vendored unchanged at commit
+`e9eaddc`; see `<skill>/vendor/logo-design-skill/NOTICE.md`.

@@ -1,0 +1,203 @@
+---
+name: hstack-ui-logo
+description: "Designing a logo, mark, app icon or favicon for the product. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
+user-invocable: false
+disable-model-invocation: true
+---
+
+# Logo
+
+Read this when the task is a logo, wordmark, monogram, brand mark, app icon or favicon for the product
+being built (not a third-party logo: those come from the brands themselves, `guides/icons/SKILL.md`).
+
+A logo identifies; it doesn't explain. Find one clear idea, build it in clean SVG, prove it works at
+every size and in one color, then hand over the full set of versions.
+
+Files go in `.hstack/ui/logo/`: `BRIEF.md`, `concepts/` (every iteration kept: `a-v1.svg`, `a-v2.svg`),
+`final/`. Tools: `T=~/.config/hstack/skills/hstack-ui/vendor/logo-design-skill/scripts` (Python 3, no
+dependencies; credits in that folder's `NOTICE.md`).
+
+PNG rendering tries, in order: cairosvg, `rsvg-convert`, Inkscape, a headless Chromium-family browser,
+then macOS Quick Look (`python3 $T/render_png.py --which` lists what this machine has). If neither
+cairosvg nor `rsvg-convert` is there, suggest installing `rsvg-convert` once (macOS:
+`brew install librsvg`; Debian and Ubuntu: `librsvg2-bin`). The browser fallback can hang: seen with
+headless Brave during `export_variants.py --web-icons`. Without it, force Quick Look for single
+renders with `render_png.py --backend qlmanage`, and run exports under a time limit.
+
+## 1. The four rules (every logo, every check)
+1. **Simplicity.** Minimalism removes excess, not identity. If the logo could belong to five
+   different brands, it has gone too far. Test: take the brand name away. Would people still recognise
+   it and remember it? (A pure wordmark has nothing left without the name; judge its letterforms
+   instead.)
+2. **Versatility.** It must work beyond flat print: in motion, in dark mode, on app icons, avatars and
+   merchandise. Ask "how does this move?" and "how does it sit on a dark UI?" before choosing.
+3. **Memorability.** The brain remembers **shapes and colors first**, details last. Before adding any
+   detail, check that the plain shape is memorable. If it's forgettable as a shape, no detail or effect
+   will save it. Color is part of the identity, not decoration, but the shape must hold up without it.
+4. **Scalability.** One logo, several versions, the same shape at every scale (Instagram: the
+   gradient app icon, the icon above the wordmark, the flat one-color glyph):
+   - **Full logo**: the detailed version, for large sizes.
+   - **Simplified icon**: for tiny sizes (favicon, tab, avatar).
+   - **Adaptive color versions**: for dark and light backgrounds.
+
+   **If it doesn't work at 16 px, it's too detailed.** Either simplify the mark, or draw a separate
+   small-size cut (Airbnb's favicon is the Bélo symbol alone, without the wordmark). Big brands keep
+   several formats for different situations (the Premier League keeps at least four).
+
+## 2. Before drawing anything: the brief
+Write `.hstack/ui/logo/BRIEF.md`. Ask the user only what the project can't tell you (at most five
+questions in one message), and list your assumptions.
+- **The brand:** exact name; what it stands for; the emotions it should evoke; what makes it unique.
+- **The audience, not the client:** who the brand targets, what they value, and where they meet it.
+  The audience decides the design language. A luxury house and a Gen Z fashion label must not look
+  alike.
+- **3–5 brand adjectives.** These are the most useful input: each one becomes a visual cue.
+- **Competitors**, and the **category's clichés** (fintech: blue, rising arrows, shields, globes;
+  coffee: beans, steam, cups). Clichés are off-limits unless you give them a genuinely new form.
+- **Where it must live:** app icon, favicon, dark and light UI, motion, print, merchandise.
+
+## 3. Shape, color and type come from the research
+Shapes aren't decoration; they change how people feel about a brand. Name the emotion and personality
+of the audience first, then pick the shapes that carry it, the way you'd choose a gift for someone you
+know well.
+
+| Shape | Reads as |
+|---|---|
+| Circles, curves | friendly, approachable, whole |
+| Squares, rectangles | reliable, structured, stable |
+| Triangles, points | dynamic, innovative, directional |
+| Slanted, forward lines | motion, forward thinking, speed, sport |
+
+- **Color from research, not trends.** It comes from the brand's message and audience (deep, rich tones
+  for exclusivity; vibrant, high-energy colors for an innovation brand). Use 1–2 colors. Take them
+  from the product the way `guides/color/SKILL.md` does: 2–3 candidates written in `BRIEF.md`, never
+  the default blue-violet, and check contrast with its script. Decide whether color is essential to
+  recognition, then make sure the logo still works without it (section 6).
+- **Type matches the brand's voice:** formal, friendly, bold or refined. A clean geometric sans suits
+  an innovation brand; a classic or engraved serif suits heritage and trust. These are starting points,
+  not formulas: a stock sans with nothing changed is not a logo. Check that the type stays legible from
+  a website header down to a tiny app icon, and holds up when its weight and spacing are adjusted. Use
+  at most two families, and check that the font's license allows use in a logo. Finished marks have
+  letters drawn as paths, never live `<text>`.
+
+## 4. Concepts
+1. Write **8–12 one-sentence concepts**, spread over at least two or three mark types. A sentence that
+   could describe a competitor's logo is not a concept, and an idea that needs a paragraph won't read
+   at a glance.
+
+   | The name or brand is… | Try |
+   |---|---|
+   | short (≤ ~8 letters) and distinctive | wordmark, or a wordmark-led combination |
+   | long, several words, hard to say | monogram or single-letter symbol plus wordmark |
+   | carrying a vivid, ownable image | pictorial mark |
+   | an idea with no object | abstract mark (needs high exposure to stick) |
+   | mostly seen as an app icon or avatar | compact letterform or symbol first, then the lockup |
+   | about heritage, craft, membership | emblem, with a simplified inner symbol for small sizes |
+   | warm, playful, for families | mascot or friendly pictorial, with a simple head-only version |
+
+2. Score each one for idea clarity, distinctness, simplicity, relevance and strength at small sizes.
+   Keep the **three strongest that are most different from each other**.
+3. **Relevant, not literal:** a cup for a café or a tooth for a dentist is clip art. Evoke the attitude
+   instead of drawing the product.
+
+## 5. Build in SVG, black first
+- Describe the construction in words first (primitives, radii, angles, grid unit), then write the SVG.
+  Symbols use `viewBox="0 0 256 256"`; lockups keep a height of 256.
+- Use solid black on white, with no color yet. Use few anchor points, arcs for round geometry, clean
+  angles (0/15/30/45/60/90°), and consistent stroke widths and radii. Make holes real
+  (`fill-rule="evenodd"`) for negative space.
+- **Look at what you drew.** Writing SVG is drawing blind:
+  `python3 $T/render_png.py concepts/*.svg --out-dir .hstack/ui/logo/renders --size 512`, then open the
+  PNGs and look.
+- Refine optically:
+  - round and pointed forms overshoot by about 1–3%
+  - fix the "bone" effect on rounded strokes
+  - thin horizontals slightly
+  - centre it optically, a little above the geometric centre
+  - thin the white-on-dark version, which reads heavier
+- **Craft pass:**
+  1. **Letter test:** every changed letter still reads as that letter at first glance.
+  2. **Junctions:** check every place strokes meet. No notches, slivers or lumps.
+  3. **Literalness:** if it's just the product drawn, push it further or drop it.
+  4. **Familiarity:** if it feels familiar and isn't yours, it's someone else's.
+
+## 6. Tests (run them; don't claim a test you didn't run)
+```bash
+python3 $T/svg_audit.py concepts/a.svg concepts/b.svg concepts/c.svg
+python3 $T/preview_sheet.py concepts/a.svg concepts/b.svg concepts/c.svg --refs <competitor svgs> -o .hstack/ui/logo/preview.html
+```
+Open the sheet. It shows the size ladder, a 16/32 px pixel test, backgrounds, one color, a blur,
+mirror and rotation, favicon and app-icon contexts, and a shelf test against the files you pass with
+`--refs`. Then check:
+
+- **16 px:** the idea survives at favicon size. If not, simplify or draw the small-size cut.
+- **Blur:** the shape is still recognisable when blurred. A swoosh still reads as a swoosh. If it falls
+  apart, it depends too much on details.
+- **5-second recall:** show the mark for 5 seconds, then ask for a description or a drawing from
+  memory. Show it to the user, or to a fresh sub-agent that sees only the 64 px render and must
+  describe it in one sentence. If the description doesn't match the concept sentence, it isn't
+  memorable yet.
+- **Scale down:** shrink it until it turns into mush. Either redesign, or keep a simplified favicon
+  version.
+- **Greyscale and inverted:** colors still separate by value, nothing relies on hue alone, and it
+  reads both white on black and black on white. If it only works in color, the shape is too weak.
+- **Readings:** flip it and turn it 90° and 180°, so there are no unintended shapes or meanings.
+- **Shelf:** next to the competitors, it stands apart.
+
+Loop build and test at least twice.
+
+## 7. Checkpoint: show three concepts, then wait
+```bash
+python3 $T/concept_sheet.py a.svg b.svg c.svg --lockups a-lockup.svg b-lockup.svg c-lockup.svg \
+  --names "A" "B" "C" --notes "<one-line idea>" "…" "…" --recommend 1 --greyscale -o .hstack/ui/logo/concepts.png
+```
+Look at the image yourself, then show it to the user. For each concept give the name, the mark type,
+the one-sentence idea, and 2–3 lines on why it fits the brief, with one honest risk. Then give your
+recommendation, and stop.
+
+Show the concepts in greyscale first, so they are judged on form; a small color hint on your
+recommendation is fine. Build the full set (section 8) only after the user picks a direction. If they
+want changes, go back to sections 5–6.
+
+## 8. The full set (after the user picks)
+1. **Final geometry:** final geometry and optical corrections; the small-size cut; the thinned
+   reversed version.
+2. **Color:** final colors, with one-color black, one-color white, brand-mono and greyscale versions.
+3. **Lockups:** horizontal, stacked, symbol only, and wordmark only, with relative sizes and spacing
+   locked.
+4. **Export:**
+   ```bash
+   python3 $T/export_variants.py final/symbol.svg --title "<Brand> logo" --mono "#HEX" --icon-bg "#HEX" \
+     --web-icons --favicon-source final/symbol-small.svg
+   python3 $T/export_variants.py final/horizontal.svg --title "<Brand> logo" --only black white mono --mono "#HEX" --png 1200
+   ```
+5. **Motion:** say how the mark moves: what morphs into what, and how it enters and leaves. If the
+   brand will have video, hand this to `hstack-motion`, whose transitions are morph-first.
+6. **A one-page usage guide** in `.hstack/ui/logo/USAGE.md`:
+   - clear space, measured in a logo element
+   - minimum sizes
+   - color codes (HEX and RGB)
+   - approved backgrounds
+   - three ways not to use it
+7. **DESIGN.md:** add the logo to the project's `DESIGN.md` (the mark, the favicon, and which version
+   to use where).
+
+## Red flags: fix these before showing anything
+- Clip-art literalism, or a category cliché with no new form.
+- Initials in an unmodified stock font.
+- More than three colors without a reason. Gradients or shadows covering a weak form.
+- Details smaller than about 1/48 of the mark, hairlines, or gaps that close at small sizes.
+- Near-miss angles, lumpy curves, or uneven stroke weights.
+- Live `<text>`, embedded images, filters or masks in a "final" file.
+- Anything that looks like an existing logo.
+
+## Honesty
+- You can't clear a trademark. Recommend a professional search (trademark databases, reverse image
+  search).
+- Say which fonts you assumed, and that their letters were drawn as outlines.
+- If you couldn't render a file and look at it, say so.
+
+Sources: the four rules, the brief questions, shape psychology and the three tests follow Satori
+Graphics, "The ONLY Logo Design Guide You'll EVER Need (2025 Edition)"
+(https://www.youtube.com/watch?v=2RO44hoGdlE). The process, craft pass and tools are adapted from
+kaankiziltug/logo-design-skill (MIT, `vendor/logo-design-skill/NOTICE.md`).
