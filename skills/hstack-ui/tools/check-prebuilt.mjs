@@ -11,7 +11,25 @@ if (!existsSync(cfgPath)) {
   process.exit(1);
 }
 const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
-const alias = (a) => (a ?? "").replace(/^@\//, "");
+// "@/x" means what tsconfig's paths say "@/*" is (Next: "./*", Vite: "./src/*").
+function atBase() {
+  for (const f of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
+    try {
+      const raw = readFileSync(join(root, f), "utf8").replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+      const target = JSON.parse(raw).compilerOptions?.paths?.["@/*"]?.[0];
+      if (typeof target === "string") return target.replace(/^\.\//, "").replace(/\*$/, "");
+    } catch {}
+  }
+  return null;
+}
+const alias = (a) => {
+  if (!a) return "";
+  if (!a.startsWith("@/")) return a;
+  const rest = a.slice(2);
+  const base = atBase();
+  if (base !== null) return base + rest;
+  return existsSync(join(root, rest)) || !existsSync(join(root, "src", rest)) ? rest : "src/" + rest;
+};
 const uiDir = join(root, alias(cfg.aliases?.ui) || "components/ui");
 
 // Raw HTML elements that have a registry part. Allowed only inside the ui folder.
