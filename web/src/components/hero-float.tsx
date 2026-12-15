@@ -3,14 +3,14 @@
 import { useEffect, useRef } from "react";
 import { Face } from "./face";
 
-// Six marks around the headline. Each one is a fact from benchmark 2.
+// Six marks around the headline. Each one is a fact from benchmark 2 (average of four runs).
 const marks: { cls: string; body: React.ReactNode }[] = [
   { cls: "hf-1", body: <span className="text-[13px] font-semibold tabular-nums text-good">20/20</span> },
-  { cls: "hf-2", body: <span className="text-[13px] font-semibold tabular-nums">−53%</span> },
+  { cls: "hf-2", body: <span className="text-[13px] font-semibold tabular-nums">−46%</span> },
   { cls: "hf-3", body: <Face size={44} color="var(--frontier)" /> },
   { cls: "hf-4", body: <Face size={44} color="var(--small)" /> },
   { cls: "hf-5", body: <span className="text-[11px] text-ink-2">Approve</span> },
-  { cls: "hf-6", body: <span className="text-[13px] font-semibold tabular-nums">$0.75</span> },
+  { cls: "hf-6", body: <span className="text-[13px] font-semibold tabular-nums">$0.84</span> },
 ];
 
 /** Floating marks that lean toward the pointer while the hero is on screen. */

@@ -13,7 +13,21 @@
 - The quality gate: the hidden suite [`hidden/acceptance.test.ts`](hidden/acceptance.test.ts) (20 tests) plus `tsc --noEmit`.
 - Raw numbers are in [`results.raw.json`](results.raw.json). Costs are Claude Code's own per-model list-price figures (`modelUsage.costUSD`), sub-agents included.
 
-## Results
+## Repeats (2026-12-09)
+
+The same benchmark was run three more times per side. Raw numbers are in [`repeats.raw.json`](repeats.raw.json); the full check is in [`evals/results/2026-12-09-claims.md`](../../evals/results/2026-12-09-claims.md).
+
+| Run | Opus alone | hstack | Saving | Hidden tests |
+|---|---:|---:|---:|---|
+| original (below) | $1.59 | $0.75 | −53% | 20/20 · 20/20 |
+| r1 | $1.76 | $0.91 | −48% | 20/20 · 20/20 |
+| r2 | $1.66 | $0.93 | −44% | 20/20 · 20/20 |
+| r3 | $1.21 | $0.78 | −36% | 20/20 · 20/20 |
+| **average** | **$1.55** | **$0.84** | **−46%** | equal on every run |
+
+The original run is the best of four. Opus wrote 91% fewer output tokens on average (89–94%).
+
+## Results (original run)
 
 | | Opus alone | hstack: Opus (frontier) | hstack: Haiku (worker) | hstack total |
 |---|---:|---:|---:|---:|

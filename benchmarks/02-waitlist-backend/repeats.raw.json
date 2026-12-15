@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-09",
+ "frontier": "claude-opus-5-5",
+ "worker": "haiku",
+ "note": "repeat runs; 6 runs ran concurrently, so wall times are inflated",
+ "runs": [
+  {
+   "run": "results-r1",
+   "solo": {
+    "cost": 1.7601,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 23,
+      "cost": 0.0001
+     },
+     "claude-opus-5-5": {
+      "output": 48310,
+      "cost": 1.76
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 370
+   },
+   "hstack": {
+    "cost": 0.9134,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 139676,
+      "cost": 0.4634
+     },
+     "claude-opus-5-5": {
+      "output": 3136,
+      "cost": 0.4501
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 626
+   },
+   "hstack_vs_solo": "-48%"
+  },
+  {
+   "run": "results-r2",
+   "solo": {
+    "cost": 1.6579,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 23,
+      "cost": 0.0001
+     },
+     "claude-opus-5-5": {
+      "output": 41782,
+      "cost": 1.6578
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 326
+   },
+   "hstack": {
+    "cost": 0.9261,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 136653,
+      "cost": 0.4472
+     },
+     "claude-opus-5-5": {
+      "output": 4001,
+      "cost": 0.4789
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 634
+   },
+   "hstack_vs_solo": "-44%"
+  },
+  {
+   "run": "results-r3",
+   "solo": {
+    "cost": 1.2125,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 23,
+      "cost": 0.0001
+     },
+     "claude-opus-5-5": {
+      "output": 32908,
+      "cost": 1.2123
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 248
+   },
+   "hstack": {
+    "cost": 0.7749,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 114743,
+      "cost": 0.3767
+     },
+     "claude-opus-5-5": {
+      "output": 3508,
+      "cost": 0.3983
+     }
+    },
+    "hidden": "20/20",
+    "tsc_ok": true,
+    "wall_s": 567
+   },
+   "hstack_vs_solo": "-36%"
+  }
+ ]
+}

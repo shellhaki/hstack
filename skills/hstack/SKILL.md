@@ -75,14 +75,20 @@ For each numeric input, first say what it **is** (a count, an amount, a share, a
 | Timestamps from other systems | ISO with `Z`, offsets, fractions, epoch seconds (10 digits), epoch ms (13 digits), stray spaces; only garbage becomes NULL |
 | Equal sort keys, then paging | every item exactly once: break ties with a unique id |
 | The same event or request twice, or at once | applied once |
+| "Dedupe" in a per-instance map or singleflight, many instances running | applied once per instance, not once: claim it in a shared store; parallel clients spending a one-time token can read as reuse and revoke the family |
 | Read-then-write with `await` in between | serialise it or make it atomic |
 | A date for a user | the user's time zone, not the server's |
+| A provider feature that works in sandbox | sandbox ≠ live approval: verify the live contract on the account you ship to, before building on it |
+| Requested amount sent through a provider that passes fees on | ≠ charged total: verify, and show, what the payer is actually charged |
+| A secret or env var the code reads | declared in the inventory — name and where it lives — and set on that target, not set by hand once, somewhere |
 
 ## 4. Triggers (any size)
 - A schema change, migration or bulk write: `engineering/data/SKILL.md`.
 - A handler taking input or touching another user's data: `engineering/security/SKILL.md`.
 - A failure you can't explain after one look: `engineering/debug/SKILL.md`.
 - A library API you haven't read in this task: `think/sources/SKILL.md`.
+- Designing around an external provider (capability, rail, fee or total charged): verify the live contract first — `think/sources/SKILL.md`.
+- Auth/session work, or adding/changing a secret or env var: name every secret the code reads and where it lives — `engineering/security/SKILL.md`.
 - `.hstack/plugins/` exists: `head -4 .hstack/plugins/*/SKILL.md`, load what matches.
 - Asked for a document (a spec, plan, report, README draft, comparison, diagram, a page): write it
   to `.hstack/docs/<short-name>.md` (or `.html` for a page, `.csv` for a table) and say its path.

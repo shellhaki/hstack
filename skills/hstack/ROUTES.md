@@ -82,14 +82,17 @@ More languages will be added here. For a language not listed, the general guides
 | Situation | Read |
 |---|---|
 | You are about to call a library, framework, CLI flag, config key or API you haven't read in this task | `think/sources/SKILL.md` |
+| You are about to design around an external API/provider (capability, rail, currency, fees, charged total) | `think/sources/SKILL.md` (provider contract — verify on the live account before building) |
 | A test, build or command fails and you don't know why within one look | `engineering/debug/SKILL.md` |
 | The same approach failed twice | `think/focus/SKILL.md` (attempt rules), then `engineering/debug/SKILL.md` |
 | The task is a rename, move, cleanup or restructure that must not change behavior | `engineering/refactor/SKILL.md` |
 | You are writing or changing tests (that is: nearly every task) | `engineering/testing/SKILL.md` |
 | A migration, schema change, backfill, bulk write, money, or code where two requests could race | `engineering/data/SKILL.md` |
 | A handler, endpoint, job or form that takes input, checks access or touches another user's data | `engineering/security/SKILL.md` |
+| You are doing auth/session work, or adding/changing a secret, env var or deploy config | `engineering/security/SKILL.md` (secret inventory — name every secret the code reads and where it lives) |
 | You are writing a spec, or anything user-facing (messages, emails, UI text) | `engineering/practice/SKILL.md` |
 | A decision would change scope, data, dependencies or security; two readings of the brief lead to different code; you're stuck after 3 attempts | `think/escalate/SKILL.md` |
+| At verify close-out, the task hit a trap or edge case the hard way | `think/verify/SKILL.md` (propose a trap row — max 3, user accepts/rejects) |
 
 ## Rules that apply everywhere
 - **Read before you write.** Never edit a file you haven't opened in this task.

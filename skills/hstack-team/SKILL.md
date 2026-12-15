@@ -96,6 +96,8 @@ STOP IF: <what must come back to you before it's built, e.g. "a new dependency",
 ```
 DONE WHEN must include the tests that cover every changed file. A typecheck alone never counts: it misses changed strings, names, paths and IDs. For a bulk or scripted edit (rename, find-and-replace, codemod), require a test baseline before the edit and the tests of every touched package after each batch, with no new failures.
 
+**Context pack (parallel parts, and fresh worker children):** write `.hstack/work/PACK-<part>.md` from `templates/PACK.md` in this skill (≤~120 lines: brief, ROUTES fired, owned files + done command, TASK/MAP excerpts, matching plugin heads, applicable traps, report schema). The worker opens only the guides/sections the pack names; the guide wins on conflict. Regenerate per wave, never per correction. Note ROUTE-line timestamps on the next 2–3 swarm tasks to measure the saving.
+
 ## 2. Plan (worker; size L only)
 **S and M skip this step:** start the worker with the brief plus "Build." and go to step 3. An M
 worker writes its plan, builds without waiting, and stops only when a STOP IF line applies.

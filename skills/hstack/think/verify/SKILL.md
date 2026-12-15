@@ -53,6 +53,12 @@ the main criterion. L runs everything.
      accepts.
    - Did you leave any file outside the project or in `.hstack/work/tmp/`?
 
+   Large findings list from someone else's review (not your diff): sample by severity, and say so.
+   Verify every high yourself. Sample mediums at least 1 in 3, rounded up, spread across files and
+   kinds, biggest blast radius first — not the first ones in the list. Lows: sample thinly or not at
+   all. If a sampled medium fails, verify the rest of its kind. Anything not verified goes in the
+   unverified tail — never report it with a verb that implies you checked it.
+
    Fix what you find, then go back to step 1.
 6. **Route check.** Go through the "When it happens" table in `ROUTES.md` row by row. For each row,
    ask: did this situation occur in this task? (Did I touch tests? input handling? data? a library I
@@ -60,17 +66,29 @@ the main criterion. L runs everything.
    `PROGRESS.md` and its guide's rules applied. If one is missing, read that guide now and apply it
    before you report.
 7. **Write the gaps.** Anything you couldn't verify, and why.
+8. **Close out learnings (M/L only).** Before you report done, name any surprise worth keeping: a
+   constraint memory or docs got wrong, a race, contention or quota behaviour you hit, or the same
+   correction twice. Propose at most 3 as one-line trap rows (symptom → rule → evidence); the user
+   accepts or rejects. Accepted project traps go to `.hstack/plugins/TRAPS.md`; a fact about an
+   external library goes to a `/hstack-learn` brief instead. None is a valid outcome — do not invent one.
 
 ## Write `.hstack/work/EVIDENCE.md`
+Fill DEPLOY ORDER, COMPAT and ROLLBACK whenever the ROUTES data row fired (migration, schema, config,
+backfill, separately deployed caller); `n/a` only when none of those occurred.
 ```
 CHECKS: <command> → <real counts>   (baseline: <counts>)
 CRITERIA:
   1. <criterion> — <test name or command> → <result>
 IMPLIED: <item> — <evidence or n/a>
 REAL RUN: <what you ran> → <what happened>
+DEPLOY ORDER: <what runs first — migration/config/flag, then code, then contract/cleanup; or n/a>
+COMPAT: <old code on the new schema and new code on the old, during the overlap — tested how, or n/a why>
+ROLLBACK: <exact undo step/command + trigger to use it + point of no return (contract/drop), or n/a>
 FAILS-WHEN-BROKEN: <test> failed with <change>, passed after restore
 ROUTES: <each guide read, with the situation that triggered it>; route check done
 NOT VERIFIED: <item> — <why>
+REVIEW SAMPLE: highs <verified>/<total> · mediums <verified>/<total> · lows <verified>/<total> (or n/a) — UNVERIFIED TAIL: <items or count + where they are>
+LEARNINGS: <accepted trap row → .hstack/plugins/TRAPS.md, or external-library fact → /hstack-learn brief, or none> — <evidence>
 ```
 
 ## Words you may not use without evidence next to them

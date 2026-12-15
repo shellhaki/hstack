@@ -8,7 +8,8 @@ import { ProductWindow } from "@/components/product-window";
 import { HowWalkthrough } from "@/components/how-walkthrough";
 import { InstallTerminal } from "@/components/install-terminal";
 import { SkillDemos } from "@/components/skill-demos";
-import { BENCHMARK, GITHUB, HISTORY, INSTALL_CMD, INSTALL_FROM_SOURCE } from "@/lib/site";
+import { ClaimsTested } from "@/components/claims-tested";
+import { BENCHMARK, CLAIMS, GITHUB, HISTORY, INSTALL_CMD, INSTALL_FROM_SOURCE } from "@/lib/site";
 
 const openPoints = [
   { lead: "Every benchmark is in the repo.", rest: "Spec, hidden tests, runner and raw numbers. Run it yourself." },
@@ -54,7 +55,7 @@ export default function Home() {
               <span className="rise inline-block" style={{ "--d": "90ms" } as React.CSSProperties}>Frontier models direct it.</span>
             </h1>
             <p className="rise mx-auto mb-9 max-w-[720px] text-[clamp(16px,1.4vw,19px)] leading-[1.55] tracking-[-0.005em] text-ink-2" style={{ "--d": "300ms" } as React.CSSProperties}>
-              Agent skills that make your frontier model a senior engineer and a cheaper model the engineer who does the work. Half the cost, same hidden tests.
+              Agent skills that make your frontier model a senior engineer and a cheaper model the engineer who does the work. 46% less on average, same hidden tests.
             </p>
             <div className="rise mb-14 flex flex-col items-center gap-4" style={{ "--d": "400ms" } as React.CSSProperties}>
               <CopyButton
@@ -86,8 +87,8 @@ export default function Home() {
             <div id="benchmark" className="rise mx-auto mt-14 max-w-[1180px] scroll-mt-20 text-left" style={{ "--d": "520ms" } as React.CSSProperties}>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
                 <div>
-                  <p className="eyebrow">Benchmark 2 · production waitlist backend · Claude Code</p>
-                  <h2 className="mt-2 text-[clamp(22px,2.6vw,30px)] font-semibold leading-tight tracking-[-0.03em]">Opus directing Haiku: half the cost, same hidden tests.</h2>
+                  <p className="eyebrow">Benchmark 2 · production waitlist backend · Claude Code · 4 runs</p>
+                  <h2 className="mt-2 text-[clamp(22px,2.6vw,30px)] font-semibold leading-tight tracking-[-0.03em]">Opus directing Haiku: 46% less, same hidden tests, every run.</h2>
                 </div>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-2">
                   <a href={BENCHMARK} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 hover:text-ink">Full results <Arrow /></a>
@@ -96,7 +97,7 @@ export default function Home() {
               </div>
               <BenchmarkCompare />
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-3">
-                Same spec, separate Claude Code sessions. Opus 5.5 wrote 90% fewer output tokens. Costs are Claude Code&apos;s own per-model list-price figures, sub-agent included, judged by a 20-test suite neither side saw.
+                Same spec, separate Claude Code sessions, run four times per side: savings of 53%, 48%, 44% and 36%. Opus 5.5 wrote 91% fewer output tokens. Costs are Claude Code&apos;s own per-model list-price figures, sub-agent included, judged by a 20-test suite neither side saw.
               </p>
             </div>
           </div>
@@ -128,8 +129,8 @@ export default function Home() {
         <section id="skills" className="section gutter scroll-mt-14">
           <div className="mx-auto max-w-[1240px]">
             <div className="mb-10 max-w-[720px]">
-              <h2 className={h2}>Four skills now, with a skill bank next</h2>
-              <p className={lead}>Plus two sub-agents, hstack-worker and hstack-reviewer, that the skills start on your worker model. Try each one — they all work.</p>
+              <h2 className={h2}>Nine skills, and guides for Go, TypeScript and Python</h2>
+              <p className={lead}>Plus three sub-agents, hstack-worker, hstack-researcher and hstack-reviewer, that the skills start on your worker model.</p>
             </div>
             <SkillDemos />
             <div className="mt-4 rounded-xl border border-dashed border-line-strong p-6">
@@ -138,6 +139,20 @@ export default function Home() {
                 Curated skills that make the worker better on its own: testing, security, frameworks, data and UI quality. The more it knows, the less the frontier has to correct.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Claims, tested */}
+        <section id="claims" className="section gutter scroll-mt-14">
+          <div className="mx-auto max-w-[1240px]">
+            <div className="mb-10 max-w-[720px]">
+              <h2 className={h2}>Every claim, tested again</h2>
+              <p className={lead}>
+                We reran the claims on this page from scratch on Claude Haiku 5.5 and Muse Spark 1.3, in Claude Code and Muse Code. What held is here with its numbers. What didn&apos;t hold is here too.
+              </p>
+              <a href={CLAIMS} target="_blank" rel="noreferrer" className="group mt-5 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink">Every run, every task <Arrow /></a>
+            </div>
+            <ClaimsTested />
           </div>
         </section>
 

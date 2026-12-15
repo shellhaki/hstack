@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-09",
+ "frontier": "claude-opus-5-5",
+ "worker": "haiku",
+ "note": "repeat runs; 6 runs ran concurrently, so wall times are inflated",
+ "runs": [
+  {
+   "run": "results-r1",
+   "solo": {
+    "cost": 1.6555,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 23,
+      "cost": 0.0001
+     },
+     "claude-opus-5-5": {
+      "output": 45119,
+      "cost": 1.6553
+     }
+    },
+    "hidden": "82/82",
+    "tsc_ok": true,
+    "wall_s": 345
+   },
+   "hstack": {
+    "cost": 1.3273,
+    "models": {
+     "claude-haiku-5-5": {
+      "output": 172201,
+      "cost": 0.6551
+     },
+     "claude-opus-5-5": {
+      "output": 8228,
+      "cost": 0.6722
+     }
+    },
+    "hidden": "82/82",
+    "tsc_ok": true,
+    "wall_s": 826
+   },
+   "hstack_vs_solo": "-20%"
+  }
+ ]
+}

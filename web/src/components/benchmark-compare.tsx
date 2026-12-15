@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CostMeters } from "@/components/cost-meters";
 
-// Exact figures from benchmarks/02-waitlist-backend/results.md + results.raw.json.
-const TOKENS = { solo: 39806, frontier: 4047, worker: 106081 };
+// Tokens: average of four runs (results.raw.json + repeats.raw.json). Time: the original run, the
+// only one run alone (the repeats ran side by side, so their clock times aren't comparable).
+const TOKENS = { solo: 40702, frontier: 3673, worker: 124288 };
 const WALL = { soloMin: 5.5, hstackMin: 7.9 };
 
 const fmtInt = (v: number) => v.toLocaleString("en-US");
@@ -66,7 +67,7 @@ export function BenchmarkCompare() {
       </TabsContent>
       <TabsContent value="tokens">
         <div className="rounded-xl border border-line bg-surface p-5 sm:p-8">
-          <div className="mb-6 text-[13px] text-ink-2">Output tokens per run</div>
+          <div className="mb-6 text-[13px] text-ink-2">Output tokens per run · average of 4 runs</div>
           <div className="flex flex-col gap-6">
             <BarRow
               name="Frontier alone"
@@ -87,13 +88,13 @@ export function BenchmarkCompare() {
             />
           </div>
           <p className="mt-6 text-sm leading-relaxed text-ink-3">
-            The frontier wrote 90% fewer output tokens by directing instead of building. The worker&apos;s tokens cost less per token, which is where the −53% comes from.
+            The frontier wrote 91% fewer output tokens by directing instead of building (89–94% across the runs). The worker&apos;s tokens cost less per token, which is where the −46% comes from.
           </p>
         </div>
       </TabsContent>
       <TabsContent value="time">
         <div className="rounded-xl border border-line bg-surface p-5 sm:p-8">
-          <div className="mb-6 text-[13px] text-ink-2">Wall-clock time per run</div>
+          <div className="mb-6 text-[13px] text-ink-2">Wall-clock time · original run</div>
           <div className="flex flex-col gap-6">
             <BarRow
               name="Frontier alone"

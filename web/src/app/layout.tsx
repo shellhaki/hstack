@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://hstack.shellhaki.dev"),
   title: "hstack · small models do the work, frontier models direct it",
   description:
-    "Agent skills for Claude Code where a smaller, cheaper model plans, tests and builds, and the frontier model directs it like a senior engineer. 53% cheaper than the frontier alone at the same quality.",
+    "Agent skills for Claude Code where a smaller, cheaper model plans, tests and builds, and the frontier model directs it like a senior engineer. 46% cheaper than the frontier alone on average, with the same hidden-test results.",
   openGraph: {
     title: "hstack",
-    description: "Small models do the work. Frontier models direct it. 53% cheaper, same quality.",
+    description: "Small models do the work. Frontier models direct it. 46% cheaper on average, same hidden tests.",
     url: "https://hstack.shellhaki.dev",
     siteName: "hstack",
     type: "website",

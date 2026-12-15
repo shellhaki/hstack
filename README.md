@@ -6,7 +6,7 @@ hstack is a collection of agent skills for **Claude Code**, **Muse Code**, **Cod
 
 The worker explores the codebase, plans, writes the tests and the code, and reports. The frontier writes a short brief, approves the plan, reviews the result, and sends at most a few lines of correction. It never writes the code itself.
 
-> **Measured:** on a production-grade waitlist backend, Claude Opus 5.5 directing a Claude Haiku 5.5 worker cost **53% less** than Opus alone, with the same hidden-test results (20/20) and Opus writing **90% fewer** output tokens. [Details](benchmarks/02-waitlist-backend/results.md).
+> **Measured:** on a production-grade waitlist backend, Claude Opus 5.5 directing a Claude Haiku 5.5 worker cost **46% less** than Opus alone on average over four runs (36–53%), with the same hidden-test results on every run (20/20) and Opus writing **91% fewer** output tokens. On a second task (six engine modules) it cost 20% less, with 82/82 on both sides. [Details](benchmarks/02-waitlist-backend/results.md) · [every claim, tested](evals/results/2026-12-09-claims.md).
 
 > Status: early. hstack runs **inside Claude Code** (its sub-agents), **inside Muse Code** (its `muse.workflow` agents), **inside Codex** (its custom agents) and **inside Hermes Agent** (separate `hermes chat` worker processes). Others come later.
 
@@ -21,8 +21,8 @@ Frontier tokens cost far more than small-model tokens, and the expensive part of
 
 ## Two modes
 
-- **`/hstack` (solo):** the model you're already using gets the guides directly: understand, explore, plan, verify, debug and the rest, plus the UI, motion and research skills. No second model, no orchestration. Works on any model, and makes the most difference on smaller ones.
-- **`/hstack-team` (orchestration):** a frontier model directs a cheaper worker that uses the same guides. Same results for less money on real implementation work (53% cheaper on benchmark 2). The rest of this section describes this mode.
+- **`/hstack` (solo):** the model you're already using gets the guides directly: understand, explore, plan, verify, debug and the rest, plus the UI, motion and research skills. No second model, no orchestration. On 14 eval tasks with hidden tests, Claude Haiku 5.5 passed 178/194 with it and 166/194 without, and Muse Spark 1.3 passed 176/194 vs 169/194, for about 1.4x the tokens ([details](evals/results/2026-12-09-claims.md)).
+- **`/hstack-team` (orchestration):** a frontier model directs a cheaper worker that uses the same guides. Same hidden-test results for less money on both benchmarks (46% cheaper on average on benchmark 2, 20% on benchmark 1). The rest of this section describes this mode.
 
 ## How it works (`/hstack-team`)
 
@@ -108,7 +108,7 @@ Other ways to install:
 
    For tasks that split into independent parts, run **`/hstack-team-swarm`** first (or **`/hstack-swarm`** in solo mode).
 
-Small tasks are done directly, without delegation, because delegating them costs more than it saves.
+One-line fixes and questions are done directly, without delegation. Anything bigger, even one function, goes to the worker. On one-function tasks that cost about 20% more than the frontier alone ([measured](evals/results/2026-12-09-claims.md)), so use `/hstack` for those.
 
 ## Models
 
@@ -129,8 +129,9 @@ Every benchmark compares the same task done by the frontier alone against hstack
 
 | Benchmark | Frontier alone | hstack | Hidden tests |
 |---|---:|---:|---|
-| [2: waitlist backend, Claude Code](benchmarks/02-waitlist-backend/results.md) | $1.59 (Opus) | **$0.75 (-53%)**: Opus $0.46 + Haiku $0.30 | 20/20 · 20/20 |
-| [1: six engine modules, earlier Muse version](benchmarks/01-engine-modules/results.md) | $2.46 (Muse Wonder) | $1.59 (-35%) | 82/82 · 82/82 |
+| [2: waitlist backend, Claude Code](benchmarks/02-waitlist-backend/results.md), average of 4 runs | $1.55 (Opus) | **$0.84 (-46%)**: Opus $0.45 + Haiku $0.40; runs ranged -36% to -53% | 20/20 · 20/20 every run |
+| 1: six engine modules, Claude Code (2026-12-09) | $1.66 (Opus) | $1.33 (-20%) | 82/82 · 82/82 |
+| [1: six engine modules, earlier Muse version](benchmarks/01-engine-modules/results.md) (historical) | $2.46 (Muse Wonder) | $1.59 (-35%) | 82/82 · 82/82 |
 
 ## History
 
@@ -138,7 +139,7 @@ hstack went through four designs:
 1. The frontier wrote the specs and briefs, and the saving was 10% at best.
 2. The small model took over the writing.
 3. The small model led the whole task through an external CLI (Muse Code), for a 35% saving.
-4. hstack now runs inside Claude Code, where the frontier keeps one cached session and directs a worker sub-agent, for a 53% saving.
+4. hstack now runs inside Claude Code, where the frontier keeps one cached session and directs a worker sub-agent: 53% on the first run, 46% on average over four.
 
 [docs/HISTORY.md](docs/HISTORY.md) covers each version, its benchmarks, and every change that cut the cost.
 

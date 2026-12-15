@@ -17,20 +17,24 @@ the parts are truly independent; for one connected change, plain `/hstack` is fa
 1. **Understand and explore** the whole task yourself (`think/understand/SKILL.md`, `think/explore/SKILL.md`):
    `.hstack/work/TASK.md` and the project map `.hstack/MAP.md`.
 
-2. **Plan the split** in `.hstack/work/PLAN.md`: 2–6 parts with **disjoint files**. For each part:
-   name, owned files, what to build, its tests, its done command. Shared types, contracts, routes or
-   schema go in a **part 0**. If two parts need the same file, merge them or move that file to
-   part 0. If the split is a judgement call the user cares about, show it to them first; otherwise
-   carry on.
+2. **Plan the split** in `.hstack/work/MANIFEST.md`: 2–6 parts with **disjoint files**, one row each:
+
+   | part | wave | depends | owned files | tests | done cmd | schema |
+   |---|---|---|---|---|---|---|
+
+   Shared types, contracts, routes or schema go in a **part 0** (wave 0). If two parts need the same
+   file, merge them or move that file to part 0. If the split is a judgement call the user cares
+   about, show it to them first; otherwise carry on.
 
 3. **Build part 0 yourself**, then run its checks. The other parts build on it.
 
 4. **Fan out.** Start one sub-agent per remaining part, **in parallel and in the background**, on
    your own model (see "By harness"). Give each one:
    - "Follow `~/.config/hstack/agents/hstack-worker.md` as your instructions. SIZE: <S or M>. Build."
-   - the task in a few lines and its part from `PLAN.md`
+   - the task in a few lines and its part from `MANIFEST.md`
    - its owned files and the rule "edit only your owned files and their tests"
    - its done command
+   - its `.hstack/work/PACK-<part>.md`; it opens only the guides/sections the pack names
 
    Wait for completion notifications. Never poll.
 
@@ -43,6 +47,28 @@ the parts are truly independent; for one connected change, plain `/hstack` is fa
 
 7. **Merge and verify.** Bring every part into your checkout, run the full done commands once, and
    write `.hstack/work/EVIDENCE.md` (`think/verify/SKILL.md`). Report to the user as `hstack` says.
+
+## Manifest, packs and retries
+
+**Launch gate — check `MANIFEST.md` before any launch:** (1) no owned-file overlap in the same wave;
+(2) every `depends` is an earlier wave; (3) every part has tests and a done command; (4) shared files
+only in part 0; (5) wave size is a deliberate concurrency choice. Overlap → merge the parts or move
+the file to part 0.
+
+**Retries:** quota/429 → wait for `Retry-After` if the harness surfaces one, else 5s → 15s → 45s with
+jitter; max 3 launches per part, then mark it `QUEUED`, continue independent parts/waves, and report
+it — never spin or drop it silently. A bad result block or wrong files → one re-ask naming the
+defect, max 2, then take the part yourself and note it in `EVIDENCE.md`.
+
+**Result block (every part):** `PART` / `FILES` (must be ⊆ owned) / `TESTS` (command → counts) /
+`DONE` (exit) / `NOT VERIFIED` / `BLOCKED` (`none|quota|schema|other`). Check `FILES` ⊆ owned
+before merging.
+
+**Context pack:** write `.hstack/work/PACK-<part>.md` from `hstack-team/templates/PACK.md`
+(≤~120 lines: brief, ROUTES fired, owned files + done command, TASK/MAP excerpts, matching plugin
+heads, applicable traps, report schema). Regenerate per wave, never per correction. Identifiers and
+digests only — the full guide wins on conflict. Note ROUTE-line timestamps on the next 2–3 swarm
+tasks to measure the saving.
 
 ## By harness
 - **Claude Code:** the Agent tool with `subagent_type: "hstack-worker"` and **no `model`**, so it

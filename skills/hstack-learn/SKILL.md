@@ -16,6 +16,8 @@ code says what actually happens. This skill reads the code.
 Follow the `hstack` guides while you work (`~/.config/hstack/skills/hstack/ROUTES.md`), especially
 `think/explore/SKILL.md`, `think/sources/SKILL.md` and `think/verify/SKILL.md`. Size: M.
 
+Hand-off from verify: a verify-proposed external-library fact arrives as a normal `/hstack-learn` brief at the installed version; project traps never enter a plugin.
+
 ## 1. Find the source and its exact version
 The argument is one of:
 - **A local path:** use it as is. Version: `git -C <path> describe --tags --always`.

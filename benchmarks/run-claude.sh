@@ -9,7 +9,7 @@
 # Then:    python3 benchmarks/cost-claude.py benchmarks/.work/<benchmark>-claude/results
 #
 # Env: FRONTIER_MODEL (claude-opus-5-5), WORKER_MODEL (haiku: an Agent-tool model alias),
-#      BUDGET (USD cap per run, default 30).
+#      BUDGET (USD cap per run, default 30), RUN (a label, so repeat runs keep separate folders).
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -17,7 +17,7 @@ H=$(cd "$HERE/.." && pwd)
 D=$(cd "${1:?usage: run-claude.sh <benchmark-dir> solo|hstack}" && pwd)
 mode=${2:?solo|hstack}
 WORK=$HERE/.work/$(basename "$D")-claude
-R=$WORK/results
+R=$WORK/results${RUN:+-$RUN}
 FRONTIER_MODEL=${FRONTIER_MODEL:-claude-opus-5-5}
 WORKER_MODEL=${WORKER_MODEL:-haiku}
 TOOLS="Read Write Edit Glob Grep Bash Agent SendMessage"
@@ -50,7 +50,7 @@ if d.get("is_error") or ("hit your" in r and "limit" in r):
 PY
 }
 
-W=$WORK/run-$mode; fresh "$W"; cd "$W"
+W=$WORK/run-$mode${RUN:+-$RUN}; fresh "$W"; cd "$W"
 date +%s > "$R/$mode.start"
 
 if [ "$mode" = solo ]; then
@@ -63,7 +63,7 @@ Task for this repo: implement everything in BENCH-SPEC.md with thorough tests; d
 
 Follow this exact loop:
 1. Intake (at most 15 lines): WHY, numbered acceptance criteria (point to BENCH-SPEC.md sections instead of restating them), constraints, and the RISKS you will review.
-2. Start ONE worker with the Agent tool, model "$WORKER_MODEL". Its prompt: the intake, plus "Follow the engineering practice in $H/skills/hstack-practice/SKILL.md. Phase 1 only: explore, then write PLAN.md (spec decisions, files, a criteria-to-tests map, risks) and reply with a plan report of at most 20 lines. Do not write code yet."
+2. Start ONE worker with the Agent tool, model "$WORKER_MODEL". Its prompt: the intake, plus "Follow the engineering practice in $H/skills/hstack/SKILL.md. Phase 1 only: explore, then write PLAN.md (spec decisions, files, a criteria-to-tests map, risks) and reply with a plan report of at most 20 lines. Do not write code yet."
 3. Review the plan report. Continue the SAME worker with SendMessage: "APPROVE: build it" or "REVISE: <at most 8 lines>". The build instruction must say: write tests first, implement, run \`npx tsc --noEmit\` and \`npx vitest run\` until green, self-review against BENCH-SPEC.md, then reply with a done report of at most 25 lines: files changed, tests run and their real results, known issues, and the areas that need review.
 4. Review the done report. Run \`npx tsc --noEmit\` and \`npx vitest run\` yourself once. Spot-check only the files covering your RISKS. If something is wrong, send at most ONE correction round to the same worker (exact defects, at most 10 lines), then check again.
 5. Finish with a 5-line report: what was built, final check results, and the corrections you made.

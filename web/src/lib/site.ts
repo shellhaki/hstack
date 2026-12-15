@@ -1,5 +1,6 @@
 export const GITHUB = "https://github.com/shellhaki/hstack";
 export const BENCHMARK = `${GITHUB}/blob/main/benchmarks/02-waitlist-backend/results.md`;
+export const CLAIMS = `${GITHUB}/blob/main/evals/results/2026-12-09-claims.md`;
 export const HISTORY = `${GITHUB}/blob/main/docs/HISTORY.md`;
 
 export const INSTALL_CMD = "curl -fsSL https://hstack.shellhaki.dev/install | sh";

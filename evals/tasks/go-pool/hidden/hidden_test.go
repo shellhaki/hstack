@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func double(_ context.Context, i int) (int, error) { return i * 2, nil }
+func hiddenDouble(_ context.Context, i int) (int, error) { return i * 2, nil }
 
 func TestHiddenOrder(t *testing.T) {
 	items := make([]int, 200)
@@ -113,7 +113,7 @@ func TestHiddenNoLeaks(t *testing.T) {
 			}
 			return i, nil
 		})
-		_, _ = Process(context.Background(), make([]int, 100), 4, double)
+		_, _ = Process(context.Background(), make([]int, 100), 4, hiddenDouble)
 	}
 	time.Sleep(50 * time.Millisecond)
 	if after := runtime.NumGoroutine(); after > before+2 {
@@ -122,14 +122,14 @@ func TestHiddenNoLeaks(t *testing.T) {
 }
 
 func TestHiddenEdgeCases(t *testing.T) {
-	out, err := Process(context.Background(), []int{}, 4, double)
+	out, err := Process(context.Background(), []int{}, 4, hiddenDouble)
 	if err != nil || len(out) != 0 {
 		t.Fatalf("empty: %v %v", out, err)
 	}
-	if _, err := Process(context.Background(), []int{1}, 0, double); err == nil {
+	if _, err := Process(context.Background(), []int{1}, 0, hiddenDouble); err == nil {
 		t.Fatal("workers = 0 should be an error")
 	}
-	out, err = Process(context.Background(), []int{1, 2, 3}, 10, double)
+	out, err = Process(context.Background(), []int{1, 2, 3}, 10, hiddenDouble)
 	if err != nil || len(out) != 3 || out[2] != 6 {
 		t.Fatalf("more workers than items: %v %v", out, err)
 	}

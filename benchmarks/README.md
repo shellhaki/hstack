@@ -12,8 +12,9 @@ The quality gate is a hidden acceptance suite that neither side sees, plus `tsc 
 
 | # | Task | Frontier alone | hstack | Hidden tests |
 |---|---|---:|---:|---|
-| [02](02-waitlist-backend/results.md) | Production waitlist backend (Opus 5.5 directs Haiku 5.5) | $1.59 | **$0.75 (-53%)** | 20/20 · 20/20 |
-| [01](01-engine-modules/results.md) | Six engine modules, earlier Muse version of hstack | $2.46 | $1.59 (-35%) | 82/82 · 82/82 |
+| [02](02-waitlist-backend/results.md) | Production waitlist backend (Opus 5.5 directs Haiku 5.5), average of 4 runs | $1.55 | **$0.84 (-46%)**, range -36% to -53% | 20/20 · 20/20 every run |
+| 01 | Six engine modules in Claude Code (2026-12-09, [`repeats.raw.json`](01-engine-modules/repeats.raw.json)) | $1.66 | $1.33 (-20%) | 82/82 · 82/82 |
+| [01](01-engine-modules/results.md) | Six engine modules, earlier Muse version of hstack (historical) | $2.46 | $1.59 (-35%) | 82/82 · 82/82 |
 
 Benchmark 1 ran on the earlier Muse Code implementation, which has since been removed. Its runner is in git history at commit `3c16879`.
 

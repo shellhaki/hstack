@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
-// Benchmark 2, exact costs. Both meters spend at the same rate; the cheaper run stops first.
-const SOLO = 1.5882, HS_F = 0.4583, HS_S = 0.2957, HS = HS_F + HS_S, MAX = 1.6, GROW_MS = 6000;
+// Benchmark 2, average of four runs (benchmarks/02-waitlist-backend/results.md + repeats.raw.json).
+// Both meters spend at the same rate; the cheaper run stops first.
+const SOLO = 1.5547, HS_F = 0.4464, HS_S = 0.3957, HS = HS_F + HS_S, MAX = 1.6, GROW_MS = 6000;
 const fmt = (v: number) => "$" + v.toFixed(2);
 
 export function CostMeters() {
@@ -63,28 +64,28 @@ export function CostMeters() {
   return (
     <div ref={ref} className="rounded-xl border border-line bg-surface p-5 sm:p-8">
       <div className="mb-6 flex items-center justify-between gap-3">
-        <span className="text-[13px] text-ink-2">Cost to build the same task</span>
+        <span className="text-[13px] text-ink-2">Cost to build the same task · average of 4 runs</span>
         <Button type="button" variant="outline" size="sm" onClick={play} className="shrink-0 whitespace-nowrap">Replay ↻</Button>
       </div>
       <div className="flex flex-col gap-6">
         {lane("Frontier alone", "Claude Opus 5.5", solo, d >= SOLO,
           <div className="absolute inset-y-0 left-0 rounded-xl bg-frontier" style={{ width: `${(solo / MAX) * 100}%` }} />,
-          "task complete · 20/20 tests passed")}
+          "task complete · 20/20 hidden tests, every run")}
         {lane("hstack", "Opus directs · Haiku builds", hs, d >= HS,
           <>
             <div className="absolute inset-y-0 left-0 bg-frontier" style={{ width: `${(f / MAX) * 100}%`, borderRadius: s > 0 ? "12px 0 0 12px" : "12px" }} />
             <div className="absolute inset-y-0 bg-small" style={{ left: `${(f / MAX) * 100}%`, width: s > 0 ? `${Math.max((s / MAX) * 100, 0.5)}%` : "0%", borderRadius: "0 12px 12px 0" }} />
           </>,
-          "task complete · 20/20 tests passed · Haiku worker: $0.30")}
+          "task complete · 20/20 hidden tests, every run · Haiku worker: $0.40")}
       </div>
       <div className={`mt-8 grid grid-cols-2 gap-6 transition-all duration-700 sm:pl-[196px] ${done ? "opacity-100" : "translate-y-2 opacity-0"}`}>
         <div>
-          <div className="text-5xl font-bold tracking-tighter sm:text-7xl">−53%</div>
-          <div className="mt-2 text-xs text-ink-3">cost · $0.75 vs $1.59</div>
+          <div className="text-5xl font-bold tracking-tighter sm:text-7xl">−46%</div>
+          <div className="mt-2 text-xs text-ink-3">cost · $0.84 vs $1.55 · runs −36% to −53%</div>
         </div>
         <div>
           <div className="text-5xl font-bold tracking-tighter sm:text-7xl">100%</div>
-          <div className="mt-2 text-xs text-ink-3">quality · 20/20 hidden tests, both</div>
+          <div className="mt-2 text-xs text-ink-3">quality · 20/20 hidden tests, both sides, all 4 runs</div>
         </div>
       </div>
     </div>
