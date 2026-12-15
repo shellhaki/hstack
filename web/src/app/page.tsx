@@ -52,10 +52,10 @@ export default function Home() {
             <h1 className="mx-auto mb-6 mt-4 max-w-[20ch] text-[clamp(34px,9.2vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] md:mt-12 md:text-[clamp(38px,5.6vw,76px)]">
               <span className="rise inline-block">Small models do the work.</span>
               <br />
-              <span className="rise inline-block" style={{ "--d": "90ms" } as React.CSSProperties}>Frontier models direct it.</span>
+              <span className="rise inline-block" style={{ "--d": "90ms" } as React.CSSProperties}>hstack gives them senior-engineer habits.</span>
             </h1>
             <p className="rise mx-auto mb-9 max-w-[720px] text-[clamp(16px,1.4vw,19px)] leading-[1.55] tracking-[-0.005em] text-ink-2" style={{ "--d": "300ms" } as React.CSSProperties}>
-              Agent skills that make your frontier model a senior engineer and a cheaper model the engineer who does the work. 46% less on average, same hidden tests.
+              Plain-Markdown skills that give any model senior-engineer habits — plan first, tests that can fail, trap checks, evidence before done. Haiku: 166 → 178 of 194 hidden tests. Got a frontier model? It can also direct cheaper workers for 46% less.
             </p>
             <div className="rise mb-14 flex flex-col items-center gap-4" style={{ "--d": "400ms" } as React.CSSProperties}>
               <CopyButton
@@ -118,8 +118,8 @@ export default function Home() {
         <section id="how" className="section gutter scroll-mt-14">
           <div className="mx-auto max-w-[1240px]">
             <div className="mb-10 max-w-[720px]">
-              <h2 className={h2}>The frontier decides why and what; the worker works out how.</h2>
-              <p className={lead}>A real run from the benchmark: one brief, one approval, one correction, and no code from the frontier.</p>
+              <h2 className={h2}>Senior habits, in a fixed order.</h2>
+              <p className={lead}>Understand, explore, plan, write tests, build, then prove it — the /hstack loop. In team mode a frontier model can also direct a cheaper worker through the same loop.</p>
             </div>
             <HowWalkthrough />
           </div>
@@ -130,13 +130,13 @@ export default function Home() {
           <div className="mx-auto max-w-[1240px]">
             <div className="mb-10 max-w-[720px]">
               <h2 className={h2}>Nine skills, and guides for Go, TypeScript and Python</h2>
-              <p className={lead}>Plus three sub-agents, hstack-worker, hstack-researcher and hstack-reviewer, that the skills start on your worker model.</p>
+              <p className={lead}>Plus three sub-agents — hstack-worker, hstack-researcher and hstack-reviewer — that skills can start on a smaller model in team mode.</p>
             </div>
             <SkillDemos />
             <div className="mt-4 rounded-xl border border-dashed border-line-strong p-6">
               <h3 className="text-lg font-semibold">Skill bank <span className="ml-2 rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-normal text-ink-2">coming next</span></h3>
               <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">
-                Curated skills that make the worker better on its own: testing, security, frameworks, data and UI quality. The more it knows, the less the frontier has to correct.
+                Curated skills that make any model better on its own: testing, security, frameworks, data and UI quality. The more it knows by default, the less it has to figure out per task.
               </p>
             </div>
           </div>
@@ -193,8 +193,8 @@ export default function Home() {
         {/* CTA */}
         <section className="section gutter">
           <div className="mx-auto flex max-w-[1240px] flex-col items-center py-8 text-center">
-            <h2 className="max-w-[18ch] text-[clamp(34px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em]">Your frontier model shouldn&apos;t be typing.</h2>
-            <p className="mt-5 max-w-xl text-lg text-ink-2">Let it direct. Let a cheaper model build.</p>
+            <h2 className="max-w-[18ch] text-[clamp(34px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em]">Small model. Senior habits. Big-model work.</h2>
+            <p className="mt-5 max-w-xl text-lg text-ink-2">Install hstack into the model you&apos;re already running — solo, or directed by a frontier model for less.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <CopyButton text={INSTALL_CMD} label="Copy the install command" className={installCta}>
                 Install hstack
