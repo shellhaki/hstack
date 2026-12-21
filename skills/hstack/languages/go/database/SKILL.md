@@ -1,11 +1,13 @@
 ---
 name: hstack-go-database
-description: "Go database access: database/sql, sqlx and pgx, parameterized queries, ErrNoRows, rows.Close and rows.Err, NULL columns, transactions and isolation, locking, context timeouts, connection pool settings, batching, pagination, testing database code. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go database access: database/sql, sqlx and pgx, parameterized queries, ErrNoRows, rows.Close and rows.Err, NULL columns, transactions and isolation, locking, context timeouts, connection pool settings, batching, pagination, testing database code. Use /hstack-go-database or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: database
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this before you write or change Go code that queries a SQL database. It covers how to use `database/sql` and its helpers correctly. Schema design, migrations and ownership checks live in the general hstack data and security guides.
 

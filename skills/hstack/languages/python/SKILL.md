@@ -1,7 +1,7 @@
 ---
 name: hstack-python
-description: "Python production backends (Django, task workers, Redis, Postgres): the lessons in Sentry's production fix history. Part of the hstack skill: loaded through ROUTES.md whenever the task touches Python, not on its own."
-user-invocable: false
+description: "Python production backends (Django, task workers, Redis, Postgres): the lessons in Sentry's production fix history. Use for /hstack-python or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

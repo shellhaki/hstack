@@ -1,11 +1,13 @@
 ---
 name: hstack-go-errors
-description: "Go error handling: creating, wrapping, inspecting, joining, logging and panicking, plus structured errors with samber/oops. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go error handling: creating, wrapping, inspecting, joining, logging and panicking, plus structured errors with samber/oops. Use /hstack-go-errors or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: errors
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you create, wrap, check, log or return errors in Go, or when you review code that does.
 Every error is either handled or returned with context. A silent failure and a duplicate log line are equally wrong.

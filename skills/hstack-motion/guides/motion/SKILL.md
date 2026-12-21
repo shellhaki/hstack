@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-motion
-description: "How things move. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "How things move. Use /hstack-motion-motion or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # How things move
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Motion is what separates a launch video from a slideshow. The kit supplies the **primitives** (springs,
 easing, timing to words, transitions, sound). The scenes are yours: build them for the direction you

@@ -1,7 +1,7 @@
 ---
 name: hstack-understand
-description: "Understand the task. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Understand the task. Use for /hstack-understand or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

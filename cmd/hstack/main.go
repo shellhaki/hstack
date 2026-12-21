@@ -1,5 +1,4 @@
-// Command hstack installs hstack for Claude Code, Muse Code, Codex or Hermes Agent: the skills (hstack,
-// hstack-team, hstack-swarm, hstack-team-swarm, hstack-ui, hstack-motion, hstack-research, hstack-learn, hstack-update) and the worker sub-agents (hstack-worker, hstack-reviewer).
+// Command hstack installs skills and worker definitions for supported coding agents.
 //
 //	hstack            install for Claude Code (same as `hstack install`)
 //	hstack install    [--agent claude|muse|codex|hermes]
@@ -103,21 +102,73 @@ func ask(prompt, def string) string {
 	return line
 }
 
-// install extracts the embedded files into ~/.config/hstack and links skills (and, for Claude Code,
-// sub-agents) where the agent loads them.
-func install(agent string) error {
-	dst := hstackHome()
-	// Start from a clean copy, so skills removed from hstack don't linger.
-	for _, sub := range []string{"skills", "agents", "models"} {
-		if err := os.RemoveAll(filepath.Join(dst, sub)); err != nil {
-			return err
-		}
-	}
-	err := fs.WalkDir(hstack.Assets, ".", func(p string, d fs.DirEntry, err error) error {
+// Collect the public names from the packaged frontmatter. Topic guides may be
+// several directories below a skill, even on hosts with a flat skill picker.
+func skillPaths() (map[string]string, error) {
+	result := make(map[string]string)
+	err := fs.WalkDir(hstack.Assets, "skills", func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		target := filepath.Join(dst, p)
+		if entry.IsDir() || entry.Name() != "SKILL.md" {
+			return nil
+		}
+		data, err := hstack.Assets.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		lines := strings.SplitN(string(data), "\n", 4)
+		if len(lines) < 3 || lines[0] != "---" || !strings.HasPrefix(lines[1], "name: ") {
+			return fmt.Errorf("missing skill name in %s", path)
+		}
+		name := strings.TrimSpace(strings.TrimPrefix(lines[1], "name: "))
+		if name != "hstack" && (!strings.HasPrefix(name, "hstack-") || strings.ContainsFunc(name, func(r rune) bool {
+			return !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-')
+		})) {
+			return fmt.Errorf("invalid skill name %q in %s", name, path)
+		}
+		if prior, ok := result[name]; ok {
+			return fmt.Errorf("duplicate %s in %s and %s", name, prior, path)
+		}
+		result[name] = filepath.Dir(path)
+		return nil
+	})
+	return result, err
+}
+
+func ownsLink(path, root string) bool {
+	dest, err := os.Readlink(path)
+	if err != nil {
+		return false
+	}
+	if !filepath.IsAbs(dest) {
+		dest = filepath.Join(filepath.Dir(path), dest)
+	}
+	rel, err := filepath.Rel(root, dest)
+	return err == nil && filepath.IsLocal(rel) && rel != "."
+}
+
+// Prepare a complete bundle on the same volume before replacing installed files.
+// Keep the previous directories for rollback until every rename has succeeded.
+func replaceAssets(dst string) error {
+	if err := os.MkdirAll(dst, 0755); err != nil {
+		return err
+	}
+	stage, err := os.MkdirTemp(dst, ".install-")
+	if err != nil {
+		return err
+	}
+	cleanup := true
+	defer func() {
+		if cleanup {
+			os.RemoveAll(stage)
+		}
+	}()
+	err = fs.WalkDir(hstack.Assets, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		target := filepath.Join(stage, p)
 		if d.IsDir() {
 			return os.MkdirAll(target, 0o755)
 		}
@@ -130,13 +181,76 @@ func install(agent string) error {
 	if err != nil {
 		return err
 	}
+
+	type move struct{ from, to string }
+	var applied []move
+	rename := func(from, to string) error {
+		if err := os.Rename(from, to); err != nil {
+			for i := len(applied) - 1; i >= 0; i-- {
+				m := applied[i]
+				if rollback := os.Rename(m.to, m.from); rollback != nil {
+					cleanup = false
+					return fmt.Errorf("install failed (%v), recovery files retained at %s: %w", err, stage, rollback)
+				}
+			}
+			return err
+		}
+		applied = append(applied, move{from, to})
+		return nil
+	}
+	groups := []string{"skills", "agents", "models"}
+	existing := make(map[string]bool)
+	for _, group := range groups {
+		path := filepath.Join(dst, group)
+		info, err := os.Lstat(path)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if !info.IsDir() {
+			return fmt.Errorf("refusing to replace non-directory %s", path)
+		}
+		existing[group] = true
+	}
+	for _, group := range groups {
+		live := filepath.Join(dst, group)
+		if existing[group] {
+			if err := rename(live, filepath.Join(stage, "old-"+group)); err != nil {
+				return err
+			}
+		}
+		if err := rename(filepath.Join(stage, group), live); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// install extracts the embedded files into ~/.config/hstack and links skills (and, for Claude Code,
+// sub-agents) where the agent loads them.
+func install(agent string) error {
+	paths, err := skillPaths()
+	if err != nil {
+		return err
+	}
+	dst := hstackHome()
+	if err := replaceAssets(dst); err != nil {
+		return err
+	}
 	link := func(src, dest string) error {
 		if fi, err := os.Lstat(dest); err == nil {
-			if fi.Mode()&os.ModeSymlink == 0 {
+			if fi.Mode()&os.ModeSymlink == 0 || !ownsLink(dest, dst) {
 				fmt.Printf("  skip %s: exists and is not an hstack link\n", dest)
 				return nil
 			}
-			_ = os.Remove(dest)
+			if current, _ := os.Readlink(dest); current == src {
+				return nil
+			}
+			if err := os.Remove(dest); err != nil {
+				return err
+			}
 		}
 		if err := os.Symlink(src, dest); err != nil {
 			return err
@@ -153,17 +267,33 @@ func install(agent string) error {
 			return err
 		}
 		// Drop our links whose skill or agent no longer exists.
-		old, _ := os.ReadDir(target)
+		old, err := os.ReadDir(target)
+		if err != nil {
+			return err
+		}
 		for _, e := range old {
 			p := filepath.Join(target, e.Name())
-			if dest, err := os.Readlink(p); err == nil && strings.HasPrefix(dest, dst+string(os.PathSeparator)) {
-				if _, err := os.Stat(dest); os.IsNotExist(err) {
-					_ = os.Remove(p)
+			if ownsLink(p, filepath.Join(dst, sub)) && (e.Name() == "hstack" || strings.HasPrefix(e.Name(), "hstack-")) {
+				if _, err := os.Stat(p); os.IsNotExist(err) {
+					if err := os.Remove(p); err != nil {
+						return err
+					}
 					fmt.Printf("  %s %s\n", dim("removed"), p)
 				}
 			}
 		}
-		entries, _ := os.ReadDir(filepath.Join(dst, sub))
+		if sub == "skills" {
+			for name, relative := range paths {
+				if err := link(filepath.Join(dst, relative), filepath.Join(target, name)); err != nil {
+					return err
+				}
+			}
+			continue
+		}
+		entries, err := os.ReadDir(filepath.Join(dst, sub))
+		if err != nil {
+			return err
+		}
 		for _, e := range entries {
 			if err := link(filepath.Join(dst, sub, e.Name()), filepath.Join(target, e.Name())); err != nil {
 				return err
@@ -278,13 +408,21 @@ func cmdUninstall() error {
 		"agents": {filepath.Join(claudeHome(), "agents")},
 	}
 	for sub, dirs := range targets {
-		entries, _ := os.ReadDir(filepath.Join(hstackHome(), sub))
-		for _, e := range entries {
-			for _, dir := range dirs {
-				p := filepath.Join(dir, e.Name())
-				if fi, err := os.Lstat(p); err == nil && fi.Mode()&os.ModeSymlink != 0 {
-					_ = os.Remove(p)
-					fmt.Println("  removed", p)
+		for _, dir := range dirs {
+			entries, err := os.ReadDir(dir)
+			if os.IsNotExist(err) {
+				continue
+			}
+			if err != nil {
+				return err
+			}
+			for _, entry := range entries {
+				path := filepath.Join(dir, entry.Name())
+				if (entry.Name() == "hstack" || strings.HasPrefix(entry.Name(), "hstack-")) && ownsLink(path, filepath.Join(hstackHome(), sub)) {
+					if err := os.Remove(path); err != nil {
+						return err
+					}
+					fmt.Println("  removed", path)
 				}
 			}
 		}
@@ -303,7 +441,7 @@ func main() {
 	cmd, args := "install", []string{}
 	if len(os.Args) > 1 {
 		cmd, args = os.Args[1], os.Args[2:]
-		if strings.HasPrefix(cmd, "-") {
+		if cmd == "--agent" || strings.HasPrefix(cmd, "--agent=") {
 			cmd, args = "install", os.Args[1:]
 		}
 	}

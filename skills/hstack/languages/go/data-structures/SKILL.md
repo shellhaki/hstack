@@ -1,11 +1,13 @@
 ---
 name: hstack-go-data-structures
-description: "Go slices, maps, arrays, container/list/heap/ring, strings.Builder vs bytes.Buffer, bufio, generic collections, pointers (unsafe, weak), and copy semantics. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go slices, maps, arrays, container/list/heap/ring, strings.Builder vs bytes.Buffer, bufio, generic collections, pointers (unsafe, weak), and copy semantics. Use /hstack-go-data-structures or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: data structures
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you pick a collection type, size or grow a slice or map, build strings, write a generic container, or touch `unsafe` or `weak`.
 Choose by access pattern and allocation cost, not by habit.

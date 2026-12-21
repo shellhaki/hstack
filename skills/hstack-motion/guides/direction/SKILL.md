@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-direction
-description: "Direction: decide what this video looks and feels like. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Direction: decide what this video looks and feels like. Use /hstack-motion-direction or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Direction: decide what this video looks and feels like
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Every product is different, so every video must look different. The kit gives you techniques (springs,
 transitions, timing to words); it does not give you a video. Before the storyboard, choose a

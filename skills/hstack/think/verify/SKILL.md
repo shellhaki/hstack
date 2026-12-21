@@ -1,7 +1,7 @@
 ---
 name: hstack-verify
-description: "Verify before you say done. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Verify before you say done. Use for /hstack-verify or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -15,12 +15,13 @@ themselves wrong before anyone else does. This guide is that habit as steps.
 the main criterion. L runs everything.
 
 ## Steps
-1. **Run every done command** from the brief and `MAP.md`. Record the real counts: passed, failed,
-   skipped. Compare with the baseline in `MAP.md`: any new failure is yours.
+1. **Run applicable authorized checks** from the brief and project instructions. Inspect commands for
+   side effects before executing. Preserve the actual exit status. Check test discovery, skipped cases
+   and whether the changed target ran. Investigate new failures against the baseline before assigning a cause.
 2. **Go through `TASK.md` line by line.** For each criterion and each IMPLIED item, write the
    evidence: the test that asserts it, or the command or request you ran and its output. No
    evidence means not done. Say so.
-3. **Run the real thing once**, outside the tests, where you can:
+3. **Exercise the real path** where authorized, using a local or isolated target:
    - an endpoint: `curl` it, including one error case
    - a CLI: run it
    - a UI: load the page and capture it
@@ -28,12 +29,9 @@ the main criterion. L runs everything.
 
    Mocks hide real behavior: types, headers, time zones, permissions.
 4. **Prove your key tests can fail.** For the one or two tests that guard the main criterion:
-   1. Back up the file inside the project (`mkdir -p .hstack/work/tmp && cp <file> .hstack/work/tmp/`),
-      never to `/tmp`. Then break the code on purpose (flip a condition, return early).
-   2. Run the test and confirm it fails.
-   3. Restore the code and confirm it passes.
-
-   A test that passes either way proves nothing.
+   Use a recorded pre-fix failure or an isolated negative fixture. Check that the failure was
+   the intended assertion, then run the corrected case. Never mutate the live working tree to
+   simulate a bug. If a negative control is unavailable, state the gap.
 5. **Review your diff as a hostile senior.** Read every changed line and check:
    - Is debug output, commented-out code or a TODO left in?
    - Is anything unused (code, imports, files)?

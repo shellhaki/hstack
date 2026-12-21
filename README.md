@@ -19,7 +19,7 @@ And if you do have a frontier model, it can direct a cheaper worker through the 
 Models fail at real engineering tasks less from missing knowledge than from missing process: coding before exploring, writing tests that only confirm their own assumptions, missing the race condition, declaring done without evidence. That process — the loop senior engineers run by habit — is what hstack encodes as skills any model can load:
 
 - **A fixed loop:** understand, explore, plan, tests that can fail, build, verify with evidence.
-- **Routed depth:** security, data/money, UI, motion, research, and language guides (Go, TypeScript, Python), opened only when the task triggers them.
+- **Routed depth:** UI, security, data, APIs, architecture, delivery, performance, research and [language guides](skills/hstack/DOMAINS.md), opened only when the task triggers them.
 - **A trap table:** one-line rules for the mistakes that actually break production work — money in integer minor units, claims made atomic, dedupe in shared stores, sandbox is not live.
 - **Evidence before 'done':** counts, mutation proofs, and an explicit not-verified list — so "it works" is a claim with receipts.
 
@@ -52,6 +52,27 @@ Frontier tokens cost far more than small-model tokens, so there is a second way 
 | Review rounds add up | One correction round by default, and short directives |
 | The task is too vague for a small model | The frontier stays involved longer: more plan iterations, still terse |
 
+## Automatic routing and manual skills
+
+Start with `/hstack` and describe the result. The model selects guides before sizing the work and
+checks again when another risk appears. For example, a checkout dialog can need layout, accessibility,
+forms and payment replay checks. A code review stays read-only. See the [full skill index](skills/hstack/DOMAINS.md)
+for manual names such as `/hstack-visual`, `/hstack-a11y`, `/hstack-api`, `/hstack-debug` and `/hstack-rust`.
+Use the host's own skill picker or invocation syntax where slash commands differ.
+
+Try the optional candidate lookup from a clone with
+`echo 'Fix keyboard focus in Checkout.tsx' | python3 skills/hstack/route.py`.
+It matches text locally. The model chooses applicable guides and reads them itself. There is no background
+process. Run `python3 -B evals/test_routes.py` and `go test . ./cmd/...` to check routing and installation. Use `bash evals/validate.sh` for the separate benchmark fixtures.
+The [research notes](docs/skill-research.md) explain the choices and how to measure improvements.
+Earlier benchmark numbers describe the earlier skill set.
+
+Use `route.py --compact` for a shorter first selection. The model revisits deferred specialists
+when a decision arises. Examples include `/hstack-reasoning`, `/hstack-recovery`, `/hstack-completeness`,
+`/hstack-typography`, `/hstack-fidelity` and `/hstack-critique`.
+See the [1.7 research and browser trial](docs/skill-iteration.md) and
+[regression checks](evals/README.md#regression-checks). Run `bash evals/check.sh` locally.
+
 ## Skills and sub-agents
 
 | | Type | Role |
@@ -60,7 +81,7 @@ Frontier tokens cost far more than small-model tokens, so there is a second way 
 | [`hstack-team`](skills/hstack-team/SKILL.md) | skill, `/hstack-team` (frontier) | Orchestration: asks for a valid, smaller worker model, then runs the senior-engineer loop: task size, brief, plan review, build review, one correction round, token discipline |
 | [`hstack-swarm`](skills/hstack-swarm/SKILL.md) | skill, `/hstack-swarm` | Solo parallel: the running model splits the work and builds independent parts with parallel copies of itself, then an independent reviewer |
 | [`hstack-team-swarm`](skills/hstack-team-swarm/SKILL.md) | skill, `/hstack-team-swarm` | Team parallel: the frontier directs several smaller workers on independent parts, then an independent reviewer |
-| [`hstack-ui`](skills/hstack-ui/SKILL.md) | skill, `/hstack-ui` | UI work from real references: a design system first, then pages built only from it, reviewed by screenshot |
+| [`hstack-ui`](skills/hstack-ui/SKILL.md) | skill, `/hstack-ui` | UI work grounded in the product, verified with screenshots, keyboard checks and recovery paths |
 | [`hstack-motion`](skills/hstack-motion/SKILL.md) | skill, `/hstack-motion` | Motion-graphics videos from a prompt or a codebase: storyboard first, scenes built in Remotion from a starter kit, voice and sound timed to words, reviewed as stills |
 | [`hstack-learn`](skills/hstack-learn/SKILL.md) | skill, `/hstack-learn` | Compiles a library or tool's codebase into a ready-to-use skill, pinned to the version in use: how it works inside, proved usage examples, where to fix what and how to fix it upstream. Installs for this project (`.hstack/plugins/`) or globally |
 | [`hstack-update`](skills/hstack-update/SKILL.md) | skill, `/hstack-update` | Updates hstack to the latest skills and sub-agents in every harness it is installed in, and lists the skill versions that changed |

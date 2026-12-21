@@ -1,11 +1,13 @@
 ---
 name: hstack-go-cli
-description: "Go command-line tools: command tree and flags with cobra, layered config with viper (flag, env, file, default), exit codes, stdout vs stderr, signals, version stamping, shell completion and CLI tests. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go command-line tools: command tree and flags with cobra, layered config with viper (flag, env, file, default), exit codes, stdout vs stderr, signals, version stamping, shell completion and CLI tests. Use /hstack-go-cli or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: command-line tools
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you build or change a Go CLI: commands, flags, config files, env vars, exit codes or CLI tests.
 Follow the stack the project already uses (cobra, viper, urfave/cli or plain `flag`). A tiny single-purpose tool with no subcommands and few flags needs only the standard `flag` package.

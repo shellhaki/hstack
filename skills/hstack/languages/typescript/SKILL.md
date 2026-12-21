@@ -1,7 +1,7 @@
 ---
 name: hstack-typescript
-description: "TypeScript conventions observed in vscode, TypeScript, angular and next.js: commit format, strictness scoping, any-avoidance, typecheck before claiming. Part of the hstack skill: loaded through ROUTES.md whenever the task touches TypeScript, not on its own."
-user-invocable: false
+description: "TypeScript conventions observed in vscode, TypeScript, angular and next.js: commit format, strictness scoping, any-avoidance, typecheck before claiming. Use for /hstack-typescript or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

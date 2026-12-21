@@ -1,7 +1,7 @@
 ---
 name: hstack-practice
-description: "Engineering practice. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Engineering practice. Use for /hstack-practice or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

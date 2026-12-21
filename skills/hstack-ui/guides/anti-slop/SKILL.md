@@ -1,32 +1,24 @@
 ---
 name: hstack-ui-anti-slop
-description: "Anti-slop rules. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Anti-slop rules. Use /hstack-ui-anti-slop or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Anti-slop rules
 
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
+
 Banned defaults: each is what a model produces when nothing tells it otherwise. Rules marked (taste)
 are adapted from tasteskill by [Leonxlnx](https://github.com/Leonxlnx/taste-skill).
 
 ## System
-- One system per project: one spacing scale, one type scale, one radius family, one button shape,
-  one card recipe, one border style (taste). Never add a second.
-- Only values from `DESIGN.md`. No arbitrary Tailwind values (`p-[13px]`, `text-[#7c3aed]`).
-- No default purple or indigo gradients, no glassmorphism, no glow, unless `DESIGN.md` names them.
-- No emoji as icons or bullets; one icon set, one stroke width.
-- No hand-built components: install them from the registry (`guides/components/SKILL.md`).
+
+Preserve the project's own type, spacing, radius and color choices. Check the existing components first. Use native controls or project primitives unless a registry policy applies. Prefer a deliberate family of shapes over an identical card around every block. A user-specified style or supplied design takes precedence over these defaults.
 
 ## Type
-- **Monospace only for real code and real data:** code, IDs a user copies, timestamps and numbers in
-  tables. Never for headings, labels, status messages, buttons or decoration.
-- **No kicker labels as a pattern:** no numbered eyebrows ("01 —", "STEP 02"), no fake codes
-  ("TK-01 · SAMPLE"), no small uppercase letter-spaced text above every heading. At most one eyebrow
-  per page, in sentence case, and only when it adds information the heading lacks.
-- Uppercase is for short UI labels the design system names (a badge, a table header), not for copy.
-- Status and helper text use the body font at the muted color, in sentence case.
-- One display face and one text face (they may be the same family); no third font for "flavour".
+
+Make role differences legible through scale, weight, measure and spacing. Avoid stock labels above every heading or decorative code fragments unrelated to the product. Choose fonts for the actual language and display size. Inspect the longest real label and a narrow viewport before polishing.
 
 ## No formula landing pages
 These read as generated and bore people. Don't build them unless the user asks for that layout:
@@ -34,7 +26,7 @@ These read as generated and bore people. Don't build them unless the user asks f
   colored word, a grey subline, two buttons ("Try the demo" + "See how it works"), and a card floating
   on the right.
 - **Decorative noise behind the hero:** diagonal streaks, shooting-star lines, beams, glowing orbs,
-  dot or line grids. (No grids, ever, unless the user explicitly asks for one.)
+  dot or line grids.
 - **The default dark-tech look:** near-black with one generic blue, indigo or violet accent and a glow.
 - **The section conveyor:** hero → logo strip → three feature cards → steps → testimonials → pricing →
   CTA band → footer, every section the same width and rhythm.
@@ -44,8 +36,8 @@ section 0): what the product actually is and does decides the first screen. One 
 varied rhythm (full-bleed, narrow, split), and at least one section that only this product could have.
 
 ## Layout
-- Equal left and right edges on every section; one content width (taste).
-- Not everything centered: centered only for a short hero or a single call to action.
+- Align related content to shared edges. Break the grid only for a clear visual purpose.
+- Choose alignment by reading order. Long or repeated text usually benefits from a stable starting edge.
 - One primary action per view. Secondary actions are visually quieter.
 - Every page works at 390px wide with no horizontal scroll.
 
@@ -67,12 +59,9 @@ varied rhythm (full-bleed, narrow, split), and at least one section that only th
 - A text-only card is allowed only for content that has nothing to show (a quote, a legal note).
 
 ## Motion and imagery
-- One animated background per page, from a motion registry, named in `DESIGN.md`, in theme colors
-  (`guides/motion/SKILL.md`). Not a stack of effects, not behind body text, never without a reduced-motion
-  fallback.
-- Icons from the one library `DESIGN.md` names; logos from svgl, Simple Icons or the brand
-  (`guides/icons/SKILL.md`). Never a hand-drawn SVG icon or logo, never a "Trusted by" row of logos the
-  user didn't give as real customers.
+
+Keep static layouts where movement adds nothing. Use project motion and icon conventions.
+Choose original or supplied material and legitimate brand assets. Never imply nonexistent customers or partnerships.
 
 ## Content
 - Real copy from the brief, or `[NEED: what]`. Never lorem ipsum, invented customers, logos,
@@ -83,5 +72,5 @@ varied rhythm (full-bleed, narrow, split), and at least one section that only th
 
 ## States
 - Every list, table and data view has empty, loading and error states.
-- Every interactive element has hover, focus-visible and disabled states; focus is never removed.
+- Keep focus visible. Check hover where available, touch equivalents and disabled or busy states where applicable.
 - Text contrast at least 4.5:1 (3:1 for large text).

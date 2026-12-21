@@ -18,12 +18,29 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 AGENT=${HSTACK_AGENT:-claude}
 
 link() { # source dest
-  if [ -e "$2" ] && [ ! -L "$2" ]; then
+  if [ -L "$2" ]; then
+    case "$(readlink "$2")" in
+      "$HERE"/*|"$HOME/.config/hstack"/*) ;;
+      *) echo "skip $2: link managed elsewhere" >&2; return ;;
+    esac
+  elif [ -e "$2" ]; then
     echo "skip $(basename "$2"): $2 exists and is not an hstack link" >&2
     return
   fi
   ln -sfn "$1" "$2"
   echo "linked $2"
+}
+
+link_skills() {
+  local file name
+  while IFS= read -r -d '' file; do
+    name=$(sed -n '2s/^name: //p' "$file")
+    if ! [[ "$name" =~ ^hstack(-[a-z0-9-]+)?$ ]]; then
+      echo "Invalid skill name in $file" >&2
+      return 1
+    fi
+    link "${file%/SKILL.md}" "$BASE/skills/$name"
+  done < <(find "$HERE/skills" -name SKILL.md -type f -print0)
 }
 
 prune() { # dir: drop our links whose target no longer exists
@@ -39,7 +56,7 @@ case "$AGENT" in
     BASE=${1:-$HOME/.claude}
     mkdir -p "$BASE/skills" "$BASE/agents"
     prune "$BASE/skills"; prune "$BASE/agents"
-    for skill in "$HERE"/skills/*/; do link "${skill%/}" "$BASE/skills/$(basename "$skill")"; done
+    link_skills
     for agent in "$HERE"/agents/*.md; do link "$agent" "$BASE/agents/$(basename "$agent")"; done
     echo "Done. In Claude Code, run /hstack (or /hstack-team on your frontier model to direct a smaller worker)."
     ;;
@@ -47,14 +64,14 @@ case "$AGENT" in
     BASE=$HOME/.agents
     mkdir -p "$BASE/skills"
     prune "$BASE/skills"
-    for skill in "$HERE"/skills/*/; do link "${skill%/}" "$BASE/skills/$(basename "$skill")"; done
+    link_skills
     echo "Done. In Muse Code, run /hstack (or /hstack-team on your frontier model, e.g. muse-wonder-1.0, to direct a smaller worker)."
     ;;
   codex)
     BASE=$HOME/.agents
     mkdir -p "$BASE/skills"
     prune "$BASE/skills"
-    for skill in "$HERE"/skills/*/; do link "${skill%/}" "$BASE/skills/$(basename "$skill")"; done
+    link_skills
     echo "Skills linked. Codex sub-agents (hstack_worker, hstack_reviewer, hstack_researcher) are not linked:"
     echo "  they are generated TOML in \${CODEX_HOME:-~/.codex}/agents. Write them with: hstack install --agent codex"
     echo "Done. In Codex, run /hstack (or /hstack-team on your frontier model to direct a smaller worker)."
@@ -63,7 +80,7 @@ case "$AGENT" in
     BASE=${HERMES_HOME:-$HOME/.hermes}
     mkdir -p "$BASE/skills"
     prune "$BASE/skills"
-    for skill in "$HERE"/skills/*/; do link "${skill%/}" "$BASE/skills/$(basename "$skill")"; done
+    link_skills
     echo "Done. In Hermes Agent, run /hstack (or /hstack-team on your frontier model; its worker is a separate \`hermes chat\` process)."
     ;;
   *)

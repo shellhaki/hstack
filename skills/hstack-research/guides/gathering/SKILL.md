@@ -1,11 +1,13 @@
 ---
 name: hstack-research-gathering
-description: "Gathering (worker). Part of the hstack-research skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Gathering (worker). Use /hstack-research-gathering or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Gathering (worker)
+
+For direct use, resolve this folder’s real path first. The hstack-research skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 You answer one question from the brief and write `notes/<q>.md` from `templates/notes.md`. The frontier
 will read your notes, not the sources, so the notes must stand on their own.

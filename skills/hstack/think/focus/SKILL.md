@@ -1,7 +1,7 @@
 ---
 name: hstack-focus
-description: "Stay on track. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Stay on track. Use for /hstack-focus or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -31,8 +31,8 @@ Stamp each phase when it starts (`date +%H:%M`). The reviewer uses the stamps to
 An attempt is one change followed by the check that should prove it.
 - **After 2 failed attempts with the same approach:** stop. Write down why you think it fails. Pick a
   different approach, or read `engineering/debug/SKILL.md` if you don't know the cause.
-- **After 3 failed attempts on one problem, whatever the approach:** send a `QUESTION`
-  (`think/escalate/SKILL.md`) with what you tried and the results.
+- **After repeated failures:** follow `hstack-recovery` and recheck assumptions. Ask a focused
+  question only if a decision, permission or missing resource blocks progress, or the brief requires escalation.
 - Never undo the reviewer's instructions or the brief's constraints to make a check pass.
 
 ## Loop signs: stop when you see one

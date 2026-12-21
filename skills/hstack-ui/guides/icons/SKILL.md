@@ -1,18 +1,20 @@
 ---
 name: hstack-ui-icons
-description: "Icons and logos. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Icons and logos. Use /hstack-ui-icons or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Icons and logos
+
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Icons come from one icon library; logos come from the brand itself. Never draw an icon or a logo,
 and never use emoji as icons.
 
 ## Icons: one library per project
 `DESIGN.md` names the library, the style (stroke or solid), the stroke width and the sizes. Default:
-**Hugeicons** (free set, about 4,000 icons, stroke style).
+reuse the installed set. For a new React project considering Hugeicons, verify the package and license before installing. Example:
 ```
 npm install @hugeicons/react @hugeicons/core-free-icons
 ```
@@ -32,7 +34,7 @@ Browse visually at https://hugeicons.com/icons.
   or `@lucide-animated`, matching the project's library (`npx shadcn@latest search @hugeicons-animated -q "<word>"`).
 - Not in the library: search by meaning across sets on Iconify,
   `curl -s "https://api.iconify.design/search?query=<word>&limit=10"`, and use only results from the
-  same style. Nothing fits: send a `QUESTION`.
+  same style. If none fits, prefer a clear text label over a misleading symbol.
 - Sizes: one or two (for example 16 in controls, 20 in navigation), from `DESIGN.md`. Color is
   `currentColor`, so icons follow the text color.
 - An icon is never the only label for an action, unless the icon is universal (close, search, menu);

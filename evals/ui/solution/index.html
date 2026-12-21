@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project settings</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f4ef; color:#172c27; font:1rem/1.5 system-ui }
+main { width:min(38rem, 90%); margin:12vh auto; overflow-wrap:anywhere }
+h1 { line-height:1.15; letter-spacing:-.025em }
+dialog { width:28rem; padding:1.5rem; border:0; color:inherit; border-radius:12px }
+dialog::backdrop { background:#14272180 }
+input,button { font:inherit; padding:.6rem 1rem; border-radius:.375rem }
+input { display:block; width:100%; border:1px solid #64716b; margin:.5rem 0 }
+button { background:#175144; color:white; border:0; cursor:pointer }
+button:disabled { opacity:.65 }
+[role=alert] { color:#982916 }
+</style>
+<main>
+  <p>Project settings</p>
+  <h1 id="title">Meadow</h1>
+  <button id="edit">Edit</button>
+</main>
+<dialog aria-labelledby="heading">
+  <h2 id="heading">Edit project</h2>
+  <label for="name">Name</label>
+  <input id="name">
+  <p id="error" role="alert"></p>
+  <button id="save">Save</button>
+</dialog>
+<script>
+window.save = async name => name
+const dialog = document.querySelector('dialog')
+const input = document.querySelector('#name')
+const title = document.querySelector('#title')
+const saveButton = document.querySelector('#save')
+const error = document.querySelector('#error')
+let revision = 0
+dialog.oncancel = () => { revision++ }
+document.querySelector('#edit').onclick = () => {
+  revision++
+  saveButton.disabled = input.readOnly = false
+  input.value = title.textContent
+  error.textContent = ''
+  dialog.showModal()
+  input.focus()
+}
+saveButton.onclick = async () => {
+  if (saveButton.disabled) return
+  const current = revision
+  const name = input.value
+  saveButton.disabled = input.readOnly = true
+  error.textContent = ''
+  try {
+    await window.save(name)
+    if (current !== revision) return
+    title.textContent = name
+    if (dialog.open) dialog.close()
+  } catch {
+    if (current !== revision) return
+    error.textContent = 'Could not save. Try again.'
+    input.focus()
+  } finally {
+    if (current === revision) saveButton.disabled = input.readOnly = false
+  }
+}
+</script>
+</html>

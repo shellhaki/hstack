@@ -1,20 +1,20 @@
 ---
 name: hstack-ui-scroll
-description: "Smooth scrolling. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Smooth scrolling. Use /hstack-ui-scroll or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Smooth scrolling
+
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Smooth scrolling makes a long marketing page feel calm and lets scroll-linked motion stay in sync.
 It is a `DESIGN.md` choice (Motion section: `Scroll: Lenis` or `Scroll: native`), never added by
 default.
 
 ## When
-- **Use it by default** on every marketing, landing and editorial page: smooth scrolling is part of
-  the finish, with or without scroll-linked motion (reveals, sticky product walkthroughs, parallax).
-  Always with the reduced-motion fallback below.
+- Keep native scrolling unless smooth scrolling is explicitly part of the project direction.
 - **Don't** on app screens, dashboards, docs, forms, or anything with its own scroll areas (tables,
   chat, code). Native scrolling is faster to use there.
 

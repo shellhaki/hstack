@@ -1,7 +1,7 @@
 ---
 name: hstack-escalate
-description: "When to ask, and how. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "When to ask, and how. Use for /hstack-escalate or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -17,10 +17,9 @@ the reviewer's time. Use these rules.
 - **Two reasonable readings** of the brief lead to different code (`think/understand/SKILL.md`, the
   ambiguity test).
 - Two criteria, or a criterion and a constraint, **conflict**.
-- The next step is **destructive or external**: deleting data, a migration on shared data, calling a
-  paid or real service, needing a secret.
-- You failed **3 attempts** on one problem (`think/focus/SKILL.md`).
-- The evidence contradicts the brief: the code doesn't work the way the brief assumes.
+- The next step requires additional authorization, such as a destructive migration, a paid call or external publication. Reuse existing authorization within its scope.
+- Recovery identified a concrete blocker that only the user or reviewer can resolve.
+- Evidence contradicts a consequential assumption and the correct outcome cannot be determined from the brief or project.
 
 ## Don't ask when
 - The answer is in the code, the docs or the installed library. Look it up (`think/explore/SKILL.md`,

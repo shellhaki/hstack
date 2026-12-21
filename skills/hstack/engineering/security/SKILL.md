@@ -1,7 +1,7 @@
 ---
 name: hstack-security
-description: "Security in everyday code. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Security in everyday code. Use for /hstack-security or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -39,21 +39,24 @@ touches another user's data.
 ## Secrets and tokens
 - Secrets come from the environment or the project's secret store; never in code, tests, fixtures or
   logs.
+- Inventory required variable names, owning service, environment and provisioning source. Check presence without printing values. Keep examples synthetic and credentials out of client bundles, failure traces and screenshots.
 - Compare tokens and signatures with a constant-time function. Verify webhook signatures over the raw
   body, before parsing.
-- Tokens and reset links expire and work once. Passwords use the project's existing hashing (bcrypt,
+- Enforce the intended lifetime and reuse policy. Reset links must expire and support a single successful redemption. Passwords use the project's existing hashing (bcrypt,
   argon2), never a plain hash.
 
 ## Abuse
 Login, sign-up, reset and anything that sends email or costs money need a rate limit, if the project
-has one. Anything a user can repeat (payment, vote, invite) is idempotent (`engineering/data/SKILL.md`).
+has one. Distinguish retries of one logical operation from deliberate separate actions. See `engineering/data/SKILL.md`.
 
 ## Test the bad paths
-For every handler you write or change, add at least:
-- a request without auth (expect 401)
-- a request from another user for this user's record (expect 403 or 404, never the data)
+For each changed handler, exercise the cases its access contract supports.
+- an anonymous request against a protected route, or intended anonymous behavior on a public route
+- a different account attempting to read or change a private record, with no disclosure or state change
 - one invalid input (expect a 4xx with a clear message, nothing stored)
 
 ## In your report
 List each handler you touched with the answers to the four questions. Anything you couldn't check goes
 under NOT VERIFIED.
+
+Reference: [OWASP Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).

@@ -1,11 +1,13 @@
 ---
 name: hstack-go-performance
-description: "Go performance: measure first, then optimize. Benchmarks, pprof, benchstat, execution trace, escape analysis, allocation and CPU patterns, GC and runtime tuning, I/O and HTTP tuning, caching. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go performance: measure first, then optimize. Benchmarks, pprof, benchstat, execution trace, escape analysis, allocation and CPU patterns, GC and runtime tuning, I/O and HTTP tuning, caching. Use /hstack-go-performance or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: performance
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when code is slow, allocates too much, or you are asked to write, run or compare a benchmark.
 Never optimize on a guess. Measure, change one thing, measure again.

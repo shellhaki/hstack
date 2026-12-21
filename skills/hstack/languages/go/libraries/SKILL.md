@@ -1,11 +1,13 @@
 ---
 name: hstack-go-libraries
-description: "The samber Go libraries lo (collection helpers), mo (Option, Result, Either), ro (reactive streams) and hot (in-memory cache): what each is for, key APIs, traps, and when the standard library is better. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "The samber Go libraries lo (collection helpers), mo (Option, Result, Either), ro (reactive streams) and hot (in-memory cache): what each is for, key APIs, traps, and when the standard library is better. Use /hstack-go-libraries or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: libraries (lo, mo, ro, hot)
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this only when the project already imports one of `github.com/samber/lo`, `mo`, `ro` or `hot`, or the user asked for it.
 Otherwise use the standard library. Do not add these libraries on your own.

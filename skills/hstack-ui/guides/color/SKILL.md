@@ -1,58 +1,24 @@
 ---
 name: hstack-ui-color
-description: "Choosing a color combination. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Choosing a color combination. Use /hstack-ui-color or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Choosing a color combination
 
-A palette is chosen once, in `DESIGN.md`, from real sources, and checked by a script. Never pick
-colors from memory ("a nice indigo"), and never take a reference site's colors.
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
-## 0. Start from the product, not from a default
-- **What the product already has decides first:** its logo, an existing brand color, its domain
-  (money, health, developer tools, kids), its material (paper, metal, plants, terminals). Pull the hex
-  values from the logo file when there is one.
-- **Banned defaults** (they mark a page as generated): a generic blue, indigo or violet accent
-  (Tailwind blue-500/600, indigo-500, violet-500 and their neighbours) on near-black; blue-to-purple
-  gradients; neon glows as the main color. Use them only when the brand itself is that color.
-- **Write 2–3 candidate palettes** in `DESIGN.md`, each with the product line it follows from and its
-  contrast results, then choose one and say why. Check the chosen accent next to the logo: they must
-  belong together.
+## Choose roles
 
-## 1. Pick a starting point (one of these)
-- **Curated palettes (default):** `<skill>/vendor/taste-skill/palettes.json`, by `id`, matched to the
-  trade.
-- **Complete shadcn themes from tweakcn:** list them with
-  `curl -s https://tweakcn.com/r/registry.json | grep -o '"name": *"[^"]*"'`, read one with
-  `curl -s https://tweakcn.com/r/themes/<name>.json` (all light and dark variables). Install it with
-  `npx shadcn@latest add https://tweakcn.com/r/themes/<name>.json`. Never pick a theme named after a
-  company or product (`supabase`, `vercel`, `claude`, `twitter`, `t3-chat` and similar): that is
-  someone else's brand. A tweakcn theme also sets fonts; keep the fonts from `DESIGN.md`.
-- **A scheme from one accent:** once the accent is chosen, generate the supporting colors:
-  `curl -s "https://www.thecolorapi.com/scheme?hex=<HEX without #>&mode=<mode>&count=5"`, where mode is
-  `monochrome`, `analogic`, `complement`, `analogic-complement` or `triad`. Read `colors[].hex.value`.
-- **Colormind** (palette suggestions, optionally around fixed colors):
-  `curl -s -X POST -d '{"model":"default"}' http://colormind.io/api/` returns five RGB colors; to keep
-  some, pass them and `"N"` for the rest: `{"model":"default","input":[[10,13,20],"N","N","N","N"]}`.
+For an existing project preserve its palette and inspect the affected semantic pairs. For new work start with brand assets, real surfaces, content and platform conventions. Compare plausible palettes only if the direction is open. The bundled vendor/taste-skill/palettes.json is an optional reference. Never upload a private palette to a public service.
 
-## 2. Turn it into roles
-Fill the `DESIGN.md` color roles: background, surface, surface-2, text, muted, border, primary,
-primary-text, danger, success, for light and dark if the project has both. Rules:
-- One accent (primary) and neutrals for everything else. A second hue only for meaning (danger,
-  success), never decoration.
-- Neutrals carry a little of the accent's hue (tinted greys), not pure grey next to a colored accent.
-- The accent appears rarely: primary actions, the active state, one highlight per view.
-- Different from the accent of every site in `guides/design-principles/SKILL.md` section 8.
-- The primary button is the inverted neutral by default (`guides/design-principles/SKILL.md` section 2).
+Map surface, text, muted text, actions, selection, focus, warning and danger across themes. Check foreground and background together. Keep decoration subordinate to meaning. If color carries information, provide a redundant label, pattern or icon. See hstack-palette for perceptual scales and gamut handling.
 
-## 3. Check contrast (required)
-After writing the theme into the CSS variables:
-```
-node <skill>/tools/contrast.mjs app/globals.css
-```
-It checks text on background, muted text, card, popover, primary, secondary, accent (4.5:1), and the
-primary, destructive and ring colors against the background (3:1), in `:root` and `.dark`. It must
-exit 0. For any single pair: `node <skill>/tools/contrast.mjs "#0a0d14" "#8ab4e8"`.
-Fix a failure by moving lightness, never by dropping the pair.
+## Verify real pairs
+
+Use `node <skill>/tools/contrast.mjs "#0008" "#fff"` for a foreground on a solid surface, or pass a CSS path for common shadcn tokens. The checker approximates sRGB, handles alpha in the foreground and recognizes simple :root and .dark blocks with whole-value aliases. It cannot evaluate selector specificity, conditional scopes, images, gradients, dynamic styles, translucent backgrounds or every CSS color space.
+
+Read the pairs it actually printed. Exit 0 covers only those pairs. An unresolved value needs a rendered check. Inspect the actual state under each theme and at the lowest-contrast point of any image. Test normal text at 4.5:1 and qualifying large text at 3:1. Check essential non-text indicators against adjacent colors at 3:1 where applicable. Never round a failing ratio into a pass.
+
+References include [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [simple alpha compositing](https://www.w3.org/TR/compositing-1/#simplealphacompositing).

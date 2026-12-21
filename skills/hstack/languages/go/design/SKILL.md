@@ -1,11 +1,13 @@
 ---
 name: hstack-go-design
-description: "Go design: constructors and functional options, avoiding init() and globals, resource lifecycle, timeouts, graceful shutdown, architecture sizing, project layout, manual dependency injection, and short sections for wire, dig, fx and samber/do. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go design: constructors and functional options, avoiding init() and globals, resource lifecycle, timeouts, graceful shutdown, architecture sizing, project layout, manual dependency injection, and short sections for wire, dig, fx and samber/do. Use /hstack-go-design or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: design, layout and dependency injection
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you create a new Go package, service or project, pick a folder layout, or wire dependencies.
 Match the structure the project already has. Add a pattern only when it solves a problem you can name.

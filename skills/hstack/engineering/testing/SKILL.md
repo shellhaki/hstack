@@ -1,7 +1,7 @@
 ---
 name: hstack-testing
-description: "Tests that catch bugs. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Tests that catch bugs. Use for /hstack-testing or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -49,7 +49,7 @@ test, and pass by luck of timing. Follow these rules.
   randomness. A test that passes 9 times in 10 is a failing test.
 
 ## Prove the test works
-For the tests that guard the main criteria, break the code on purpose and watch them fail
+For the tests that guard the main criteria, use the original failure or an isolated negative fixture
 (`think/verify/SKILL.md`, step 4). A test you never saw fail is a guess.
 
 ## For a bug fix

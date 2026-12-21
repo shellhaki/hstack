@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-transitions
-description: "Transitions. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Transitions. Use /hstack-motion-transitions or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Transitions
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 ## First choice: one element becomes the next screen
 The best handover is no transition at all: **an element of this scene turns into the next scene.**

@@ -1,11 +1,13 @@
 ---
 name: hstack-go-apis
-description: "Go API work: gRPC servers and clients (protobuf, status codes, interceptors, deadlines, bufconn tests), GraphQL (gqlgen and graph-gophers: schema, resolvers, DataLoaders, limits) and Swagger docs with swag. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go API work: gRPC servers and clients (protobuf, status codes, interceptors, deadlines, bufconn tests), GraphQL (gqlgen and graph-gophers: schema, resolvers, DataLoaders, limits) and Swagger docs with swag. Use /hstack-go-apis or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: gRPC, GraphQL and Swagger APIs
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you add or change a gRPC service, a GraphQL schema or resolver, or Swagger/OpenAPI annotations in a Go project.
 Use the stack the project already has. Treat the API layer as transport only: it translates and delegates to the service layer.

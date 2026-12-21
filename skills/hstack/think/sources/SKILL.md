@@ -1,7 +1,7 @@
 ---
 name: hstack-sources
-description: "Check the source, not your memory. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Check the source, not your memory. Use for /hstack-sources or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -26,11 +26,17 @@ an environment variable.
      `python -c "import x; help(x.y)"`.
    - CLI: `<tool> --help` and `<tool> <subcommand> --help`.
    - HTTP API: the OpenAPI document if it has one (`/openapi.json`), or the official docs page.
-3. **Write down where you read it:** the file and line or the command, in `PROGRESS.md`. The reviewer
-   may ask.
+3. **Track the evidence.** Use a file, symbol, official page or command. Add it to PROGRESS.md when the workflow uses that file.
 4. **Can't find it, or the docs are unclear?** Write a probe: a 5 to 15 line script that calls the
-   API and prints the result. Run it, then delete it. A probe settles in a minute what guessing
-   gets wrong for an hour.
+   API in an authorized, isolated environment. Avoid real purchases, messages and writes.
+   Redact sensitive output. Use disposable fixtures when live behavior cannot be safely checked.
+
+## External providers
+
+Check the dated provider documentation for the API version, environment, limits and regional support.
+Separate advertised capability from account eligibility and actual transaction behavior. Look for
+authorized account settings or sanitized receipts. If absent, report what is unknown. Do not
+activate an account, transmit private data or incur charges to establish a claim.
 
 ## The project's own code
 Before you call a function in this repo, open its definition. Read its parameters, return type,

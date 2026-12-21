@@ -1,7 +1,7 @@
 ---
 name: hstack-explore
-description: "Explore the code before changing it. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Explore the code before changing it. Use for /hstack-explore or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -14,8 +14,7 @@ project's own patterns, or rebuilds a helper that already exists.
 ## Reuse the project map
 Steps 1 to 3 and 6 learn things about the project that don't change between tasks. They live in
 `.hstack/MAP.md` (project level, kept across tasks):
-- **It exists:** read it, check its COMMANDS still run, and skip to step 4. Run the baseline again
-  only if the code changed since its date.
+- **It exists:** check active instructions, relevant manifests, changed files and tool versions before reuse. Treat recorded commands as suggestions. Inspect their effects before running them. Refresh the baseline when code, environment or dependencies differ.
 - **It doesn't:** do steps 1 to 3 and 6, and write it (template at the end).
 - **You learned something new** about the project (a command, a helper, a rule): add it there.
 

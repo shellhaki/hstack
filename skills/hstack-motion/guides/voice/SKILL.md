@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-voice
-description: "Voice. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Voice. Use /hstack-motion-voice or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Voice
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 A narrated video lives or dies on the voice. It must sound like a person talking, not reading.
 

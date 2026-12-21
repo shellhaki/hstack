@@ -1,11 +1,13 @@
 ---
 name: hstack-research-synthesis
-description: "Synthesis (frontier). Part of the hstack-research skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Synthesis (frontier). Use /hstack-research-synthesis or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Synthesis (frontier)
+
+For direct use, resolve this folder’s real path first. The hstack-research skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 You write `REPORT.md` from the notes only. Your output is the expensive part, so the report is short
 and every sentence is a conclusion or a decision, not a summary of the notes.

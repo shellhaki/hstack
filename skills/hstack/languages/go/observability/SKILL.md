@@ -1,11 +1,13 @@
 ---
 name: hstack-go-observability
-description: "Go observability: structured logging with log/slog, Prometheus metrics, OpenTelemetry tracing, profiling toggles, alerting, signal correlation, plus the samber/slog-* pipeline libraries. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go observability: structured logging with log/slog, Prometheus metrics, OpenTelemetry tracing, profiling toggles, alerting, signal correlation, plus the samber/slog-* pipeline libraries. Use /hstack-go-observability or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: observability
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you add or review logging, metrics, tracing, profiling endpoints or alerts in a Go service.
 A feature is not done until you can see it work in production.

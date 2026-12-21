@@ -1,11 +1,13 @@
 ---
 name: hstack-go-concurrency
-description: "Go goroutine lifecycle, channels and select, sync primitives, errgroup, worker pools, pipelines, and context.Context (cancellation, timeouts, values, HTTP and DB propagation). Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go goroutine lifecycle, channels and select, sync primitives, errgroup, worker pools, pipelines, and context.Context (cancellation, timeouts, values, HTTP and DB propagation). Use /hstack-go-concurrency or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: concurrency and context
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this before you write or review code that starts goroutines, uses channels or locks, shares state, or takes a `context.Context`.
 Treat every goroutine as a liability until you can say how it stops.

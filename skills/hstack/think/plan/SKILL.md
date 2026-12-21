@@ -1,7 +1,7 @@
 ---
 name: hstack-plan
-description: "Plan the work. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Plan the work. Use for /hstack-plan or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,7 @@ Read `TASK.md` and `MAP.md` before you start; the plan is built from them.
      changed lines)
 3. **Order the steps:**
    1. **The riskiest unknown first.** If the plan depends on something you haven't proven (a library
-      behaves a certain way, an API returns a certain shape, a migration works on the real
+      behaves a certain way, an API returns a certain shape, a migration works on representative data in a throwaway
       database), make the first step a small probe that proves it.
    2. Then the core path: the main criterion, end to end, as thin as possible.
    3. Then the edge cases, errors and states from `TASK.md` IMPLIED.

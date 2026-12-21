@@ -1,11 +1,13 @@
 ---
 name: hstack-go-debug
-description: "Go debugging specifics: reading panics and stack traces, the race detector, goroutine dumps, deadlocks and leaks, Delve, GODEBUG and pprof capture, flaky tests, and the common Go root causes. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go debugging specifics: reading panics and stack traces, the race detector, goroutine dumps, deadlocks and leaks, Delve, GODEBUG and pprof capture, flaky tests, and the common Go root causes. Use /hstack-go-debug or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: debug
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when Go code panics, hangs, races, leaks, gives a wrong result, or a build fails.
 It adds Go tools and root causes to the general debug guide (reproduce, one hypothesis, root cause, failing test, fix).

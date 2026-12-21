@@ -1,11 +1,13 @@
 ---
 name: hstack-ui-logo
-description: "Designing a logo, mark, app icon or favicon for the product. Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Designing a logo, mark, app icon or favicon for the product. Use /hstack-ui-logo or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Logo
+
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when the task is a logo, wordmark, monogram, brand mark, app icon or favicon for the product
 being built (not a third-party logo: those come from the brands themselves, `guides/icons/SKILL.md`).
@@ -146,20 +148,20 @@ mirror and rotation, favicon and app-icon contexts, and a shelf test against the
 
 Loop build and test at least twice.
 
-## 7. Checkpoint: show three concepts, then wait
+## 7. Concept review
 ```bash
 python3 $T/concept_sheet.py a.svg b.svg c.svg --lockups a-lockup.svg b-lockup.svg c-lockup.svg \
   --names "A" "B" "C" --notes "<one-line idea>" "…" "…" --recommend 1 --greyscale -o .hstack/ui/logo/concepts.png
 ```
 Look at the image yourself, then show it to the user. For each concept give the name, the mark type,
 the one-sentence idea, and 2–3 lines on why it fits the brief, with one honest risk. Then give your
-recommendation, and stop.
+recommendation. Pause for a choice when the user requests a checkpoint or the decision belongs to them.
 
 Show the concepts in greyscale first, so they are judged on form; a small color hint on your
-recommendation is fine. Build the full set (section 8) only after the user picks a direction. If they
+recommendation is fine. When the user delegated the decision, proceed with the strongest verified direction and state the assumption. If they
 want changes, go back to sections 5–6.
 
-## 8. The full set (after the user picks)
+## 8. Deliver the requested variants
 1. **Final geometry:** final geometry and optical corrections; the small-size cut; the thinned
    reversed version.
 2. **Color:** final colors, with one-color black, one-color white, brand-mono and greyscale versions.

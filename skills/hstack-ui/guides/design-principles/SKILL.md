@@ -1,21 +1,20 @@
 ---
 name: hstack-ui-design-principles
-description: "Design principles (compiled). Part of the hstack-ui skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Design principles (compiled). Use /hstack-ui-design-principles or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Design principles (compiled)
+
+For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 This is the design instruction the worker follows to write a project's `DESIGN.md`. It was compiled by
 a frontier model from nine products with excellent interfaces: Linear, Vercel, Stripe, Raycast,
 Resend, Figma, Notion, Supabase and Brimble (measured 2026-11-25: computed fonts, sizes, colors, radii
 and widths, plus full-page captures).
 
-It does **not** give you a font, a color or a layout to copy. It tells you **how to choose** them for
-the product in front of you, and **what never to choose**. The site notes at the end show what each
-site does well; they are evidence for the rules, never a template. A page that looks like one of
-them has failed.
+Treat the site observations as examples of different decisions. Preserve an existing product's identity and follow explicit reference-matching requests. For a new product, justify choices by the audience, task, content and available assets.
 
 ## 0. Start from the product, not from a look
 Write these four lines first, from the brief. Every later choice must follow from them.
@@ -25,142 +24,40 @@ Write these four lines first, from the brief. Every later choice must follow fro
    editorial, trustworthy", "bold, playful, loud". Not "modern" or "clean"; every site is that.
 3. **The product's own material:** what the product actually shows or makes (a dashboard, a waveform,
    a document, logs, a map, a photo, a receipt). That material becomes the imagery and the signature.
-4. **Light or dark first:** dark when the audience lives in dark tools (developers, creative pros,
-   night use); light for everyone else and for anything with photos, documents or long reading. Build
-   both only if the brief asks.
+4. **Viewing environment.** Inspect supported themes, device sizes, language and expected conditions. Preserve existing options.
 
-## 1. Type: one display face with character, one quiet text face
-What all nine do: the **display face carries the personality**; body text is a quiet, very readable
-sans. Headlines are **not bold**: display weights are 300 to 510 (Stripe 300, Figma 400, Vercel 400,
-Resend 400, Brimble 500, Notion 500, Linear 510). Large headlines have **negative tracking** (from
--1% at 40px to -6% at 64px+). Weight contrast comes from size, not from 700 or 800.
+## 1. Type
 
-How to choose:
-- Pick a pairing by `id` from `<skill>/vendor/taste-skill/type.json` whose `kinds` and `moods` match
-  the lines in step 0. Explain the match in one line.
-- **A serif display face over a sans text face** is the strongest way to look human and premium
-  (Brimble: Lora over IBM Plex Sans; Resend: Domaine over Inter). Choose it for warm, editorial,
-  trustworthy or crafted moods. Use a **sans display face** for precise, technical or fast moods.
-- **One family is fine** when it has a good variable weight axis (Linear: Inter at 510 and 590; Vercel:
-  Geist at 400 and 450). Two families is the maximum, plus a mono for real code.
-- Display weight: 400 to 500 (300 only for a light, airy mood). Text weight: 400, with 500 for UI
-  labels and buttons.
-- Sizes at 1440 wide: hero 56 to 80, section heading 32 to 48, card title 18 to 20, body 15 to 18,
-  UI and nav 13 to 14. Hero is about 4 times the body size. Line height: 1.0 to 1.1 for display,
-  1.5 to 1.6 for body.
-- **Two-tone headings** are allowed and work well: the first sentence in the text color, the
-  continuation in the muted color (Linear, Stripe, Figma, Supabase). Use it on section intros, not
-  everywhere.
+Start with the actual words. Identify the longest heading, smallest label, typical paragraph and repeated numeric value. Test them in the fonts that will really load. Compare rendered size, line breaks and readability before choosing a scale. A heavy headline, serif or mono face may fit when grounded in the identity. Follow hstack-typography for fallbacks, multilingual coverage and optical alignment.
 
-Never:
-- **Monospace for anything except real code, terminal output, logs, IDs and numbers in tables.** No mono
-  labels, status lines, captions, nav, buttons, headings or "technical-looking" decoration. Every one
-  of the nine uses mono only inside code blocks and logs. Mono UI text is the most common AI tell and
-  the user has rejected it.
-- Small uppercase letter-spaced eyebrows above headings, numbered kickers ("01 —"), fake codes.
-- Bold (700+) display headlines, all-caps headlines, or a third font for flavour.
-- The fonts that read as "AI default" when nothing was chosen: Space Grotesk, Space Mono, JetBrains
-  Mono or IBM Plex Mono as UI text, Poppins, Montserrat, Inter at 700 for headlines. Inter or Geist as
-  a *text* face is fine.
-- A reference's display face (Söhne, Domaine, Die Grotesk, figmaSans, ABC Favorit are also licensed).
+## 2. Color
 
-## 2. Color: neutrals do the work, the accent is rare
-What all nine do: 90% or more of every screen is neutrals. The **primary button is usually the
-text color inverted** (white on a dark page, black on a light page: Linear, Vercel, Raycast, Notion,
-Figma, Resend, Brimble). Only Stripe and Supabase make the primary button the brand color. The brand
-hue appears in one or two places per screen: a highlight word, one illustration, a status dot, a
-chart line.
+Choose a readable surface and foreground before accents. Decide which action should draw attention and where a status needs a distinct meaning. Inspect adjacent surfaces, focus, error and selection in each theme. Use guides/color/SKILL.md. Derive an identity from the product instead of avoiding an entire hue because another site uses it.
 
-How to choose:
-- Follow `guides/color/SKILL.md` for the source (a `palettes.json` id, a tweakcn theme, or a scheme from one
-  accent) and the contrast check.
-- Decide **neutral-first**: background, surface, border, text and muted text. Tint the neutrals a
-  little toward the accent hue, never pure grey next to a colored accent.
-- Dark pages: background near black (lightness 3 to 8%), surfaces lifted 3 to 6% with hairline borders
-  at about 8% white. Light pages: white or a warm off-white, sections may alternate between two
-  neutrals (Brimble, Notion).
-- **Choose the primary button:** inverted neutral by default. Use the accent for it only when the
-  brand color is part of how people recognise the product, and then keep the accent off everything
-  else on that screen.
-- Pick the accent hue from the product (green for growth or money, a warm hue for people and food,
-  blue for trust) and make it differ from every site in section 8 used as an accent there.
-- Secondary text is the muted color, not a smaller size: 60% to 65% contrast of the text color, and
-  still 4.5:1 against the background.
+## 3. Layout
 
-Never: purple-to-indigo gradients, neon glows, glass panels, gradient text on more than one word,
-more than one accent hue for decoration, or a color with no role in `DESIGN.md`.
+Choose a structure from the main task. A queue benefits from scanning and fast selection. A reading page needs a comfortable text measure. A product introduction needs credible evidence near the primary decision. Start with the content and establish shared edges. Vary density between groups, then resize until the layout needs to change. Design for intermediate widths too.
 
-## 3. Layout: one width, generous air, left-aligned structure
-What all nine do: one page width (about 1100 to 1340 px), large vertical gaps between sections
-(96 to 160 px), and **left-aligned section headings with the explanation to the right or below**
-(Linear, Vercel, Stripe, Supabase, Raycast). Centered layouts appear only for the hero and the final
-call to action (Notion, Resend, Brimble).
+## 4. Imagery
 
-How to choose:
-- Page width: 1120 to 1280; text blocks max about 640 (60 to 75 characters).
-- Section padding: 96 to 128 on desktop, 64 on phone. More air for calm moods, less for dense tools.
-- Pick **one** section pattern and repeat it: heading left + text right, or heading above + product
-  view below. Break it at most twice per page, on purpose.
-- Feature lists: a grid of 3 or 4 columns separated by **hairline borders**, each item with a small
-  icon, a 14 to 16 px title and two lines of muted text (Brimble, Resend, Stripe). This is the only
-  allowed text-only grid, and only after the main features have been shown as product (section 4).
-- Footer: a dense multi-column link grid in small muted text. It is quiet, never a second hero.
+Give imagery a job such as showing an outcome, demonstrating scale or clarifying a workflow. Use accurate material, supplied assets or an original illustration. Choose an intentional crop and test it at both ends of the width range. Where imagery would be filler, let type and space carry the design.
 
-## 4. Imagery: show the real product, plus one piece of brand art
-What all nine do: the **hero image is the product itself**: a real app window, editor, dashboard,
-log or chat (Linear, Notion, Vercel, Supabase, Resend, Brimble, Raycast). Features are shown as small
-working pieces of the product, not described in boxes. Each site adds **one** recognisable piece of
-art that belongs only to it: Brimble's engraved bee, Stripe's ribbon gradients, Raycast's red stripes,
-Resend's black 3D cube, Vercel's lit triangle, Figma's community collage.
+## 5. Components
 
-How to choose:
-- Hero: the product's real main screen (a real screenshot or recording, or the app's own components
-  showing real data from the brief), never a simulated demo. A product without a screen yet: its material from step 0 (a waveform,
-  a receipt, a map), or `[NEED: product screenshot]`.
-- Brand art: **one** motif from the product's material or name, used in the hero and echoed once at
-  the end of the page. It comes from the user's assets or a motion registry background
-  (`guides/motion/SKILL.md`). Never stock 3D shapes, never a reference's motif.
-- Customer logos and testimonials only from the user (`guides/icons/SKILL.md`).
+Use existing primitives first and follow guides/components/SKILL.md. Check semantics, hit area, keyboard operation, busy and error behavior. Verify a consumer after changing a shared token or primitive.
 
-Never: a fake terminal that types itself (a blinking cursor printing commands in a loop) or any
-typewriter animation. A terminal or code block appears only when the product really is used from a
-terminal or code, shows the real commands, and is static (Brimble, Resend, Supabase show it static).
-Never grids of grey boxes pretending to be UI, floating badges around the hero, or emoji.
+## 6. Motion
 
-## 5. Components: small, quiet controls
-What all nine do: buttons are small (text 13 to 14 px, height 32 to 40), with one radius family:
-either 6 to 8 px (Vercel, Figma, Raycast, Brimble, Supabase) or full pills (Linear, Notion). Cards
-use a hairline border or a slightly lifted surface, rarely a shadow. Radii grow with size: about
-8 px for controls, 12 to 16 px for cards, 20 to 24 px for large media.
+Choose motion for state feedback or continuity. Support interruption and reduced motion. Static is a valid choice. See guides/motion/SKILL.md.
 
-How to choose: one radius family that matches the mood (pills for friendly and soft, 6 to 8 px for
-precise and technical, 2 to 4 px for serious finance or editorial), borders over shadows on dark
-pages, and at most one soft shadow on light pages. Everything comes from the registry
-(`guides/components/SKILL.md`).
+## 7. Copy
 
-## 6. Motion: calm, purposeful, finished in under 400 ms
-What all nine do: very little moves. Product views fade or slide in once as they enter the screen,
-hover states are quick (150 to 200 ms), and the one piece of brand art may move slowly. Nothing
-loops for attention near text.
-
-How to choose: entrance once per section, 200 to 400 ms, ease-out; hover 150 ms; the background
-named in `DESIGN.md` slow and low contrast; smooth scrolling only by `guides/scroll/SKILL.md`. Everything
-honours reduced motion.
-
-Never: typing effects, counters that spin up, marquee text, cursor trails, parallax on text, or
-more than one moving element in view.
-
-## 7. Copy: short, plain, specific
-What all nine do: hero headlines of 3 to 8 words that state the product plainly ("Email for
-developers", "The cloud for AI agents", "Agentic Infrastructure"), and one sentence below. Section
-headings name a benefit in 2 to 6 words ("Push to deploy.", "Observability, built in"). Check copy
-against `<skill>/vendor/taste-skill/copy-tells.md`.
+Use the user's vocabulary. Name the outcome of an action. Explain the consequences of irreversible operations and offer a recovery path where possible. Avoid claims, figures or testimonials that the project cannot substantiate.
 
 ## 8. The nine sites (evidence, never a template)
-Use these to understand the rules above. Do not reproduce any site's hero, art, palette, display font
-or section order.
+Use these historical observations for inspiration when no direction is supplied. For explicit matching, rely on the actual reference and available licensed assets.
 
-| Site | Mood | Learn from it | Its own (never copy) |
+| Site | Mood | Learn from it | Distinctive detail |
 |---|---|---|---|
 | Linear | precise, dark, fast | Inter 510 headlines with tight tracking, two-tone section intros, product UI as hero, hairline borders | its exact dark product chrome, isometric line drawings |
 | Vercel | stark, technical | one face (Geist) at 400 to 450, huge negative tracking, case-study rows: big statement + product shot + small feature list | the lit triangle, pure black with white glow |
@@ -174,6 +71,7 @@ or section order.
 
 ## 9. Self-check before writing DESIGN.md
 - Every choice traces back to a step 0 line (write the reason in one short clause).
-- Fonts, accent and brand art differ from every site above.
-- No mono outside code and data, no eyebrows, no bold display, no typing animation, no fake terminal.
-- One radius family, one section pattern, one accent, one moving element.
+- Can a first-time user identify the main decision and see evidence for it?
+- Does the most constrained supported view preserve the action, text and recovery path?
+- Which real content, interaction or asset makes this direction specific to the product?
+- Are the choices compatible with the supplied brief, platform conventions and existing system?

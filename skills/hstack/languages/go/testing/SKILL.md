@@ -1,11 +1,13 @@
 ---
 name: hstack-go-testing
-description: "Go testing: table-driven tests, subtests, parallel tests, helpers, mocks and fakes, httptest, integration tags, fuzzing, benchmarks, examples, coverage, goroutine-leak and time tests, plus testify when the project uses it. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go testing: table-driven tests, subtests, parallel tests, helpers, mocks and fakes, httptest, integration tags, fuzzing, benchmarks, examples, coverage, goroutine-leak and time tests, plus testify when the project uses it. Use /hstack-go-testing or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: testing
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you write, review, or debug Go tests.
 Tests are executable specifications. They pin behavior. They do not exist to hit a coverage number.

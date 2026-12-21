@@ -1,7 +1,7 @@
 ---
 name: hstack-data
-description: "Changing data and schemas safely. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Changing data and schemas safely. Use for /hstack-data or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 
@@ -37,9 +37,9 @@ or code that writes many rows.
   effect. Use a unique key, an upsert, or a processed-events table.
 - **Concurrency:** read-then-write races ("check the balance, then subtract") need a row lock, an atomic
   update (`UPDATE … SET x = x - 1 WHERE x >= 1`) or a version check.
-- **Money** in integer minor units (cents), never floats. When splitting, the parts must add up to the
+- **Money** uses currency-specific minor units or exact decimals with explicit rounding. Keep currency and scale attached. When splitting, the parts must add up to the
   total exactly.
-- **Time** stored in UTC with the time zone made explicit at the edges.
+- **Time** depends on the domain. Store instants with an unambiguous offset or UTC. Preserve calendar dates and recurring local schedules with their intended zone. Test a daylight-saving boundary where applicable.
 - **Deletes:** check what references the row (foreign keys, cascades) and whether the project
   soft-deletes.
 - **Queries:** parameters, never string concatenation. Every query that can return many rows has a
@@ -48,7 +48,8 @@ or code that writes many rows.
 ## Test with data
 - A migration test starts from a database **with rows in the old shape**, including awkward ones (nulls,
   duplicates, the longest value), runs the migration, and checks the rows after.
-- A concurrency fix needs a test that runs the two operations together.
+- For concurrency, force the conflicting ordering with a barrier. Check final durable state and effect count.
+- For backfills, interrupt after a committed batch and resume. Reconcile old, transformed, skipped and rejected rows. Check a second run and mixed application versions. If rollback loses information, identify the last reversible step and recovery path.
 
 ## In your report
 Say what happens to existing rows, how to roll back, and any step that must run in a certain order with

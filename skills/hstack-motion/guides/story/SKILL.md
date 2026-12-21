@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-story
-description: "The story. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "The story. Use /hstack-motion-story or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # The story
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 A product video is short (15–30 s for a teaser, 30–60 s for a launch, 1–2 min for an explainer) and has
 one job: make the viewer want to try the product. It works when every scene has one idea and the order

@@ -1,11 +1,13 @@
 ---
 name: hstack-go-security
-description: "Go security: injection (SQL, command, template, XSS, SSRF), crypto and passwords, secrets, input limits, HTTP server hardening, cookies, JWT, file paths and archives, deserialization, log hygiene, govulncheck and gosec. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go security: injection (SQL, command, template, XSS, SSRF), crypto and passwords, secrets, input limits, HTTP server hardening, cookies, JWT, file paths and archives, deserialization, log hygiene, govulncheck and gosec. Use /hstack-go-security or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: security
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this before you write or review Go code that touches user input, SQL, shell commands, files, HTML, crypto, secrets, cookies, tokens or outbound HTTP. It covers the Go-specific way to do each one safely. Ownership checks and general auth design live in the general hstack security guide.
 

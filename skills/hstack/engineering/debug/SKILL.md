@@ -1,7 +1,7 @@
 ---
 name: hstack-debug
-description: "Debug: find the cause before you fix. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Debug: find the cause before you fix. Use for /hstack-debug or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

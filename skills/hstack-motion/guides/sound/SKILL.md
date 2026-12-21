@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-sound
-description: "Sound: music, effects, the beat grid and the final mix. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Sound: music, effects, the beat grid and the final mix. Use /hstack-motion-sound or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Sound
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Sound is half of why a video feels organic or cheap. The best product films are music-driven: every
 cut and every interaction lands on the beat, and almost every visible action makes a small sound.

@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-references
-description: "Learning from reference videos and prompts without copying them. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Learning from reference videos and prompts without copying them. Use /hstack-motion-references or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Learning from references
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 The user will send videos they like and prompts written for other tools. They are inspiration: take
 the **techniques** (how things move, how sound is built, how cuts land), never the **content** (their

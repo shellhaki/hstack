@@ -1,7 +1,7 @@
 ---
 name: hstack-go
-description: "Go (Golang): the rules a strong Go engineer applies, routed by topic. Part of the hstack skill: loaded through ROUTES.md whenever the task touches Go code, not on its own."
-user-invocable: false
+description: "Go (Golang): the rules a strong Go engineer applies, routed by topic. Use for /hstack-go or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

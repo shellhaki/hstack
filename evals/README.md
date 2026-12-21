@@ -38,3 +38,34 @@ For every hidden test that fails with hstack on:
 3. Never add a rule that names the eval task; the fix must help on tasks you haven't seen.
 
 `results/` keeps a dated summary of each round.
+
+## Regression checks
+
+Run `bash evals/check.sh` for offline routing, paired-result validation, installer tests and vet.
+Add two or more existing round directories for one model to flag any task-level loss. For example:
+
+    python3 -B evals/compare.py evals/.runs/haiku-r1 evals/.runs/haiku-r2
+
+Use fresh directories for new runs. The runner invokes external models and may incur charges.
+A failed process writes a .exit file and stops the round. Keep logs private. Compare only the
+same model, suite version, task set and tool budget. New runs save round.json with the requested agent and model,
+planned tasks and fingerprints for the installed guides, fixtures and runner. The comparer rejects
+incompatible manifests, missing pairs and incomplete exit records. Model aliases can change on the
+provider side, so prefer a pinned model ID. Archived rounds without manifests can only be compared
+to other archived rounds. Verify their identity and coverage separately. A loss is a signal for investigation.
+
+## Browser benchmark
+
+Give the model a copy of ui/task only. Keep the grader and reference outside its workspace.
+Use trusted local submissions in an isolated test environment. Network routing is blocked in the
+page but this grader is not a security sandbox. Install Playwright Core and matching Chromium in
+your test environment or set PLAYWRIGHT_CORE to the installed package directory and CHROMIUM to
+the browser executable. From the repository root use a new output path for each run.
+
+    UI_CHECK_DIR=ui-controls bash evals/check.sh
+    node evals/ui/grade.cjs path/to/index.html evals/.runs/ui-trial
+
+The output includes PNGs and checks.json. Exit 0 requires all 30 checks. Exit 1 means a failed
+interaction or assertion, and exit 2 means startup failed. Inspect timeouts separately. Review
+images at actual size and compare the primary action, hierarchy, readability and state changes
+against the brief. Keep visual judgments separate from the behavioral score.

@@ -1,11 +1,13 @@
 ---
 name: hstack-go-refactor
-description: "Go-specific refactoring: gopls rename and inline, gofmt -r, eg, go fix, extracting interfaces, breaking import cycles, moving types between packages with aliases, and keeping exported APIs compatible. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go-specific refactoring: gopls rename and inline, gofmt -r, eg, go fix, extracting interfaces, breaking import cycles, moving types between packages with aliases, and keeping exported APIs compatible. Use /hstack-go-refactor or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: refactor
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you rename, move, split or reshape Go code without changing what it does.
 It adds Go specifics to the general refactor guide: baseline first, characterization tests, small steps.

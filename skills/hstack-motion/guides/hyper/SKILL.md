@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-hyper
-description: "The hyper-motion language: beat-locked kinetic graphics for teasers and launches. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "The hyper-motion language: beat-locked kinetic graphics for teasers and launches. Use /hstack-motion-hyper or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Hyper motion
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 A motion language for short, loud pieces: 80% graphic design in motion, 20% product. Every element
 moves fast and snaps hard on the beat. Use it for teasers (10–25 s), launch stingers, social cut-downs

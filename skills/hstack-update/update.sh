@@ -41,7 +41,7 @@ esac
 versions() { # print "name version" for each installed skill
   for f in "$1"/*/SKILL.md; do
     [ -f "$f" ] || continue
-    printf '%s %s\n' "$(basename "$(dirname "$f")")" "$(sed -n 's/^version: *//p' "$f" | head -1)"
+    printf '%s %s\n' "$(basename "$(dirname "$f")")" "$(sed -n 's/^[[:space:]]*version: *//p' "$f" | head -1)"
   done
 }
 skills_root=$([ "$mode" = binary ] && echo "$CONFIG/skills" || echo "$clone/skills")

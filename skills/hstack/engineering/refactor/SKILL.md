@@ -1,7 +1,7 @@
 ---
 name: hstack-refactor
-description: "Refactor without changing behavior. Part of the hstack skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Refactor without changing behavior. Use for /hstack-refactor or when routed by hstack."
+user-invocable: true
 disable-model-invocation: true
 ---
 

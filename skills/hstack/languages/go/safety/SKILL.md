@@ -1,11 +1,13 @@
 ---
 name: hstack-go-safety
-description: "Defensive Go against accidental bugs: nil panics, typed-nil interfaces, slice aliasing, numeric truncation, float comparison, defer in loops, defensive copies, zero values. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Defensive Go against accidental bugs: nil panics, typed-nil interfaces, slice aliasing, numeric truncation, float comparison, defer in loops, defensive copies, zero values. Use /hstack-go-safety or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: safety
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you write or review Go that handles nil, slices, maps, numeric conversions, resources or zero values, or when a program panics.
 This covers our own mistakes in normal code. Attackers (injection, crypto, secrets) and concurrent access (goroutines, channels, locks) are separate topics.

@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-review
-description: "Reviewing a video. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Reviewing a video. Use /hstack-motion-review or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Reviewing a video
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Review stills, not full renders: a contact sheet of 8–15 frames costs seconds, a full render minutes.
 Take frames at rest, mid-animation and mid-transition (`tools/stills.sh`). Frames start at 0 and end

@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-components
-description: "Prebuilt Remotion components from the snapcn registry (MIT): when to use them and how to add them. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Prebuilt Remotion components from the snapcn registry (MIT): when to use them and how to add them. Use /hstack-motion-components or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Prebuilt components (snapcn)
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 [snapcn](https://snapcn.dev) is a shadcn-style registry of Remotion components (Shadcn Labs, MIT). The
 CLI copies the source into the project, so you can read and change every line. Use a component when

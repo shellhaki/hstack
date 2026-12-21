@@ -1,11 +1,13 @@
 ---
 name: hstack-go-tooling
-description: "Go tooling: running and reading golangci-lint and nolint, gopls, go.mod and go.sum hygiene, dependency upgrades and CVE checks, godoc and README rules, CI essentials, and looking up a package on pkg.go.dev. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go tooling: running and reading golangci-lint and nolint, gopls, go.mod and go.sum hygiene, dependency upgrades and CVE checks, godoc and README rules, CI essentials, and looking up a package on pkg.go.dev. Use /hstack-go-tooling or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: tooling
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this when you run linters or gopls, touch go.mod, add or upgrade a dependency, write doc comments, or set up CI.
 First check what the project already uses. Do not install or adopt a tool the project does not use.

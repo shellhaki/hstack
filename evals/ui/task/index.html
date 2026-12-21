@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project settings</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f4ef; color:#172c27; font:1rem/1.5 system-ui }
+main { width:min(38rem, 90%); margin:12vh auto; min-width:460px }
+h1 { line-height:1.15; letter-spacing:-.025em }
+dialog { width:28rem; padding:1.5rem; border:0; color:inherit; border-radius:12px }
+dialog::backdrop { background:#14272180 }
+input,button { font:inherit; padding:.6rem 1rem; border-radius:.375rem }
+input { display:block; width:100%; border:1px solid #64716b; margin:.5rem 0 }
+button { background:#175144; color:white; border:0; cursor:pointer }
+button:disabled { opacity:.65 }
+[role=alert] { color:#982916 }
+</style>
+<main>
+  <p>Project settings</p>
+  <h1 id="title">Meadow</h1>
+  <button id="edit">Edit</button>
+</main>
+<dialog aria-labelledby="heading">
+  <h2 id="heading">Edit project</h2>
+  <label for="name">Name</label>
+  <input id="name">
+  <p id="error" role="alert"></p>
+  <button id="save">Save</button>
+</dialog>
+<script>
+window.save = async name => name
+const dialog = document.querySelector('dialog')
+const input = document.querySelector('#name')
+const title = document.querySelector('#title')
+const saveButton = document.querySelector('#save')
+const error = document.querySelector('#error')
+document.querySelector('#edit').onclick = () => {
+  input.value = title.textContent
+  dialog.show()
+}
+saveButton.onclick = () => {
+  window.save(input.value)
+  title.textContent = input.value
+  dialog.close()
+}
+</script>
+</html>

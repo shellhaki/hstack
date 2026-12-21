@@ -1,11 +1,13 @@
 ---
 name: hstack-motion-from-codebase
-description: "Reading a codebase for a video. Part of the hstack-motion skill: loaded on demand through its routing, not on its own."
-user-invocable: false
+description: "Reading a codebase for a video. Use /hstack-motion-from-codebase or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Reading a codebase for a video
+
+For direct use, resolve this folder’s real path first. The hstack-motion skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 The best product videos show the real product. Collect these before writing the storyboard, each
 with the file it came from:

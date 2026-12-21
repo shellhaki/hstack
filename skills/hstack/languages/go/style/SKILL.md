@@ -1,11 +1,13 @@
 ---
 name: hstack-go-style
-description: "Go code style, naming, struct and interface design, and modernizing old Go to current idioms. Part of the hstack Go skill: loaded on demand through languages/go/SKILL.md, not on its own."
-user-invocable: false
+description: "Go code style, naming, struct and interface design, and modernizing old Go to current idioms. Use /hstack-go-style or follow the parent guide."
+user-invocable: true
 disable-model-invocation: true
 ---
 
 # Go: style, naming, types, modern idioms
+
+For direct use, resolve this folder’s real path first. The hstack skill root is `../../../`. Resolve shared tools and templates there. Respect read-only requests.
 
 Read this before writing or reviewing Go code that adds names, types, interfaces or control flow, or when old code should use newer language features.
 Linters handle formatting. These rules cover the judgment calls. When you break a rule on purpose, leave a comment saying why.
