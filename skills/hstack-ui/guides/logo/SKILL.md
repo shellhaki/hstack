@@ -57,6 +57,69 @@ questions in one message), and list your assumptions.
 - **Competitors**, and the **category's clichés** (fintech: blue, rising arrows, shields, globes;
   coffee: beans, steam, cups). Clichés are off-limits unless you give them a genuinely new form.
 - **Where it must live:** app icon, favicon, dark and light UI, motion, print, merchandise.
+- **References:** the inspiration board from section 2A, with the structural observation for each
+  reference and what was deliberately not taken. No board, no concepts: drawing from memory is how
+  category clichés get in.
+
+## 2A. Inspiration research: where to look, and how to use it
+Do this after the brief, before concepts. Galleries are for stealing *structure* — proportions,
+spacing, negative space, how a mark simplifies, how it moves — never shapes. Every logo in them is
+someone's trademark. Record what you took and what you deliberately didn't in `BRIEF.md`, with URLs
+and the date you looked; galleries change weekly, so an undated reference rots.
+
+Pick the gallery by the question you're asking, not by habit:
+
+| Source | Ask it | Don't ask it |
+|---|---|---|
+| [Logosystem](https://logosystem.co) | What do current marks in this category actually look like? Filter by type, style, shape, color, mood and industry instead of scrolling; open a dozen side by side and note what repeats. | For an asset. Nothing there is downloadable or reusable. |
+| [Inspora](https://inspora.design) | What does fresh look like right now? A curated feed of recent web, branding, logo, app-icon, motion and 3D work, strong on mood, material and type pairings. | For timeless geometry. A feed rewards novelty; treat its finishes as seasoning, not structure. |
+| [Mobbin](https://mobbin.com) | How does a mark survive in a shipped product? App icons among other app icons, launch screens (usually just the logo on a solid brand color), onboarding and nav headers, from real products. | For branding ideas. Everything there shipped, so it shows the safe end of the range. |
+| [Supahero](https://supahero.io) | How does the lockup sit in a hero? Nav size, spacing against a headline, how much whitespace and how few elements strong heroes get away with. | For the mark itself, or for motion: entries are frozen screenshots, with no style filters, so pick by structure. |
+| [Loadmo.re](https://loadmo.re) | How could this mark move or reveal? An archive of experimental mobile sites — brutalist, glitch, tactile, playful — despite often being shared as a "loading screen" resource. | For mainstream patterns. Borrow the mechanism (assemble, morph, orbit, wipe), not the chaos. |
+
+**What the current data says.** Logosystem's December 2026 count of its 1,382 curated logos
+(https://logosystem.co/logo-design-trends) is a design-led snapshot, not market share, but it's the
+best available picture of what "modern logo" currently means: 83% minimal, 79% geometric, 81%
+sans-serif, 73% a single color, 54% combination marks against 35% wordmarks, 25% using negative
+space, 59% presented on a dark background, and 8% animated. Read that as a warning, not a recipe:
+minimal geometric sans is now the category uniform. A mark that is only that will pass every test in
+section 6 and still be forgettable. It needs one ownable twist — a cut, a join, a counter, a rhythm —
+that a competitor couldn't swap in. The reverse also holds: serif (3%), script (3%) and emblems
+(<1%) are rare enough to be differentiating on their own when the brief can carry them.
+
+**Materials are not identity.** The fresh end of Inspora leans chrome, iridescent and liquid-metal:
+polished objects, shader-colored marks, glow on near-black. That energy is real and it dates fast.
+Use it the way the strong examples do — one material moment against an otherwise restrained system,
+often near-monochrome with a single warm or acid accent — and only as a *variant*. Design the flat
+black mark first (section 5); if the silhouette dies when the chrome comes off, there was never a
+logo, only a finish. The same goes for gradients, blur and 3D depth.
+
+**A working method:**
+1. **Filter, don't scroll.** Start from the brief's adjectives and category. On Logosystem that means
+   facets (for a dev tool, say: symbol-and-text, monoline or geometric, tech/SaaS, the mood you want);
+   on Mobbin and Supahero, search the category and the screen type. Scrolling an unfiltered feed
+   produces mood, not evidence.
+2. **Three buckets, 3–5 references each, 15 total at most:** *category* (competitors and near
+   neighbours, for the shelf test), *form* (geometry, letterforms, negative space, lockup spacing),
+   and *material/motion* (finish, color weight, how it could move). More than that and you're
+   collecting, not deciding.
+3. **One structural observation per reference**, written down: "symbol sits at cap height, gap is one
+   stroke width", "the counter does the work at 16 px", "wordmark carries it, symbol is a favicon
+   afterthought". If you can't name what a reference taught you, delete it from the board.
+4. **One reference per decision.** A for lockup proportions, B for the small-size cut, C for motion.
+   Averaging five references into one mark produces the generic result the user will reject.
+5. **Keep the structure, replace every material:** your geometry, your type, your color, your name.
+   Then run the familiarity check in section 5 against the board itself — if a concept could be
+   mistaken for a reference at thumbnail size, it's too close, however different the details feel.
+6. **Note the presentation bias.** Galleries show marks large, on dark, on mockups. Judge references
+   — and later your own concepts — at nav height, at 16 px, on white, and in one color, because that
+   is where the mark will actually live.
+
+**Motion, decided early.** Animated marks are still a minority (8% above), which makes a good one
+memorable and a gratuitous one embarrassing. If the brand will move, name the motion verb in the
+brief — assemble, draw-on, orbit, pulse, morph, reveal — and check the references for that verb
+(Loadmo.re and Mobbin's launch screens are the useful shelves). The static frame must still pass
+every test in section 6 on its own; motion is a second life for the mark, not a rescue.
 
 ## 3. Shape, color and type come from the research
 Shapes aren't decoration; they change how people feel about a brand. Name the emotion and personality
@@ -161,6 +224,11 @@ Show the concepts in greyscale first, so they are judged on form; a small color 
 recommendation is fine. When the user delegated the decision, proceed with the strongest verified direction and state the assumption. If they
 want changes, go back to sections 5–6.
 
+If the user calls a concept generic, don't just draw more of the same: go back to the board in
+section 2A and say which bucket was too safe — usually form. Widen that bucket (a different mark
+type, a rarer typeface class, a material or motion idea from Inspora or Loadmo.re), then redraw.
+"Generic" almost always means the mark is the category uniform with no ownable twist.
+
 ## 8. Deliver the requested variants
 1. **Final geometry:** final geometry and optical corrections; the small-size cut; the thinned
    reversed version.
@@ -186,6 +254,9 @@ want changes, go back to sections 5–6.
 
 ## Red flags: fix these before showing anything
 - Clip-art literalism, or a category cliché with no new form.
+- Minimal geometric sans with no ownable twist: correct, current, and indistinguishable.
+- A chrome, iridescent, gradient or 3D finish hiding a silhouette that dies flat and black.
+- A concept that could be mistaken for one of its own references at thumbnail size.
 - Initials in an unmodified stock font.
 - More than three colors without a reason. Gradients or shadows covering a weak form.
 - Details smaller than about 1/48 of the mark, hairlines, or gaps that close at small sizes.
@@ -202,4 +273,8 @@ want changes, go back to sections 5–6.
 Sources: the four rules, the brief questions, shape psychology and the three tests follow Satori
 Graphics, "The ONLY Logo Design Guide You'll EVER Need (2025 Edition)"
 (https://www.youtube.com/watch?v=2RO44hoGdlE). The process, craft pass and tools are adapted from
-kaankiziltug/logo-design-skill (MIT, `vendor/logo-design-skill/NOTICE.md`).
+kaankiziltug/logo-design-skill (MIT, `vendor/logo-design-skill/NOTICE.md`). Section 2A's galleries —
+Logosystem (https://logosystem.co, statistics from https://logosystem.co/logo-design-trends,
+December 2026), Inspora (https://inspora.design), Mobbin (https://mobbin.com), Supahero
+(https://supahero.io) and Loadmo.re (https://loadmo.re) — are reference shelves only; the marks in
+them belong to their brands and designers.
