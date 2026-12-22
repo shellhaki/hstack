@@ -28,6 +28,12 @@ Resolve ../hstack-* from this skill's real directory. These scope rules govern t
    Prefer original assets or supplied material. Do not fabricate a brand, customer, review or metric.
    For a screenshot match compare the same viewport and state, then correct geometry before decoration.
 
+**Removed elements are decisions.** Before modifying existing UI — especially nav/sidebar — check
+recent commits/history for elements intentionally removed and treat removals as design decisions, not
+gaps to refill. When another agent or human recently worked on the same surface, pull and diff against
+their state first. Screenshot-compare against the current baseline before merging; any element present
+in your version that the baseline deliberately lacks is a regression unless the user asked for it.
+
 ## Select only the affected work
 
 | Situation | Read relative to this folder |
