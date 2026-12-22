@@ -71,6 +71,10 @@ Start with the problem the user sees. Revisit another guide only for a distinct 
   node <skill>/vendor/taste-skill/shoot.mjs --url <url> --w 390 --no-tiles --out .hstack/ui/screens/page-390.png --profile .hstack/ui/.chrome
   ```
 
+- Approval/action cards (Allow once / Always allow / Deny and kin): give the action row flexible
+  sizing (e.g. `flex: 1 1 130px` per button) so buttons share the row at 390px instead of the last
+  one wrapping full-width, and keep one clear primary with Deny visually subordinate. Check the card
+  at 390px specifically; this wrap defect is invisible at desktop width.
 - Open the captures and apply guides/review/SKILL.md. Inspect actual focus, touch and recovery paths
   separately. Check marketing copy with vendor/taste-skill/copy-tells.md. Fix the highest impact defect,
   recapture and recheck adjacent states. Never claim visual verification from a build or screenshot file alone.
