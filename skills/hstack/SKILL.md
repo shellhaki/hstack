@@ -23,6 +23,11 @@ If given only /hstack, stay ready for the next task. Repeat routing for each new
    Select by meaning even if no lookup results appear. Do not ask the user to trigger specialists.
    Check meaning beyond keywords. Start with the main task and highest risk, then load others at their step.
    Skip unrelated manifests. Check matching .hstack/plugins/*/SKILL.md descriptions.
+   **Routed guides are mandatory, not suggestions.** Load every guide the router returns (including
+   deferred "revisit by phase" names) before the phase it governs — a cli guide before CLI work, a
+   network guide before proxy/transport work. Leaning on repo conventions instead is how routed
+   checks get silently skipped. The only alternative is a recorded waiver: name the skipped guide
+   and the reason in the work notes and final report. Never claim a check from a guide you did not load.
 3. **Visible UI or interaction** → always open ../hstack-ui/SKILL.md before designing or changing it.
    Include mobile, accessibility, copy, spacing, visual critique and small CSS fixes. Video → ../hstack-motion/SKILL.md.
    **Input, access or secrets** → engineering/security/SKILL.md. **Shared writes, money or migrations**

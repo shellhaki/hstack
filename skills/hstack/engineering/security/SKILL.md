@@ -45,6 +45,22 @@ touches another user's data.
 - Enforce the intended lifetime and reuse policy. Reset links must expire and support a single successful redemption. Passwords use the project's existing hashing (bcrypt,
   argon2), never a plain hash.
 
+## Agent approvals and secret access
+When an agent (not a human) requests secrets or permission to run something:
+- **Names only, never values.** Approval cards, notifications, emails, receipts and logs carry secret
+  names, destinations and outcomes — never the value. Assert its absence from every payload in tests.
+- **Single-use means atomic claim.** Claiming an allow-once approval is one conditional update, not
+  read-then-write; two concurrent runs must not both spend it.
+- **Pending requests expire and are rate-capped.** An approval queue without expiry and a per-agent
+  cap is a spam and social-engineering surface. Remember denials so a refused agent cannot re-ask
+  the same request into a yes.
+- **Never trust a self-reported fingerprint.** If approval binds to what code will run, the trusted
+  wrapper/runner computes the hash from the files on disk and the server compares; the agent asking
+  for secrets does not get to claim "nothing changed".
+- **E2E data stays E2E unless explicitly opted out.** If a feature (e.g. a secret proxy) requires the
+  server to read end-to-end-encrypted data, that is per-item explicit opt-in by the owner, stated in
+  the UI confirmation and docs. Never silently weaken the encryption model for a feature.
+
 ## Abuse
 Login, sign-up, reset and anything that sends email or costs money need a rate limit, if the project
 has one. Distinguish retries of one logical operation from deliberate separate actions. See `engineering/data/SKILL.md`.

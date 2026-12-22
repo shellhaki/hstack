@@ -13,6 +13,12 @@ Resolve meaning before syntax. Preserve both valid behaviors where compatible. R
 
 Check for conflict markers, inspect the resulting diff and run tests covering each side together. Stage only requested paths. Do not start, continue or publish an operation beyond the requested scope.
 
+Enumerating working-tree changes for a hash, fingerprint or changed-files list: plain `git status`
+collapses an untracked directory into one entry, hiding the files inside it. Use
+`git status --porcelain --untracked-files=all` (or equivalent) so every untracked file is listed,
+exclude ignored files, and test with an untracked file inside a brand-new directory — that is the
+case that silently disappears.
+
 ## Further reading
 
 - <https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging>

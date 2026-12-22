@@ -47,6 +47,9 @@ test, and pass by luck of timing. Follow these rules.
 - **Exact assertions:** the whole value or the precise field, not `toBeTruthy()` or "contains".
 - **Deterministic:** no real sleeps, no real time, no shared state between tests, a fixed seed for
   randomness. A test that passes 9 times in 10 is a failing test.
+- **Isolate counter state in fixtures:** rate limits, quotas, attempt counters and expiry clocks must
+  reset per test (fresh identity/bucket or explicit reset). A shared counter makes later tests fail
+  for the fixture's history, not the code — and can mask a real limit bug behind an early 429.
 
 ## Prove the test works
 For the tests that guard the main criteria, use the original failure or an isolated negative fixture
