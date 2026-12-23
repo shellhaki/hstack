@@ -11,7 +11,7 @@ For direct use, resolve this folder’s real path first. The hstack-ui skill roo
 
 ## Choose roles
 
-For an existing project preserve its palette and inspect the affected semantic pairs. For new work start with brand assets, real surfaces, content and platform conventions. Compare plausible palettes only if the direction is open. The bundled vendor/taste-skill/palettes.json is an optional reference. Never upload a private palette to a public service.
+For an existing project preserve its palette and inspect the affected semantic pairs. For new work start with brand assets, real surfaces, content and platform conventions. Compare plausible palettes only if the direction is open. The bundled third_party/taste-skill/palettes.json is an optional reference. Never upload a private palette to a public service.
 
 Map surface, text, muted text, actions, selection, focus, warning and danger across themes. Check foreground and background together. Keep decoration subordinate to meaning. If color carries information, provide a redundant label, pattern or icon. See hstack-palette for perceptual scales and gamut handling.
 

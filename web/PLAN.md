@@ -36,7 +36,7 @@ Do not touch: install route, `site.ts` facts, GitHub/benchmark/history links. No
   newly allowed: layered product preview in hero, metallic primary CTA, flow image folded into
   walkthrough preview (single source, not duplicated). Motion stays Motion + GSAP with
   `prefers-reduced-motion` final-state fallback (already in DESIGN.md).
-- Copy-tells: check every heading against `vendor/taste-skill/copy-tells.md` at build.
+- Copy-tells: check every heading against `third_party/taste-skill/copy-tells.md` at build.
 
 ### 1b. How walkthrough (criterion 2) — files: new `how-walkthrough.tsx`, edit `product-window.tsx`, `page.tsx`
 - Replace 3 static step tiles + separate flow-image tile with ONE walkthrough:

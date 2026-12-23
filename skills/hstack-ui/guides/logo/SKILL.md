@@ -16,7 +16,7 @@ A logo identifies; it doesn't explain. Find one clear idea, build it in clean SV
 every size and in one color, then hand over the full set of versions.
 
 Files go in `.hstack/ui/logo/`: `BRIEF.md`, `concepts/` (every iteration kept: `a-v1.svg`, `a-v2.svg`),
-`final/`. Tools: `T=~/.config/hstack/skills/hstack-ui/vendor/logo-design-skill/scripts` (Python 3, no
+`final/`. Tools: `T=~/.config/hstack/skills/hstack-ui/third_party/logo-design-skill/scripts` (Python 3, no
 dependencies; credits in that folder's `NOTICE.md`).
 
 PNG rendering tries, in order: cairosvg, `rsvg-convert`, Inkscape, a headless Chromium-family browser,
@@ -273,7 +273,7 @@ type, a rarer typeface class, a material or motion idea from Inspora or Loadmo.r
 Sources: the four rules, the brief questions, shape psychology and the three tests follow Satori
 Graphics, "The ONLY Logo Design Guide You'll EVER Need (2025 Edition)"
 (https://www.youtube.com/watch?v=2RO44hoGdlE). The process, craft pass and tools are adapted from
-kaankiziltug/logo-design-skill (MIT, `vendor/logo-design-skill/NOTICE.md`). Section 2A's galleries —
+kaankiziltug/logo-design-skill (MIT, `third_party/logo-design-skill/NOTICE.md`). Section 2A's galleries —
 Logosystem (https://logosystem.co, statistics from https://logosystem.co/logo-design-trends,
 December 2026), Inspora (https://inspora.design), Mobbin (https://mobbin.com), Supahero
 (https://supahero.io) and Loadmo.re (https://loadmo.re) — are reference shelves only; the marks in

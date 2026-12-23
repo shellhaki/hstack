@@ -3,7 +3,7 @@ name: hstack-ui
 description: "Use /hstack-ui for visual design, UI implementation, critique and interaction fixes across existing and new products."
 metadata:
   author: shellhaki
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # hstack-ui
@@ -69,7 +69,7 @@ Start with the problem the user sees. Revisit another guide only for a distinct 
   Use the existing browser harness or the bundled tool with Node 22+ and Chromium. Example from the project:
 
   ```sh
-  node <skill>/vendor/taste-skill/shoot.mjs --url <url> --w 390 --no-tiles --out .hstack/ui/screens/page-390.png --profile .hstack/ui/.chrome
+  node <skill>/third_party/taste-skill/shoot.mjs --url <url> --w 390 --no-tiles --out .hstack/ui/screens/page-390.png --profile .hstack/ui/.chrome
   ```
 
 - Approval/action cards (Allow once / Always allow / Deny and kin): give the action row flexible
@@ -77,7 +77,7 @@ Start with the problem the user sees. Revisit another guide only for a distinct 
   one wrapping full-width, and keep one clear primary with Deny visually subordinate. Check the card
   at 390px specifically; this wrap defect is invisible at desktop width.
 - Open the captures and apply guides/review/SKILL.md. Inspect actual focus, touch and recovery paths
-  separately. Check marketing copy with vendor/taste-skill/copy-tells.md. Fix the highest impact defect,
+  separately. Check marketing copy with third_party/taste-skill/copy-tells.md. Fix the highest impact defect,
   recapture and recheck adjacent states. Never claim visual verification from a build or screenshot file alone.
 - Report the design source, states and viewports inspected, checks, evidence paths and outstanding gaps.
   When rendering is unavailable, name the missing evidence and complete feasible semantic and layout checks.
@@ -85,9 +85,9 @@ Start with the problem the user sees. Revisit another guide only for a distinct 
 ## Credits
 The section screenshot script (`shoot.mjs`), the copy tells, the type pairings and the palettes come
 from tasteskill by [Leonxlnx](https://github.com/Leonxlnx/taste-skill) (MIT), vendored unchanged at
-commit `f6b7657`; see `<skill>/vendor/taste-skill/NOTICE.md`. Several rules in `guides/anti-slop/SKILL.md` are adapted from it.
+commit `f6b7657`; see `<skill>/third_party/taste-skill/NOTICE.md`. Several rules in `guides/anti-slop/SKILL.md` are adapted from it.
 The logo tools (`svg_audit.py`, `render_png.py`, `preview_sheet.py`, `concept_sheet.py`, `export_variants.py`) come from
 [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT), vendored unchanged at commit
-`e9eaddc`; see `<skill>/vendor/logo-design-skill/NOTICE.md`.
+`e9eaddc`; see `<skill>/third_party/logo-design-skill/NOTICE.md`.
 The sibling `hstack-ui-deslop` skill is adapted from `deslop-ui` by
 [Grant Evans](https://github.com/gwevans/skills); see its Credits section.
