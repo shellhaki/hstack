@@ -57,6 +57,7 @@ class Routes(unittest.TestCase):
             ("Update the cache in App.java", "cache jvm"),
             ("Tune Next.js hydration", "react frameworks"),
             ("Explain a function", ""),
+            ("Deslop this dashboard, too much AI slop", "ui dashboard ui-deslop"),
         ]
         for task, expected in cases:
             with self.subTest(task=task):

@@ -69,7 +69,8 @@ Earlier benchmark numbers describe the earlier skill set.
 
 Use `route.py --compact` for a shorter first selection. The model revisits deferred specialists
 when a decision arises. Examples include `/hstack-reasoning`, `/hstack-recovery`, `/hstack-completeness`,
-`/hstack-typography`, `/hstack-fidelity` and `/hstack-critique`.
+`/hstack-typography`, `/hstack-fidelity`, `/hstack-critique` and `/hstack-ui-deslop`
+(adapted from `deslop-ui` by [Grant Evans](https://github.com/gwevans/skills), with thanks).
 See the [1.7 research and browser trial](docs/skill-iteration.md) and
 [regression checks](evals/README.md#regression-checks). Run `bash evals/check.sh` locally.
 

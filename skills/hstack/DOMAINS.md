@@ -61,6 +61,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-composition | composition, visual balance, whitespace, spacing rhythm, alignment, crowded, cluttered |
 | hstack-palette | OKLCH, contrast ratio, gamut, color theory, colour palette, semantic colors, color palette |
 | hstack-critique | design critique, design review, UI audit, looks amateur, why does this look, visual review, UI critique |
+| hstack-ui-deslop | deslop, AI slop, remove slop, declutter UI, too much text, generic AI UI, clean up this screen, less UI |
 | hstack-fidelity | match screenshot, match this screenshot, reference image, pixel perfect, pixel-perfect, visual fidelity, screenshot comparison, Figma |
 | hstack-product | user journey, product design, information architecture, cognitive load, usability, navigation flow, task flow |
 | hstack-assets | asset direction, photography, illustration, image crop, iconography, hero image, imagery |

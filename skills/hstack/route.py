@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile art-direction typography composition palette critique fidelity product assets motion-ui platform-ui".split())
+UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile art-direction typography composition palette critique fidelity product assets motion-ui platform-ui ui-deslop".split())
 
 
 @lru_cache(maxsize=1)
