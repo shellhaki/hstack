@@ -33,6 +33,7 @@ Resolve ../hstack-* from this skill's real directory. These scope rules govern t
 | Situation | Read relative to this folder |
 |---|---|
 | New page, redesign, polish or critique | ../hstack-visual/SKILL.md and guides/anti-slop/SKILL.md |
+| Deslop, declutter or cut generic AI UI | ../hstack-ui-deslop/SKILL.md |
 | Shared components, themes or tokens | ../hstack-design-system/SKILL.md and guides/color/SKILL.md |
 | Project uses shadcn registry | guides/components/SKILL.md and relevant section of library/recipes.md |
 | Branding, favicon or iconography | guides/logo/SKILL.md for identity or guides/icons/SKILL.md for icons |
@@ -88,3 +89,5 @@ commit `f6b7657`; see `<skill>/vendor/taste-skill/NOTICE.md`. Several rules in `
 The logo tools (`svg_audit.py`, `render_png.py`, `preview_sheet.py`, `concept_sheet.py`, `export_variants.py`) come from
 [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT), vendored unchanged at commit
 `e9eaddc`; see `<skill>/vendor/logo-design-skill/NOTICE.md`.
+The sibling `hstack-ui-deslop` skill is adapted from `deslop-ui` by
+[Grant Evans](https://github.com/gwevans/skills); see its Credits section.
