@@ -66,7 +66,7 @@ Choose original or supplied material and legitimate brand assets. Never imply no
 ## Content
 - Real copy from the brief, or `[NEED: what]`. Never lorem ipsum, invented customers, logos,
   testimonials or figures.
-- Check copy against `<skill>/vendor/taste-skill/copy-tells.md` (banned words, stock lines, stat strips,
+- Check copy against `<skill>/third_party/taste-skill/copy-tells.md` (banned words, stock lines, stat strips,
   "X. Y." headings).
 - No fake product UI made of grey boxes: use the real product screen, or leave the slot marked.
 

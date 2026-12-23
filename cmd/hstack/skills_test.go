@@ -2,11 +2,31 @@ package main
 
 import (
 	"bufio"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/shellhaki/hstack"
 )
+
+// Go leaves vendor directories out of module downloads, so `go install ...@main` would silently
+// build a CLI without their files. A checkout still has them, so other tests can't notice.
+func TestNoVendorDirectories(t *testing.T) {
+	err := fs.WalkDir(hstack.Assets, ".", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if entry.IsDir() && entry.Name() == "vendor" {
+			t.Errorf("%s would be missing after go install; use third_party instead", path)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
 
 func TestSkillInstall(t *testing.T) {
 	home := t.TempDir()
