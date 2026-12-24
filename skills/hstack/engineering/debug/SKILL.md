@@ -36,6 +36,11 @@ it once, with a test. Follow these steps in order.
   doesn't?
 - **Check the boundary:** print exactly what crosses it (the request body, the DB row, the props),
   not what you think crosses it.
+- **Verify through the caller's path, not a direct probe:** when a fix touches a default
+  (e.g. wrapping global `fetch` for its binding), check whether real callers inject the
+  value explicitly (`deps.fetchFn ?? fetch` passed in), bypassing the default. The
+  regression test and the live verification must use the same entry point the user hits;
+  a direct-construction probe passing is not evidence the route works.
 
 ## Never
 - Catch and ignore the error, add a retry or sleep, widen a type, or loosen a check to hide it.
