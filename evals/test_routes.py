@@ -57,6 +57,8 @@ class Routes(unittest.TestCase):
             ("Update the cache in App.java", "cache jvm"),
             ("Tune Next.js hydration", "react frameworks"),
             ("Explain a function", ""),
+            ("Make our envelopes quantum-safe with ML-KEM", "pqc"),
+            ("Build a CBOM and a post-quantum migration plan", "pqc data"),
             ("Deslop this dashboard, too much AI slop", "ui dashboard ui-deslop"),
         ]
         for task, expected in cases:
