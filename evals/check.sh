@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -B evals/test_routes.py
 python3 -B evals/test_compare.py
+python3 -B tests/test_pqc_scan.py
 bash -n evals/run-round.sh
 bash -n install.sh
 go test . ./cmd/...

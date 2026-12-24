@@ -79,6 +79,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-cloud-cost | cloud cost, cloud architecture, cost optimization, egress, cloud spend, capacity planning, FinOps |
 | hstack-pipelines | ETL, data pipeline, data warehouse, watermark, stream processing, batch ingestion, data engineering |
 | hstack-ml | machine learning, training data, feature engineering, inference, model drift, classifier, model training |
+| hstack-pqc | post-quantum, post quantum, PQC, quantum-safe, quantum safe, quantum computer, quantum computers, ML-KEM, ML-DSA, Kyber, Dilithium, X-Wing, harvest now, CBOM, crypto inventory, cryptography inventory, cryptography bill of materials |
 | hstack-privacy | privacy, personal data, PII, data retention, data deletion, sensitive data, redaction, consent |
 | hstack-compat | backward compatibility, backwards compatibility, breaking change, old client, API versioning, deprecation, rolling upgrade |
 | hstack-legacy | legacy, modernization, incremental rewrite, strangler fig, replace subsystem |
