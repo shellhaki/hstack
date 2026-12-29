@@ -32,6 +32,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-delivery | CI, CD, GitHub Actions, .github/workflows, build pipeline, release, dependency upgrade, supply chain, package publishing |
 | hstack-infra | Docker, Dockerfile, Kubernetes, Terraform, container image, infrastructure, deploy, readiness, IaC |
 | hstack-i18n | i18n, localization, translation, RTL, locale, timezone, Unicode, plural |
+| hstack-desktop | desktop app, desktop application, desktop UI, Mac app, macOS app, Windows app, Linux app, Electron, Tauri, GPUI, title bar, menu bar, split pane, split view, command palette, context menu, keyboard shortcuts |
 | hstack-mobile | iOS, Android, SwiftUI, Flutter, React Native, native app, mobile app, Jetpack Compose |
 | hstack-seo | SEO, sitemap, canonical URL, crawl, indexing, structured data, metadata tags |
 | hstack-cli | CLI, shell script, .sh, Bash, command line, terminal command, Makefile, zsh |
@@ -66,7 +67,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-product | user journey, product design, information architecture, cognitive load, usability, navigation flow, task flow |
 | hstack-assets | asset direction, photography, illustration, image crop, iconography, hero image, imagery |
 | hstack-motion-ui | spring animation, easing, gesture velocity, drag release, motion design, animation timing, spring physics |
-| hstack-platform-ui | platform conventions, Material Design, Apple HIG, desktop app, macOS, adaptive navigation, tablet layout |
+| hstack-platform-ui | platform conventions, Material Design, Apple HIG, macOS, adaptive navigation, tablet layout |
 | hstack-distributed | distributed system, distributed systems, replication, quorum, partition tolerance, leader election, eventual consistency |
 | hstack-events | event driven, event-driven, event bus, event schema, event sourcing, message broker, Kafka |
 | hstack-domain | domain driven, domain-driven, bounded context, aggregate root, business rules, domain model |

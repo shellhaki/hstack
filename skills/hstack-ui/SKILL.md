@@ -48,7 +48,8 @@ in your version that the baseline deliberately lacks is a regression unless the 
 | Forms or data views | ../hstack-forms/SKILL.md or ../hstack-dashboard/SKILL.md |
 | Transitions, feedback, dragging or gestures | ../hstack-interaction/SKILL.md |
 | Requested motion assets or smooth scrolling | guides/motion/SKILL.md or guides/scroll/SKILL.md |
-| Native screens | ../hstack-mobile/SKILL.md |
+| Native mobile screens | ../hstack-mobile/SKILL.md |
+| Desktop app windows, panes, menus and shortcuts | ../hstack-desktop/SKILL.md |
 | Web load, responsiveness or layout shift | ../hstack-webperf/SKILL.md |
 | Browser verification | ../hstack-ui-test/SKILL.md |
 

@@ -44,6 +44,8 @@ class Routes(unittest.TestCase):
             ("Fix checkout form", "ui forms a11y security"),
             ("Improve LCP and CLS", "webperf"),
             ("Add a dark mode dashboard", "ui design-system dashboard"),
+            ("Make the Tauri sidebar panel feel smooth", "ui desktop"),
+            ("Polish a desktop app with a command palette", "ui visual desktop"),
             ("Fix focus in iOS SwiftUI", "ui mobile swift a11y"),
             ("Change a SQL query in db.rs", "sql rust"),
             ("Add a CLI in run.js", "cli javascript"),
