@@ -28,6 +28,40 @@ func TestNoVendorDirectories(t *testing.T) {
 	}
 }
 
+// The Blender tools import _bpyx.py from their own folder. A plain go:embed pattern drops names that
+// start with "_", so compare the bundle with the files on disk.
+func TestBlenderToolsAreComplete(t *testing.T) {
+	const dir = "skills/hstack-blender/third_party"
+	files := 0
+	err := filepath.WalkDir(filepath.Join("..", "..", dir), func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if entry.IsDir() {
+			return nil
+		}
+		files++
+		relative, err := filepath.Rel(filepath.Join("..", ".."), path)
+		if err != nil {
+			return err
+		}
+		if _, err := hstack.Assets.ReadFile(filepath.ToSlash(relative)); err != nil {
+			t.Errorf("%s is not in the installed bundle", relative)
+		}
+		return nil
+	})
+	if err != nil || files == 0 {
+		t.Fatalf("found %d files: %v", files, err)
+	}
+	paths, err := skillPaths()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if paths["hstack-blender"] == "" || paths["blender-core"] != "" {
+		t.Error("only hstack-blender should be linked for the Blender skills")
+	}
+}
+
 func TestSkillInstall(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)

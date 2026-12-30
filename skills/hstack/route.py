@@ -39,6 +39,9 @@ def candidates(text):
                 del hits[key]
     if "preserve" in text and "visual identity" in text and not re.search(r"redesign|new identity|art direction", text):
         hits.pop("art-direction", None)
+    # Animating a 3D scene is not interface motion.
+    if "blender" in hits and hits.get("interaction") == "animation":
+        del hits["interaction"]
     if "motion-ui" in hits:
         hits.setdefault("interaction", "motion-ui")
     if "recovery" in hits:

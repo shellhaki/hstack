@@ -10,6 +10,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 |---|---|
 | hstack-ui | UI, UX, frontend, front-end, website, web page, webpage, pricing page, app layout, homepage, home page, web app, page design, app screen, button, navigation bar, navbar, sidebar, component styling, CSS, .css, .scss, HTML, .html, restyle, logo, favicon |
 | hstack-motion | video, motion graphics, storyboard, voiceover |
+| hstack-blender | Blender, .blend, bpy, geometry nodes, EEVEE, Rigify, shape keys, retopology, UV unwrap, texture baking, gaussian splat, gaussian splats, 3D model, 3D asset, 3D render, GLB, .glb, .gltf, .fbx, .usdz |
 | hstack-research | web research, market research, compare providers |
 | hstack-learn | create a library skill, learn this library |
 | hstack-visual | landing page, homepage, redesign, polish, typography, hero, branding, make it beautiful, looks generic, hierarchy |

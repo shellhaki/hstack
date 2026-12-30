@@ -40,7 +40,7 @@ link_skills() {
       return 1
     fi
     link "${file%/SKILL.md}" "$BASE/skills/$name"
-  done < <(find "$HERE/skills" -name SKILL.md -type f -print0)
+  done < <(find "$HERE/skills" -name third_party -prune -o -name SKILL.md -type f -print0)
 }
 
 prune() { # dir: drop our links whose target no longer exists

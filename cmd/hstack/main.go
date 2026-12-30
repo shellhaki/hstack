@@ -110,6 +110,10 @@ func skillPaths() (map[string]string, error) {
 		if err != nil {
 			return err
 		}
+		// Skills copied from other projects are read through the hstack skill that holds them.
+		if entry.IsDir() && entry.Name() == "third_party" {
+			return fs.SkipDir
+		}
 		if entry.IsDir() || entry.Name() != "SKILL.md" {
 			return nil
 		}
