@@ -61,6 +61,10 @@ class Routes(unittest.TestCase):
             ("Explain a function", ""),
             ("Make our envelopes quantum-safe with ML-KEM", "pqc"),
             ("Build a CBOM and a post-quantum migration plan", "pqc data"),
+            ("Rig a character animation in Blender", "blender"),
+            ("Render a turntable of chair.blend", "blender"),
+            ("Export the 3D model as a GLB", "blender"),
+            ("Fix the page transition animation", "ui interaction"),
             ("Deslop this dashboard, too much AI slop", "ui dashboard ui-deslop"),
         ]
         for task, expected in cases:
