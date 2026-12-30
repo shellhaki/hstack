@@ -66,6 +66,16 @@ class Routes(unittest.TestCase):
             ("Export the 3D model as a GLB", "blender"),
             ("Fix the page transition animation", "ui interaction"),
             ("Deslop this dashboard, too much AI slop", "ui dashboard ui-deslop"),
+            ("Replace the browser password popup with a calm sign-in page", "ui forms a11y security"),
+            ("Add a login page", "ui forms a11y security"),
+            ("Fix login API timeout", "security api async"),
+            ("Redesign the admin console overview page", "ui visual dashboard ui-app-screens"),
+            ("Fix the settings page", "ui ui-app-screens"),
+            ("Build a live log viewer", "ui ui-app-screens"),
+            ("Come up with a logo concept", "ui ui-logo"),
+            ("Make this page look better", "ui visual"),
+            ("Remove the color switcher", "ui design-system"),
+            ("Our spacing is a mess, make it consistent", "ui ui-spec"),
         ]
         for task, expected in cases:
             with self.subTest(task=task):

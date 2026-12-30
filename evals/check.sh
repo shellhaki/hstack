@@ -5,12 +5,15 @@ cd "$(dirname "$0")/.."
 python3 -B evals/test_routes.py
 python3 -B evals/test_compare.py
 python3 -B tests/test_pqc_scan.py
+python3 -B tests/test_skill_catalog.py
+node --test tests/*.test.mjs
 bash -n evals/run-round.sh
 bash -n install.sh
 go test . ./cmd/...
 go vet . ./cmd/...
 if [[ -n "${UI_CHECK_DIR:-}" ]]; then
   mkdir "$UI_CHECK_DIR"
+  node tests/probe.check.cjs
   node evals/ui/grade.cjs evals/ui/solution/index.html "$UI_CHECK_DIR/reference"
   status=0
   node evals/ui/grade.cjs evals/ui/task/index.html "$UI_CHECK_DIR/starter" || status=$?

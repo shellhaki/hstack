@@ -3,14 +3,20 @@ name: hstack-ui
 description: "Use /hstack-ui for visual design, UI implementation, critique and interaction fixes across existing and new products."
 metadata:
   author: shellhaki
-  version: "0.8.1"
+  version: "0.9.0"
 ---
 
 # hstack-ui
 
 Work solo unless already in team mode. For critique only, inspect the supplied artifact and report
 prioritized findings without editing. In team mode the worker builds and the senior reviews evidence.
-Resolve ../hstack-* from this skill's real directory. These scope rules govern the older guides and recipes.
+Resolve ../hstack-* from this skill's real directory. When guides disagree, follow this order: the user's words, the
+project's own system, this file, the guide for the task, then general guides.
+
+**Short on context or unsure? Do exactly this:** open one guide from the table that matches the task, look at the
+real screen before editing, make the change, then look at it again at 390, 1440 and the user's window width.
+One guide followed to its last check beats six skimmed. This shortens the design reading only: security, data and
+keyboard guides still apply when the change touches them.
 
 ## First pass
 
@@ -38,14 +44,17 @@ in your version that the baseline deliberately lacks is a regression unless the 
 
 | Situation | Read relative to this folder |
 |---|---|
-| New page, redesign, polish or critique | ../hstack-visual/SKILL.md and guides/anti-slop/SKILL.md |
+| Dashboard, admin panel, console, settings, lists or live data | guides/app-screens/SKILL.md, then ../hstack-dashboard/SKILL.md for tables and charts |
+| Landing page, new direction, polish or critique | ../hstack-visual/SKILL.md and guides/anti-slop/SKILL.md |
+| No design system, mixed sizes, "make it consistent" | guides/spec/SKILL.md |
+| Sign-in page | ../hstack-forms/SKILL.md, section "Sign-in pages" |
 | Deslop, declutter or cut generic AI UI | ../hstack-ui-deslop/SKILL.md |
 | Shared components, themes or tokens | ../hstack-design-system/SKILL.md and guides/color/SKILL.md |
 | Project uses shadcn registry | guides/components/SKILL.md and relevant section of library/recipes.md |
 | Branding, favicon or iconography | guides/logo/SKILL.md for identity or guides/icons/SKILL.md for icons |
 | Layout, width or overflow | ../hstack-responsive/SKILL.md |
 | Interactive controls, keyboard or accessibility | ../hstack-a11y/SKILL.md |
-| Forms or data views | ../hstack-forms/SKILL.md or ../hstack-dashboard/SKILL.md |
+| Forms | ../hstack-forms/SKILL.md |
 | Transitions, feedback, dragging or gestures | ../hstack-interaction/SKILL.md |
 | Requested motion assets or smooth scrolling | guides/motion/SKILL.md or guides/scroll/SKILL.md |
 | Native mobile screens | ../hstack-mobile/SKILL.md |
@@ -79,10 +88,10 @@ Start with the problem the user sees. Revisit another guide only for a distinct 
   node <skill>/third_party/taste-skill/shoot.mjs --url <url> --w 390 --no-tiles --out .hstack/ui/screens/page-390.png --profile .hstack/ui/.chrome
   ```
 
-- Approval/action cards (Allow once / Always allow / Deny and kin): give the action row flexible
-  sizing (e.g. `flex: 1 1 130px` per button) so buttons share the row at 390px instead of the last
-  one wrapping full-width, and keep one clear primary with Deny visually subordinate. Check the card
-  at 390px specifically; this wrap defect is invisible at desktop width.
+  It cannot sign in. For a page behind a login, use the project's browser harness and fill in the login form.
+- Run `tools/probe.js` in the rendered page. It lists sideways scroll, empty space, small or unnamed controls,
+  covered text, competing main buttons and, with `mark()` and `moved()`, what jumped after an action. Its header
+  shows how to load it. Explain or fix every line. An empty list does not mean the page is good.
 - Open the captures and apply guides/review/SKILL.md. Inspect actual focus, touch and recovery paths
   separately. Check marketing copy with third_party/taste-skill/copy-tells.md. Fix the highest impact defect,
   recapture and recheck adjacent states. Never claim visual verification from a build or screenshot file alone.
@@ -98,3 +107,5 @@ The logo tools (`svg_audit.py`, `render_png.py`, `preview_sheet.py`, `concept_sh
 `e9eaddc`; see `<skill>/third_party/logo-design-skill/NOTICE.md`.
 The sibling `hstack-ui-deslop` skill is adapted from `deslop-ui` by
 [Grant Evans](https://github.com/gwevans/skills); see its Credits section.
+The numbers in `guides/spec/SKILL.md` come from Apple, Microsoft, Google, IBM, Atlassian, Ant Design and WCAG
+documentation; see `references/spec-sources.md`.

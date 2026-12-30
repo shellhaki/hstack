@@ -3,7 +3,7 @@ name: hstack
 description: "Use /hstack for software work. Automatically select engineering, UI, language and verification guides from the task, code and risks."
 metadata:
   author: shellhaki
-  version: "1.8.0"
+  version: "1.8.1"
 ---
 
 # hstack

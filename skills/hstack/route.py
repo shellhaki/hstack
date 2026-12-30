@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile desktop art-direction typography composition palette critique fidelity product assets motion-ui platform-ui ui-deslop".split())
+UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile desktop art-direction typography composition palette critique fidelity product assets motion-ui platform-ui ui-deslop ui-app-screens ui-logo ui-spec".split())
 
 
 @lru_cache(maxsize=1)
@@ -50,7 +50,7 @@ def candidates(text):
         hits.setdefault("ui", "visible interface")
     if "forms" in hits:
         hits.setdefault("a11y", "form controls")
-    priority = ("security", "data", "ui", "recovery", "review")
+    priority = ("security", "data", "ui", "ui-app-screens", "ui-logo", "ui-spec", "recovery", "review")
     order = sorted(hits, key=lambda key: (priority.index(key) if key in priority else len(priority), key))
     return {key: hits[key] for key in order}
 

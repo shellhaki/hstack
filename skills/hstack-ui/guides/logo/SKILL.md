@@ -24,7 +24,9 @@ then macOS Quick Look (`python3 $T/render_png.py --which` lists what this machin
 cairosvg nor `rsvg-convert` is there, suggest installing `rsvg-convert` once (macOS:
 `brew install librsvg`; Debian and Ubuntu: `librsvg2-bin`). The browser fallback can hang: seen with
 headless Brave during `export_variants.py --web-icons`. Without it, force Quick Look for single
-renders with `render_png.py --backend qlmanage`, and run exports under a time limit.
+renders with `render_png.py --backend qlmanage`, and run exports under a time limit. If that fails too, open
+an HTML page with the SVGs as `<img>` in any working browser tool or Playwright and take a screenshot. Never
+skip looking.
 
 ## 1. The four rules (every logo, every check)
 1. **Simplicity.** Minimalism removes excess, not identity. If the logo could belong to five
@@ -209,7 +211,10 @@ mirror and rotation, favicon and app-icon contexts, and a shelf test against the
 - **Readings:** flip it and turn it 90° and 180°, so there are no unintended shapes or meanings.
 - **Shelf:** next to the competitors, it stands apart.
 
-Loop build and test at least twice.
+Loop build and test at least twice. **Drop a concept that fails here; do not explain it.** Typical failures that
+are only visible once drawn: a zigzag that was meant to say "signal" reads as a heartbeat or a stock chart; letters
+joined into one line can no longer be read (PRIVWA became PRIVVVA); a clever gap closes at 16 px. Go back to the
+list from section 4 and draw the next idea.
 
 ## 7. Concept review
 ```bash
@@ -249,7 +254,15 @@ type, a rarer typeface class, a material or motion idea from Inspora or Loadmo.r
    - color codes (HEX and RGB)
    - approved backgrounds
    - three ways not to use it
-7. **DESIGN.md:** add the logo to the project's `DESIGN.md` (the mark, the favicon, and which version
+7. **Put it in the product.** Only after the user has picked a concept.
+   - Inside the interface use one inline SVG component with `fill="currentColor"`. If the `viewBox` is cropped to the
+     mark, add `overflow: visible`, or round edges look shaved at fractional sizes.
+   - For the browser tab use the mark on a solid tile. A bare black or white mark disappears on some tabs. Check
+     16 px on a light and a dark tab. Ship an SVG icon, an `.ico` with 16, 32 and 48, and a 180 px touch icon.
+   - Search the project for the old file names. Remove old copies, also hashed ones and `.gz` or `.br` twins.
+     Many servers send the compressed twin first, so the old logo keeps showing in production only.
+   - Request every icon URL from the running app and check status and type.
+8. **DESIGN.md:** add the logo to the project's `DESIGN.md` (the mark, the favicon, and which version
    to use where).
 
 ## Red flags: fix these before showing anything

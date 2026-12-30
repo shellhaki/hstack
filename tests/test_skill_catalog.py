@@ -39,6 +39,17 @@ class Catalog(unittest.TestCase):
         self.assertEqual(listed, {p.parent.name for p in skills.glob('*/SKILL.md')})
         self.assertIn('EL4CTEO', (skills.parent / 'LICENSE').read_text())
 
+    def test_ui_paths_exist(self):
+        """A guide that names a missing file sends a model looking for something that is not there."""
+        ui = ROOT / 'skills/hstack-ui'
+        pattern = r'(?<![\w<~/:.-])((?:\.\./|guides/|tools/|templates/|library/|third_party/|references/)[\w./-]+\.(?:md|mjs|js|json|css)\b)'
+        for path in [p for p in ui.rglob('*.md') if 'third_party' not in p.parts]:
+            for name in re.findall(pattern, path.read_text()):
+                if 'NAME' in name:
+                    continue
+                with self.subTest(file=str(path.relative_to(ROOT)), name=name):
+                    self.assertTrue((path.parent / name).is_file() or (ui / name).is_file())
+
     def test_nested_manual(self):
         out = subprocess.run([sys.executable, '-B', str(route.ROOT / 'route.py'),
                               '--guide', 'ui-color', '--guide', '/hstack-go-safety'],
