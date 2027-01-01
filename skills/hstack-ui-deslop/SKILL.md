@@ -73,6 +73,9 @@ obsolete plumbing and zombie code behind it.
 - For a large redesign, sketch about three structurally different options in a design tool
   (Paper, Figma, Subframe) when one is available, and wait for a choice before coding.
 - Study reference libraries such as Mobbin for patterns before inventing one.
+- Run `node ../hstack-ui/tools/gate.mjs --url <page> --tokens .hstack/ui/tokens.json`
+  before and after cleanup. Report the error count both times; never edit tokens,
+  the tools, or data-gate-allow just to pass.
 - Verify with rendered screens at desktop and narrow widths before claiming the cleanup worked;
   see ../hstack-ui/SKILL.md and ../hstack-ui-test/SKILL.md.
 

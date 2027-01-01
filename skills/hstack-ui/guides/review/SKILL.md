@@ -14,7 +14,7 @@ Check applicable items. Rank issues by blocked task, confusion, then polish. For
 viewport, element, observed impact, specific repair and retest. In a review-only task report findings.
 
 1. **System:** colors, fonts, sizes, radii and borders all come from `DESIGN.md`. No stray values.
-2. **Layout:** equal edges, one content width, consistent section rhythm, alignment on a shared grid.
+2. **Layout:** equal edges, one content width per section type, consistent section rhythm, alignment on a shared grid.
 3. **Hierarchy:** one obvious primary action per view; headings read in a clear order.
 4. **Phone (390px):** no horizontal scroll, nothing clipped, tap targets at least 44px, text not tiny.
 5. **States:** empty, loading and error exist where data appears; focus is visible.

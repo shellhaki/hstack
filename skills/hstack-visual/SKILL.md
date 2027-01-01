@@ -7,7 +7,7 @@ metadata:
 
 # Visual direction and composition
 
-1. Name the audience, their first decision and the product evidence they need. Inspect the existing screen and assets. For new work compare two plausible arrangements against that decision. Choose one and explain the tradeoff in a sentence.
+1. Name the audience, their first decision and the product evidence they need. Inspect the existing screen and assets. For new work describe two different first-screen options in words and compare them against that decision. Pick one and explain the tradeoff in a sentence.
 2. Draw the reading order in words before CSS. Marketing example — outcome → actual annotated product view → action → supporting detail. A workbench might instead open directly on the selected record and its actions. Remove any wrapper, headline or decoration that repeats information.
 3. Pick a visual anchor from the product (a real diff, map, photograph or record). Give it a deliberate crop and align its important edge with the text. If assets are missing, compose with type and actual content. Never invent endorsements or data.
 4. Use existing tokens. Define distinct display, body, label and numeric roles. Set measure by reading the longest paragraph, align baselines and group related items with smaller gaps than between sections. Spend the strongest contrast on the next decision. Use surfaces for meaningful containment.

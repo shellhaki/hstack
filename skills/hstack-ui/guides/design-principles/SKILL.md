@@ -24,7 +24,9 @@ Write these four lines first, from the brief. Every later choice must follow fro
    editorial, trustworthy", "bold, playful, loud". Not "modern" or "clean"; every site is that.
 3. **The product's own material:** what the product actually shows or makes (a dashboard, a waveform,
    a document, logs, a map, a photo, a receipt). That material becomes the imagery and the signature.
-4. **Viewing environment.** Inspect supported themes, device sizes, language and expected conditions. Preserve existing options.
+4. **Two first screens.** Describe two different first screens in words, pick one,
+   and say why. The options differ in structure, not only in color.
+5. **Viewing environment.** Inspect supported themes, device sizes, language and expected conditions. Preserve existing options.
 
 ## 1. Type
 

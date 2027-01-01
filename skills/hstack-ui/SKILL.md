@@ -28,6 +28,14 @@ Resolve ../hstack-* from this skill's real directory. These scope rules govern t
    Prefer original assets or supplied material. Do not fabricate a brand, customer, review or metric.
    For a screenshot match compare the same viewport and state, then correct geometry before decoration.
 
+## Short on context or unsure?
+
+For a new landing page, follow `guides/strict-landing/SKILL.md` only.
+For a new app screen, follow `guides/strict-app/SKILL.md` only.
+Open no other design guide for that task. The strict guide derives tokens from one
+base system, builds from `snippets/`, and gates the result with `tools/loop.mjs`
+one task at a time until PASS or STOP.
+
 ## Select only the affected work
 
 | Situation | Read relative to this folder |
@@ -89,5 +97,6 @@ commit `f6b7657`; see `<skill>/vendor/taste-skill/NOTICE.md`. Several rules in `
 The logo tools (`svg_audit.py`, `render_png.py`, `preview_sheet.py`, `concept_sheet.py`, `export_variants.py`) come from
 [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT), vendored unchanged at commit
 `e9eaddc`; see `<skill>/vendor/logo-design-skill/NOTICE.md`.
+Some `tools/gate.mjs` rules are adapted from `deslop-ui` by Grant Evans.
 The sibling `hstack-ui-deslop` skill is adapted from `deslop-ui` by
 [Grant Evans](https://github.com/gwevans/skills); see its Credits section.
