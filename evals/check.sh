@@ -8,8 +8,10 @@ bash -n evals/run-round.sh
 bash -n install.sh
 go test . ./cmd/...
 go vet . ./cmd/...
+node --test tests/*.test.mjs
 if [[ -n "${UI_CHECK_DIR:-}" ]]; then
   mkdir "$UI_CHECK_DIR"
+  node tests/gate.check.cjs
   node evals/ui/grade.cjs evals/ui/solution/index.html "$UI_CHECK_DIR/reference"
   status=0
   node evals/ui/grade.cjs evals/ui/task/index.html "$UI_CHECK_DIR/starter" || status=$?
