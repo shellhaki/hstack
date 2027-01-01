@@ -39,7 +39,7 @@ function findChromium() {
 }
 
 export async function checkPage({ url, tokens, widths = [320, 390, 1440],
-  screenshotDir = null, screenshotPrefix = 'shot' }) {
+  screenshotDir = null, screenshotPrefix = 'shot', screenshotWidths = null }) {
   const pw = loadPlaywright()
   if (!pw) {
     const e = new Error('playwright-core is not installed. Install it with:\n' +
@@ -70,7 +70,7 @@ export async function checkPage({ url, tokens, widths = [320, 390, 1440],
       const result = await page.evaluate((t) => window.__gate(t), tokens)
       for (const kind of ['errors', 'warnings', 'allows'])
         for (const item of result[kind]) merged[kind].push({ ...item, width })
-      if (screenshotDir) {
+      if (screenshotDir && (!screenshotWidths || screenshotWidths.includes(width))) {
         mkdirSync(screenshotDir, { recursive: true })
         const path = join(screenshotDir, screenshotPrefix + '-' + width + '.png')
         await page.screenshot({ path, fullPage: true })
@@ -92,6 +92,45 @@ export async function checkPage({ url, tokens, widths = [320, 390, 1440],
     merged[kind] = [...byKey.values()]
   }
   return merged
+}
+
+// Open the page at 1440 and report facts the loop's visual check needs.
+export async function inspectPage(url) {
+  const pw = loadPlaywright()
+  if (!pw) {
+    const e = new Error('playwright-core is not installed. Install it with:\n' +
+      '  npm install --save-dev playwright-core\n  npx playwright-core install chromium')
+    e.code = 2
+    throw e
+  }
+  const target = /^https?:\/\//.test(url) ? url : pathToFileURL(resolve(url)).href
+  const browser = await pw.chromium.launch({ executablePath: findChromium() })
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    await page.goto(target, { waitUntil: 'load', timeout: 30000 })
+    await page.waitForTimeout(150)
+    return await page.evaluate(() => {
+      const actions = [...document.querySelectorAll('button, a')]
+        .filter(el => {
+          const r = el.getBoundingClientRect(), s = getComputedStyle(el)
+          return s.display !== 'none' && r.width > 0 && r.height > 0 &&
+            r.top >= 0 && r.bottom <= window.innerHeight
+        })
+        .map(el => (el.textContent || '').trim().replace(/\s+/g, ' '))
+      return { actions, html: document.documentElement.outerHTML }
+    }).then(async (facts) => {
+      // querySelector cannot cross evaluate; expose a checker via a second pass
+      facts.checkSelector = async (sel) => {
+        try { return await page.evaluate((s) => Boolean(document.querySelector(s)), sel) }
+        catch { return false }
+      }
+      facts.close = () => browser.close()
+      return facts
+    })
+  } catch (cause) {
+    await browser.close()
+    throw cause
+  }
 }
 
 export function formatResult(result) {
