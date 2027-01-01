@@ -1,0 +1,143 @@
+{
+  "name": "primer",
+  "useFor": "code, logs and developer tools",
+  "source": {
+    "package": "@primer/primitives",
+    "version": "11.10.1",
+    "files": [
+      "dist/css/functional/themes/light.css",
+      "dist/css/functional/themes/dark.css",
+      "dist/css/functional/typography/typography.css",
+      "dist/css/base/typography/typography.css",
+      "dist/css/base/size/size.css",
+      "dist/css/functional/size/size.css",
+      "dist/css/functional/size/radius.css"
+    ]
+  },
+  "license": "MIT",
+  "fontSans": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+  "fontMono": "ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace",
+  "type": [
+    {
+      "role": "caption",
+      "size": 12,
+      "line": 16,
+      "weight": 400
+    },
+    {
+      "role": "body-small",
+      "size": 12,
+      "line": 20,
+      "weight": 400
+    },
+    {
+      "role": "body",
+      "size": 14,
+      "line": 21,
+      "weight": 400
+    },
+    {
+      "role": "body-large",
+      "size": 16,
+      "line": 24,
+      "weight": 400
+    },
+    {
+      "role": "title-small",
+      "size": 16,
+      "line": 24,
+      "weight": 600
+    },
+    {
+      "role": "subtitle",
+      "size": 20,
+      "line": 32,
+      "weight": 400
+    },
+    {
+      "role": "title-medium",
+      "size": 20,
+      "line": 32,
+      "weight": 600
+    },
+    {
+      "role": "title-large",
+      "size": 32,
+      "line": 48,
+      "weight": 600
+    },
+    {
+      "role": "display",
+      "size": 40,
+      "line": 55,
+      "weight": 500
+    }
+  ],
+  "weights": [
+    400,
+    500,
+    600
+  ],
+  "spacing": [
+    2,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "small": 3,
+    "control": 6,
+    "card": 12,
+    "overlay": 6,
+    "pill": 999
+  },
+  "control": {
+    "height": 32,
+    "heightTouch": 44
+  },
+  "light": {
+    "background": "#ffffff",
+    "foreground": "#1f2328",
+    "card": "#ffffff",
+    "card-foreground": "#1f2328",
+    "popover": "#ffffff",
+    "popover-foreground": "#1f2328",
+    "primary": "#0969da",
+    "primary-foreground": "#ffffff",
+    "secondary": "#f6f8fa",
+    "secondary-foreground": "#1f2328",
+    "muted": "#f6f8fa",
+    "muted-foreground": "#59636e",
+    "accent": "#ddf4ff",
+    "accent-foreground": "#1f2328",
+    "destructive": "#cf222e",
+    "border": "#d1d9e0",
+    "input": "#d1d9e0",
+    "ring": "#0969da"
+  },
+  "dark": {
+    "background": "#0d1117",
+    "foreground": "#f0f6fc",
+    "card": "#151b23",
+    "card-foreground": "#f0f6fc",
+    "popover": "#010409",
+    "popover-foreground": "#f0f6fc",
+    "primary": "#1f6feb",
+    "primary-foreground": "#ffffff",
+    "secondary": "#212830",
+    "secondary-foreground": "#f0f6fc",
+    "muted": "#151b23",
+    "muted-foreground": "#9198a1",
+    "accent": "#111d2e",
+    "accent-foreground": "#f0f6fc",
+    "destructive": "#da3633",
+    "border": "#3d444d",
+    "input": "#3d444d",
+    "ring": "#1f6feb"
+  }
+}
