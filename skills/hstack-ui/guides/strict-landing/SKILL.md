@@ -30,9 +30,12 @@ Fix the page instead.
 6. Pick sections from `../../snippets/`: hero-product or hero-code first, then
    feature-split, walkthrough, comparison, code-output, faq, footer.
    Check: no section type repeats twice in a row, and every section earns its place.
-7. Make ONE signature element that shows the product working, from real content:
-   a real screenshot, real code with real output, or a real request and response.
-   Check: deleting it would remove proof, not decoration.
+7. Make ONE signature element that shows the product's RESULT, from real content:
+   the diff, the restored backup, the sent message, the finished report.
+   It must be the largest element on the first screen, full content width,
+   under a short headline. Never a card beside the headline.
+   Check: deleting it would remove proof, not decoration, and nothing on the
+   first screen is larger than it.
 8. Build with the snippets. Copy them, link tokens.css, replace every `[NEED: ...]`
    with real content. Check: no `[NEED:` remains and no content is invented.
 9. Delete each sentence the user can act without. Keep warnings, errors and rules

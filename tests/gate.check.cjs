@@ -36,6 +36,51 @@ try {
   assert.equal(modal.status, 1, modal.stdout + modal.stderr)
   assert.match(modal.stdout, /ERROR nested-modal/)
 
+  // One failing and one passing page per strict rule.
+  const page = (name, body, rule, shouldReport) => {
+    const file = path.join(dir, name + '.html')
+    fs.writeFileSync(file, `<!doctype html><html><head><style>
+      body { margin: 0; font-family: sans-serif; font-size: 14px; }
+      .btn { display: inline-block; padding: 12px 16px; background: #0969da;
+        color: #fff; border-radius: 6px; text-decoration: none; }
+      </style></head><body>${body}</body></html>`)
+    const out = run(gate, '--url', file, '--tokens', tokens).stdout
+    const reported = new RegExp('^(?:ERROR|WARN) ' + rule + ' ', 'm').test(out)
+    assert.equal(reported, shouldReport,
+      name + ' should ' + (shouldReport ? '' : 'not ') + 'report ' + rule + '\n' + out)
+  }
+  page('nav-filled', `<nav><a class="btn" href="#">Install</a></nav>
+    <main><a class="btn" href="#">Install now</a></main>`, 'competing-buttons', true)
+  page('nav-plain', `<nav><a href="#">Install</a></nav>
+    <main><a class="btn" href="#">Install now</a></main>`, 'competing-buttons', false)
+  page('nested-code', `<div style="border:1px solid #999;padding:24px">
+    <pre style="border:1px solid #999;padding:24px">code</pre></div>`, 'nested-border', true)
+  page('code-alone', `<pre style="border:1px solid #999;padding:24px">code</pre>`,
+    'nested-border', false)
+  const edges = (mainPad) => `<nav style="display:flex;padding:8px 24px">
+      <a href="#">logo</a><span style="flex:1"></span><a href="#">Install</a></nav>
+    <main><section style="padding:24px ${mainPad}px"><h1>Heading</h1>
+      <div style="border:1px solid #999;padding:24px">content</div></section></main>
+    <footer style="display:flex;padding:24px"><span>logo</span>
+      <span style="flex:1"></span><a href="#">Questions</a></footer>`
+  page('edges-off', edges(64), 'edge-align', true)
+  page('edges-on', edges(24), 'edge-align', false)
+  const gaps = (pad) => `<main><section style="padding:${pad}px 24px"><p>One</p></section>
+    <section style="padding:${pad}px 24px"><p>Two</p></section></main>`
+  page('gap-wide', gaps(64), 'section-gap', true)
+  page('gap-ok', gaps(48), 'section-gap', false)
+  page('status-accent', `<p><span style="color:#0969da">pass</span> 214 tests</p>`,
+    'accent-status', true)
+  page('status-green', `<p><span style="color:#116329">pass</span> 214 tests</p>`,
+    'accent-status', false)
+  page('text-padding', `<pre style="padding:24px;white-space:pre">` +
+    'x'.repeat(120) + `</pre>`, 'text-in-padding', true)
+  page('text-fits', `<pre style="padding:24px;white-space:pre-wrap">short line</pre>`,
+    'text-in-padding', false)
+  const forms = (n) => '<main>' + '<section><pre>term</pre></section>'.repeat(n) + '</main>'
+  page('form-repeated', forms(3), 'repeated-form', true)
+  page('form-twice', forms(2), 'repeated-form', false)
+
   const clean = run(gate, '--url', path.join(root, 'tests/fixtures/clean.html'),
     '--tokens', tokens)
   assert.equal(clean.status, 0, clean.stdout + clean.stderr)

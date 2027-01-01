@@ -276,16 +276,141 @@ window.__gate = function (tokens) {
         'keep one filled primary button; make the rest quiet')
   }
 
-  // nested-border
+  // competing-buttons in nav: a filled nav button competes with the page primary
+  const isFilled = (el) => {
+    const tag = el.tagName.toLowerCase()
+    if (!(tag === 'button' || (tag === 'a' && /btn|button/i.test(el.className || '')))) return false
+    const bg = parseColor(style(el).backgroundColor)
+    return bg && bg.a >= 1 && luminance(bg) < 0.5
+  }
+  const navFilled = all.filter(el => isFilled(el) && el.closest('nav, header'))
+  const otherFilled = all.filter(el => isFilled(el) && !el.closest('nav, header'))
+  if (navFilled.length && otherFilled.length)
+    err('competing-buttons', navFilled[0],
+      'filled button in nav plus ' + otherFilled.length + ' filled button(s) on the page',
+      'make the nav action a plain link; keep one filled primary button')
+
+  // nested-border: any bordered box inside a bordered ancestor, code blocks included
   const bordered = (el) => ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth',
     'borderLeftWidth'].every(p => px(style(el)[p]) >= 1)
   for (const el of all) {
-    if (['input', 'button', 'table', 'code', 'select', 'textarea'].includes(el.tagName.toLowerCase())) continue
-    if (el.closest('table, code')) continue
-    if (bordered(el) && el.parentElement && bordered(el.parentElement) &&
-        el.parentElement !== document.body)
-      warn('nested-border', el, 'bordered box inside a bordered box',
-        'remove one of the borders')
+    if (['input', 'button', 'table', 'select', 'textarea'].includes(el.tagName.toLowerCase())) continue
+    if (el.closest('table')) continue
+    if (!bordered(el)) continue
+    let node = el.parentElement
+    while (node && node !== document.body) {
+      if (bordered(node)) {
+        err('nested-border', el, 'bordered box inside a bordered box',
+          'remove one of the borders')
+        break
+      }
+      node = node.parentElement
+    }
+  }
+
+  // accent-status: status words must not wear the primary (action) color
+  const hexRgb = (hex) => {
+    const m = String(hex).match(/^#([0-9a-f]{6})$/i)
+    return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null
+  }
+  const primaries = [tokens.light?.primary, tokens.dark?.primary].map(hexRgb).filter(Boolean)
+  for (const el of all) {
+    const text = directText(el)
+    if (!/\b(pass|passed|success|error|failed|failure)\b/i.test(text)) continue
+    const fg = parseColor(style(el).color)
+    if (fg && primaries.some(p => Math.abs(p[0] - fg.r) < 2 &&
+        Math.abs(p[1] - fg.g) < 2 && Math.abs(p[2] - fg.b) < 2))
+      err('accent-status', el, '"' + text.slice(0, 40) + '" in the primary color',
+        'use the success or destructive color for status; primary is for actions')
+  }
+
+  // text-in-padding: text must stay inside the container content box
+  for (const el of all) {
+    const tag = el.tagName.toLowerCase()
+    if (!['p', 'li', 'h1', 'h2', 'h3', 'h4', 'a', 'button', 'summary', 'td', 'th',
+      'pre', 'code', 'span', 'div'].includes(tag)) continue
+    if (tag === 'div' && el.children.length) continue
+    const padR = px(style(el).paddingRight)
+    if (padR < 8 || !(el.textContent || '').trim()) continue
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const textRight = range.getBoundingClientRect().right
+    const box = el.getBoundingClientRect()
+    if (textRight > box.right - padR + 1)
+      err('text-in-padding', el,
+        'text ends ' + Math.round(textRight - (box.right - padR)) +
+          'px into the right padding',
+        'wrap or shorten the text so it ends before the padding')
+  }
+
+  // section-gap: visible space between main sections
+  const main = document.querySelector('main')
+  if (main) {
+    const sections = [...main.querySelectorAll(':scope > section')].filter(visible)
+    const maxGap = Math.max(...spacing) * 1.25
+    for (let i = 1; i < sections.length; i++) {
+      const prev = sections[i - 1].getBoundingClientRect()
+      const next = sections[i].getBoundingClientRect()
+      const gap = (next.top + px(style(sections[i]).paddingTop)) -
+        (prev.bottom - px(style(sections[i - 1]).paddingBottom))
+      if (gap > maxGap)
+        err('section-gap', sections[i],
+          Math.round(gap) + 'px visible space before this section',
+          'keep section space at or under ' + Math.round(maxGap) +
+            'px total, not that much from each section')
+    }
+    // repeated-form: same kind of box in 3+ sections
+    const kinds = { terminal: 'pre', table: 'table', form: 'form' }
+    for (const [kind, sel] of Object.entries(kinds)) {
+      const withKind = sections.filter(s => s.querySelector(sel))
+      if (withKind.length >= 3)
+        warn('repeated-form', withKind[2],
+          withKind.length + ' sections show a ' + kind + ' box',
+          'change the form or merge them')
+    }
+  }
+
+  // edge-align at desktop: logo, main content and footer share edges
+  if (window.innerWidth >= 1400 && main) {
+    const textRect = (el) => {
+      if (!el) return null
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const r = range.getBoundingClientRect()
+      return r.width ? r : el.getBoundingClientRect()
+    }
+    const nav = document.querySelector('nav, header')
+    const footer = document.querySelector('footer')
+    const heading = main.querySelector('h1, h2')
+    if (nav && footer && heading) {
+      const logo = nav.querySelector('a')
+      const navLinks = [...nav.querySelectorAll('a')].filter(visible)
+      const footLinks = [...footer.querySelectorAll('a')].filter(visible)
+      const footFirst = footer.querySelector('a, span, p')
+      const painted = (el) => {
+        const s = style(el)
+        const bg = parseColor(s.backgroundColor)
+        return bordered(el) || (bg && bg.a > 0 && el.tagName !== 'SECTION')
+      }
+      const contentRight = Math.max(...[...main.querySelectorAll('*')]
+        .filter(el => visible(el) && painted(el) &&
+          el.getBoundingClientRect().width > 300 &&
+          el.getBoundingClientRect().width < window.innerWidth - 4)
+        .map(el => el.getBoundingClientRect().right), 0)
+      const lefts = [textRect(logo)?.left, textRect(heading)?.left, textRect(footFirst)?.left]
+        .filter(v => v != null)
+      const rights = [textRect(navLinks[navLinks.length - 1])?.right, contentRight,
+        textRect(footLinks[footLinks.length - 1])?.right].filter(v => v)
+      const spread = (list) => Math.max(...list) - Math.min(...list)
+      if (lefts.length === 3 && spread(lefts) > 2)
+        err('edge-align', heading,
+          'left edges differ by ' + Math.round(spread(lefts)) + 'px (logo, content, footer)',
+          'align logo, main content and footer text to the same left edge')
+      if (rights.length === 3 && spread(rights) > 2)
+        err('edge-align', footer,
+          'right edges differ by ' + Math.round(spread(rights)) + 'px (nav, content, footer)',
+          'align nav, main content and footer to the same right edge')
+    }
   }
 
   // repeated-text
