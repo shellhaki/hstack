@@ -9,7 +9,8 @@ Written from guides/design-principles/SKILL.md on <date>; user-named sites: <non
 Type and color sources <project tokens, licensed assets or named references>
 
 ## Product
-Trade and audience; three mood words; the product's own material; light or dark first
+Who uses it and what for; themes supported
+The seven lines: subject, material, signature, composition, type, color, rhythm (guides/design-principles, section 0)
 
 ## Choices (each with the product line it follows from)
 Type, color (primary button: inverted neutral | accent), layout pattern, hero imagery, brand art,

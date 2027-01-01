@@ -4,19 +4,21 @@ Use `route.py --list` for every manual name, including nested topics. Use `route
 Skip incidental mentions, exclusions and untouched packages. Each row also names a manual skill.
 Resolve names beside this directory (../hstack-NAME/SKILL.md). Exceptions inside this directory:
 go, typescript and python under languages/NAME, debug through practice under engineering/NAME,
-sources through escalate under think/NAME. Resolve symlinks first.
+sources through escalate under think/NAME, ui-app-screens, ui-logo and ui-spec under
+../hstack-ui/guides/NAME without the ui- prefix. Resolve symlinks first.
 
 | Skill | Example signals |
 |---|---|
 | hstack-ui | UI, UX, frontend, front-end, website, web page, webpage, pricing page, app layout, homepage, home page, web app, page design, app screen, button, navigation bar, navbar, sidebar, component styling, CSS, .css, .scss, HTML, .html, restyle, logo, favicon |
 | hstack-motion | video, motion graphics, storyboard, voiceover |
+| hstack-blender | Blender, .blend, bpy, geometry nodes, EEVEE, Rigify, shape keys, retopology, UV unwrap, texture baking, gaussian splat, gaussian splats, 3D model, 3D asset, 3D render, GLB, .glb, .gltf, .fbx, .usdz |
 | hstack-research | web research, market research, compare providers |
 | hstack-learn | create a library skill, learn this library |
-| hstack-visual | landing page, homepage, redesign, polish, typography, hero, branding, make it beautiful, looks generic, hierarchy |
+| hstack-visual | landing page, homepage, redesign, polish, typography, hero, branding, make it beautiful, looks generic, hierarchy, look better, look nicer, looks ugly, looks bad, looks boring |
 | hstack-a11y | accessibility, a11y, keyboard, tab order, tab key, escape key, zoom, screen reader, dialog, dropdown, modal, focus, combobox, WCAG |
 | hstack-responsive | responsive, off screen, horizontal scroll, cut off, overflows, overflow, must fit, breakpoint, CSS, layout, mobile web, behind the keyboard, software keyboard, clipping, grid, viewport |
-| hstack-forms | form, labelled name input, validation message, checkout, forms, signup, login form, onboarding, sign up, input field, wizard |
-| hstack-dashboard | dashboard, data table, chart, analytics, filters, sortable, admin panel |
+| hstack-forms | form, labelled name input, validation message, checkout, forms, signup, login form, onboarding, sign up, input field, wizard, sign-in page, sign in page, signin page, login page, login screen, sign-in form, password prompt, password popup |
+| hstack-dashboard | dashboard, data table, chart, analytics, filters, sortable, admin panel, admin console |
 | hstack-ui-test | visual regression, screenshot, playwright, storybook, browser test, e2e, interaction test |
 | hstack-react | React, Next.js, JSX, TSX, .tsx, .jsx, hydration, useEffect, rerender, suspense |
 | hstack-webperf | web vitals, LCP, INP, CLS, bundle size, slow page, layout shift, slow interaction |
@@ -32,6 +34,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-delivery | CI, CD, GitHub Actions, .github/workflows, build pipeline, release, dependency upgrade, supply chain, package publishing |
 | hstack-infra | Docker, Dockerfile, Kubernetes, Terraform, container image, infrastructure, deploy, readiness, IaC |
 | hstack-i18n | i18n, localization, translation, RTL, locale, timezone, Unicode, plural |
+| hstack-desktop | desktop app, desktop application, desktop UI, Mac app, macOS app, Windows app, Linux app, Electron, Tauri, GPUI, title bar, menu bar, split pane, split view, command palette, context menu, keyboard shortcuts |
 | hstack-mobile | iOS, Android, SwiftUI, Flutter, React Native, native app, mobile app, Jetpack Compose |
 | hstack-seo | SEO, sitemap, canonical URL, crawl, indexing, structured data, metadata tags |
 | hstack-cli | CLI, shell script, .sh, Bash, command line, terminal command, Makefile, zsh |
@@ -44,8 +47,8 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-docs | README, documentation, tutorial, runbook, how-to, developer guide, changelog |
 | hstack-agents | LLM, agent skill, prompt engineering, RAG, evals, AI agent, tool calling, retrieval |
 | hstack-properties | property testing, property-based, fuzzing, invariant, parser, serializer, randomized test |
-| hstack-interaction | microinteraction, micro-interaction, drag, gesture, toast, repeated clicks, pending, loading state, skeleton, transition, animation, interaction design, undo |
-| hstack-design-system | design system, design tokens, component library, theme, dark mode, color palette, variants |
+| hstack-interaction | microinteraction, micro-interaction, drag, gesture, toast, repeated clicks, pending, loading state, skeleton, transition, animation, interaction design, undo, confirmation dialog, delete confirmation, account confirmation |
+| hstack-design-system | design system, design tokens, component library, theme, dark mode, color palette, variants, theme switcher, color switcher, colour switcher |
 | hstack-stack | unfamiliar framework, Ruby, Rails, PHP, Laravel, Elixir, Erlang, Scala, Dart, Lua, Zig, Haskell, R language, Clojure, Vue, Svelte, Angular, .vue, .svelte |
 | hstack-reasoning | complex problem, decompose, ambiguous behavior, multiple constraints, derive, edge cases |
 | hstack-judgment | tradeoff, tradeoffs, trade-offs, decide between, choose between, best approach, build vs buy |
@@ -60,13 +63,16 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-typography | typography, type scale, font pairing, kerning, line height, typesetting, font loading |
 | hstack-composition | composition, visual balance, whitespace, spacing rhythm, alignment, crowded, cluttered |
 | hstack-palette | OKLCH, contrast ratio, gamut, color theory, colour palette, semantic colors, color palette |
-| hstack-critique | design critique, design review, UI audit, looks amateur, why does this look, visual review, UI critique |
+| hstack-critique | design critique, design review, UI audit, looks amateur, why does this look, visual review, UI critique, best it can be, page looks wrong, screen looks wrong, looks off |
+| hstack-ui-app-screens | admin panel, admin console, admin page, settings page, settings screen, overview page, log viewer, live log, live logs, live traffic, internal tool, back office, control panel |
+| hstack-ui-logo | logo concept, logo concepts, logo design, design a logo, new logo, wordmark, monogram, brand mark, favicon, app icon |
+| hstack-ui-spec | spacing scale, type scale, inconsistent spacing, inconsistent sizes, make it consistent, 8px grid |
 | hstack-ui-deslop | deslop, AI slop, remove slop, declutter UI, too much text, generic AI UI, clean up this screen, less UI |
 | hstack-fidelity | match screenshot, match this screenshot, reference image, pixel perfect, pixel-perfect, visual fidelity, screenshot comparison, Figma |
 | hstack-product | user journey, product design, information architecture, cognitive load, usability, navigation flow, task flow |
 | hstack-assets | asset direction, photography, illustration, image crop, iconography, hero image, imagery |
 | hstack-motion-ui | spring animation, easing, gesture velocity, drag release, motion design, animation timing, spring physics |
-| hstack-platform-ui | platform conventions, Material Design, Apple HIG, desktop app, macOS, adaptive navigation, tablet layout |
+| hstack-platform-ui | platform conventions, Material Design, Apple HIG, macOS, adaptive navigation, tablet layout |
 | hstack-distributed | distributed system, distributed systems, replication, quorum, partition tolerance, leader election, eventual consistency |
 | hstack-events | event driven, event-driven, event bus, event schema, event sourcing, message broker, Kafka |
 | hstack-domain | domain driven, domain-driven, bounded context, aggregate root, business rules, domain model |
@@ -79,6 +85,7 @@ sources through escalate under think/NAME. Resolve symlinks first.
 | hstack-cloud-cost | cloud cost, cloud architecture, cost optimization, egress, cloud spend, capacity planning, FinOps |
 | hstack-pipelines | ETL, data pipeline, data warehouse, watermark, stream processing, batch ingestion, data engineering |
 | hstack-ml | machine learning, training data, feature engineering, inference, model drift, classifier, model training |
+| hstack-pqc | post-quantum, post quantum, PQC, quantum-safe, quantum safe, quantum computer, quantum computers, ML-KEM, ML-DSA, Kyber, Dilithium, X-Wing, harvest now, CBOM, crypto inventory, cryptography inventory, cryptography bill of materials |
 | hstack-privacy | privacy, personal data, PII, data retention, data deletion, sensitive data, redaction, consent |
 | hstack-compat | backward compatibility, backwards compatibility, breaking change, old client, API versioning, deprecation, rolling upgrade |
 | hstack-legacy | legacy, modernization, incremental rewrite, strangler fig, replace subsystem |

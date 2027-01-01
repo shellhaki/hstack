@@ -9,8 +9,8 @@ disable-model-invocation: true
 
 For direct use, resolve this folder’s real path first. The hstack-ui skill root is `../../`. Resolve shared tools and templates there. Respect read-only requests.
 
-Icons come from one icon library; logos come from the brand itself. Never draw an icon or a logo,
-and never use emoji as icons.
+Icons come from one icon library. Other brands' logos come from the brand itself and are never redrawn.
+Never use emoji as icons. The product's own logo has its own section at the end.
 
 ## Icons: one library per project
 `DESIGN.md` names the library, the style (stroke or solid), the stroke width and the sizes. Default:
@@ -56,4 +56,5 @@ Logos of tools the product really integrates with are fine in an integrations se
 
 ## The product's own logo
 Use the file the user gives (put it in `public/`). Without one, use the product name set in the
-display font from `DESIGN.md` as a wordmark, and note `[NEED: logo]`. Never generate a logo mark.
+display font from `DESIGN.md` as a wordmark, and note `[NEED: logo]`. Do not invent a mark on the way. Design one
+only when the user asks for it, with `guides/logo/SKILL.md`.

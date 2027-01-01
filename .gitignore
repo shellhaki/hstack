@@ -1,3 +1,4 @@
 .hstack/
 generated_images/
 /PLAN.md
+__pycache__/

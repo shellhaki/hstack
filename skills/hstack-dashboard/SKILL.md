@@ -1,11 +1,14 @@
 ---
 name: hstack-dashboard
-description: "Data-heavy interfaces. Use for /hstack-dashboard or dashboard, data table, chart, analytics, filters, sortable, admin panel."
+description: "Data-heavy interfaces. Use for /hstack-dashboard or dashboard, data table, chart, analytics, filters, sortable, admin panel, admin console, overview page, live log."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Data-heavy interfaces
+
+For page order, navigation, lists with details, row actions, live updates and wording read
+../hstack-ui/guides/app-screens/SKILL.md first. This guide covers the correctness of tables and charts.
 
 Start with the decision and the unit of one row. Put the primary comparison or work queue first. Show units, range, timezone and freshness next to the data. Separate zero, unavailable, partial, loading, empty source, no matches and forbidden.
 

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile art-direction typography composition palette critique fidelity product assets motion-ui platform-ui ui-deslop".split())
+UI = set("visual a11y responsive forms dashboard ui-test interaction design-system mobile desktop art-direction typography composition palette critique fidelity product assets motion-ui platform-ui ui-deslop ui-app-screens ui-logo ui-spec".split())
 
 
 @lru_cache(maxsize=1)
@@ -39,6 +39,9 @@ def candidates(text):
                 del hits[key]
     if "preserve" in text and "visual identity" in text and not re.search(r"redesign|new identity|art direction", text):
         hits.pop("art-direction", None)
+    # Animating a 3D scene is not interface motion.
+    if "blender" in hits and hits.get("interaction") == "animation":
+        del hits["interaction"]
     if "motion-ui" in hits:
         hits.setdefault("interaction", "motion-ui")
     if "recovery" in hits:
@@ -47,7 +50,7 @@ def candidates(text):
         hits.setdefault("ui", "visible interface")
     if "forms" in hits:
         hits.setdefault("a11y", "form controls")
-    priority = ("security", "data", "ui", "recovery", "review")
+    priority = ("security", "data", "ui", "ui-app-screens", "ui-logo", "ui-spec", "recovery", "review")
     order = sorted(hits, key=lambda key: (priority.index(key) if key in priority else len(priority), key))
     return {key: hits[key] for key in order}
 

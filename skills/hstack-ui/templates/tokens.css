@@ -1,0 +1,57 @@
+/* hstack-ui starting tokens. Merge into the project's existing theme file.
+   Colors are left out on purpose: map the product's own colors to roles. */
+:root {
+  --space-0: 0;
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  --page-margin: var(--space-16);
+  --gutter: var(--space-16);
+  --columns: 4;
+  --content-max: 75rem;
+  --form-max: 40rem;
+  --measure: 65ch;
+
+  --control-height: 2.75rem;
+  --radius-small: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-overlay: 0.75rem;
+}
+
+@media (min-width: 600px) {
+  :root { --page-margin: var(--space-24); --columns: 8; }
+}
+@media (min-width: 840px) {
+  :root { --gutter: var(--space-24); --columns: 12; }
+}
+@media (min-width: 1200px) {
+  :root { --page-margin: var(--space-32); }
+}
+
+/* Tailwind v4 only. Default spacing already uses 4px steps: allow 0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24.
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 840px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;    --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;   --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;     --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;    --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;    --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;      --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.5rem;    --text-4xl--line-height: 3rem;
+  --text-5xl: 3rem;      --text-5xl--line-height: 3.5rem;
+}
+Changing breakpoints moves every existing sm:, md: and lg: rule. Check those pages again. */

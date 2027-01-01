@@ -17,16 +17,30 @@ and widths, plus full-page captures).
 Treat the site observations as examples of different decisions. Preserve an existing product's identity and follow explicit reference-matching requests. For a new product, justify choices by the audience, task, content and available assets.
 
 ## 0. Start from the product, not from a look
-Write these four lines first, from the brief. Every later choice must follow from them.
-1. **Trade and audience:** who uses it, and what they come to do (for example "developers deploying
-   apps", "parents booking swim lessons").
-2. **Three mood words**, concrete and different from each other: "precise, calm, fast", "warm,
-   editorial, trustworthy", "bold, playful, loud". Not "modern" or "clean"; every site is that.
-3. **The product's own material:** what the product actually shows or makes (a dashboard, a waveform,
-   a document, logs, a map, a photo, a receipt). That material becomes the imagery and the signature.
-4. **Two first screens.** Describe two different first screens in words, pick one,
-   and say why. The options differ in structure, not only in color.
-5. **Viewing environment.** Inspect supported themes, device sizes, language and expected conditions. Preserve existing options.
+For a new page, product or redesign. For a fix inside an established product, keep its direction and skip this.
+Write who uses the product and what they come to do. Then fill in these seven lines in the design record
+**before writing code**. Each needs a fact from the brief, not an adjective: "clean", "modern" and "premium"
+are not answers. If the user asked to approve the direction, stop after section 9.
+
+1. **Subject.** The one thing this product does that its neighbors do not, as subject, verb, object.
+2. **Material.** Five concrete things from the user's world: objects, documents, marks, units, places, words. A
+   tide app has a harbor wall, a tide table, a rope mark, minutes and moon phases. "Data" is not a thing.
+3. **Signature.** The one picture that shows the subject happening. It must carry the idea with the headline
+   covered. Real product screens and output come first. If there are none, draw the mechanism and label it an
+   illustration. Never fake live usage.
+4. **Composition.** Write three first screens that differ in structure, not in color. Name what is largest, where
+   the eye goes second, and what crosses the page edge or breaks the grid. Reject any that is headline left and
+   card right, or centered headline over a screenshot, unless its content truly needs that. Pick one; say why.
+5. **Type.** Choose a face for a reason from the material, with the license and languages it needs. A system font
+   is a fair choice for a tool; then scale, measure and position must carry the character. Marketing
+   pages may use one signature size above 48 (guides/spec).
+6. **Color.** Take the palette from the material and name the source of each color. State the background, the one
+   accent and what the accent means. Not a default: dark panels with a green or violet accent need a reason
+   other than "technical".
+7. **Rhythm.** List the sections. For each write the question it answers and its form. No two neighbors share a
+   form, and at least one section could exist only for this product.
+
+Also note the themes, device sizes and languages the product already supports. Preserve them.
 
 ## 1. Type
 
@@ -71,9 +85,25 @@ Use these historical observations for inspiration when no direction is supplied.
 | Supabase | developer, dark green | bento grid of products each with a tiny real demo, code tabs per framework, community quotes | its green, its bento layout |
 | Brimble | warm, crafted, developer | Lora serif headlines over IBM Plex Sans, engraved illustration as brand art, real logs and UI as feature proof, hairline feature grid, light grey section bands | the engraved bee, its blue CTA band |
 
-## 9. Self-check before writing DESIGN.md
-- Every choice traces back to a step 0 line (write the reason in one short clause).
-- Can a first-time user identify the main decision and see evidence for it?
-- Does the most constrained supported view preserve the action, text and recovery path?
-- Which real content, interaction or asset makes this direction specific to the product?
-- Are the choices compatible with the supplied brief, platform conventions and existing system?
+## 9. Test the plan before building
+
+- **Swap test:** put another company's name on the plan. If it still works, lines 3 and 4 are too weak.
+- **Show test:** each feature is shown by its own small picture of what happens. A row of equal cards with icon,
+  title and sentence fails. Four features may need four different sizes and forms.
+- **Claim test:** every factual sentence points to a sentence in the brief or the code. A detail that sounds likely
+  is still invented. Cut it, or write `[NEED: ...]` in the report. Diagrams make claims too.
+- **Agreement test:** read each picture without its text, then the text without its picture. They must say the same
+  thing. A sentence that says work continues beside a picture marked "Stuck" fails. So does a highlighted tile
+  whose highlight means nothing.
+- **Repeat test:** no picture appears twice. If the first screen already shows a feature, its section shows the
+  next thing about it or goes away.
+- **Icon test:** cover the label. If the icon could mean something else, use a word or a picture instead.
+
+The signature must work:
+- Its result appears where the user is looking. Reserve the space first, so nothing around it moves.
+- The first screen has one filled button. If the signature is interactive, its button is that one.
+- It reads at 390px as its own composition, not as the wide version squeezed.
+- Its still state explains the idea without a click, without motion and in a screenshot.
+
+After building, view the page at a quarter of its size and name the first thing you see. If it is not the
+signature, fix scale and contrast before details.

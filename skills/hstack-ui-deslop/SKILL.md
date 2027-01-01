@@ -2,7 +2,7 @@
 name: hstack-ui-deslop
 description: "Remove AI slop from a UI. Use /hstack-ui-deslop when building, restyling, reviewing or cleaning up pages, components, forms, tables, charts or UI copy, or when asked to deslop a screen, cut clutter, or remove generic AI-looking UI."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Remove AI slop from a UI
@@ -17,11 +17,12 @@ obsolete plumbing and zombie code behind it.
 
 ## Text
 
-- Cut any text the user can act without. Secondary explanation belongs in a tooltip, not in
-  sublabels or walls of copy on the page.
+- Cut any text the user can act without. Optional explanation may go in a tooltip. Anything needed to
+  act or to avoid harm stays visible: a tooltip does not exist on a phone.
 - One term per concept, in words customers use. Keep codebase names and jargon out of the UI.
 - State each fact once per page.
-- An input gets one label. A sublabel is for an error, nothing else.
+- An input gets one label. Add a line below it only for an error, or for a rule the user must know
+  before typing ("At least 12 characters").
 - Plain, literal copy: no slogans, cute headings, or contrast phrasing for effect.
 - Buttons name the exact action ("Create project", not "Submit").
 - No eyebrow labels, zero-padded numbering, or all-caps decoration.
@@ -71,11 +72,13 @@ obsolete plumbing and zombie code behind it.
 ## Process
 
 - For a large redesign, sketch about three structurally different options in a design tool
-  (Paper, Figma, Subframe) when one is available, and wait for a choice before coding.
+  (Paper, Figma, Subframe) when one is available. Wait for a choice when the user asked to choose;
+  otherwise pick one, say why, and continue.
 - Study reference libraries such as Mobbin for patterns before inventing one.
 - Run `node ../hstack-ui/tools/gate.mjs --url <page> --tokens .hstack/ui/tokens.json`
   before and after cleanup. Report the error count both times; never edit tokens,
   the tools, or data-gate-allow just to pass.
+- Clean every page of the app, or name the ones you left. Half-cleaned is the most visible slop.
 - Verify with rendered screens at desktop and narrow widths before claiming the cleanup worked;
   see ../hstack-ui/SKILL.md and ../hstack-ui-test/SKILL.md.
 

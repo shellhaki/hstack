@@ -62,7 +62,7 @@ page but this grader is not a security sandbox. Install Playwright Core and matc
 your test environment or set PLAYWRIGHT_CORE to the installed package directory and CHROMIUM to
 the browser executable. From the repository root use a new output path for each run.
 
-    UI_CHECK_DIR=ui-controls bash evals/check.sh
+    UI_CHECK_DIR=ui-controls bash evals/check.sh   # also checks tools/probe.js
     node evals/ui/grade.cjs path/to/index.html evals/.runs/ui-trial
 
 The output includes PNGs and checks.json. Exit 0 requires all 30 checks. Exit 1 means a failed

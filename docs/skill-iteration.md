@@ -36,3 +36,26 @@ The independent implementation was a single forward test on the earlier brief. I
 ## Next iteration
 
 Pair trials by model, tool permissions, suite revision, budget and fixture. Save the revision, date and environment with each run. Reject failed agents, inspect task losses and track cost and time alongside the existing summaries. Grade novel tasks blind where practical. Change one rule per observed failure pattern. Retain changes only after a fresh comparison supports them. Do not silently retrain the test suite on new expectations.
+
+## December 2026: dashboard trial for the UI guides
+
+`guides/app-screens` was written from one real project: a self-hosted admin dashboard rebuilt over several
+rounds with its user. Each default answers a defect seen on the rendered screen or a correction from the user.
+
+| Seen | Rule it became |
+|---|---|
+| Server internals stood above pending approvals | Overview order: problem, now, needs attention, active |
+| At 1240px the page fell back to the phone layout | Subtract the sidebar, and test the user's own width |
+| Ten devices showed twenty buttons | One menu per row when actions repeat |
+| Rows moved under the pointer during live updates | Hold while pointed at, and say how many are waiting |
+| Half the app kept its old style after the first pass | List every page as changed, unchanged or not reached |
+| An approval form was shown when it could never work | Say where the action can be done |
+| Replacing Basic auth would have broken a file upload | Trace every request that relied on the browser popup |
+| A compressed copy of the old logo would win in production | Remove hashed and compressed twins |
+
+The experimental `hstack-ui-pro` was merged at the same time: its numbers are `guides/spec`, its direction
+questions are in `guides/design-principles`, and its tools are in `tools/`. On that dashboard its probe
+reported eight false "competing buttons" on dark pages and missed white main buttons. It now compares a button with
+the surface behind it, and `tests/probe.check.cjs` covers both cases.
+
+This is experience from one project, not a measured gain. No small model has been run against these guides yet.
