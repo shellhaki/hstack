@@ -113,6 +113,13 @@ if (existsSync(designPath) && !opts.force) {
 }
 mkdirSync(opts.out, { recursive: true })
 
+const allSizes = [...new Set(tokens.type.map(t => t.size))].sort((a, b) => a - b)
+const closestSize = (target) => allSizes.reduce((a, b) =>
+  Math.abs(b - target) < Math.abs(a - target) ? b : a)
+const textVars = [
+  ['small', allSizes[0]], ['body', closestSize(14)], ['title', closestSize(32)],
+  ['display', allSizes[allSizes.length - 1]],
+].map(([name, size]) => '  --text-' + name + ': ' + size + 'px;').join('\n')
 const colorVars = (mode) => Object.entries(tokens[mode])
   .map(([k, v]) => '  --' + k + ': ' + v + ';').join('\n')
 const themeVars = Object.keys(tokens.light)
@@ -129,6 +136,7 @@ ${colorVars('light')}
   --radius-pill: ${tokens.radius.pill}px;
   --control-height: ${tokens.control.height}px;
   --control-height-touch: ${tokens.control.heightTouch}px;
+${textVars}
 }
 .dark {
 ${colorVars('dark')}

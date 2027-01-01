@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code and output</title>
+<!-- Copy this file into the project. Point the link at the derived tokens.css.
+     Replace every [NEED: ...] with real content. Never invent content to fill a slot. -->
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground);
+    font-family: var(--font-sans); font-size: 16px; line-height: 24px; }
+  h1 { font-size: var(--text-title); line-height: 1.25; font-weight: 600; margin: 0 0 16px; }
+  h2 { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0 0 12px; }
+  h3 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  a { color: var(--primary); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+  summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 14px; line-height: 20px; font-weight: 600; min-height: 44px;
+    padding: 12px 16px; border-radius: var(--radius-control); border: 1px solid var(--border);
+    background: var(--secondary); color: var(--secondary-foreground);
+    text-decoration: none; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: var(--accent); color: var(--accent-foreground); }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground);
+    border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary); color: var(--primary-foreground); opacity: 0.92; }
+  .btn-quiet { background: transparent; color: var(--foreground); }
+  .btn-danger { background: transparent; color: var(--destructive); border-color: var(--destructive); }
+  .btn:disabled { background: var(--muted); color: var(--muted-foreground);
+    border-color: var(--border); cursor: not-allowed; opacity: 1; }
+  .lede { font-size: 16px; line-height: 24px; color: var(--muted-foreground); }
+  .small { font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  pre { font-family: var(--font-mono); font-size: 14px; line-height: 20px;
+    background: var(--muted); color: var(--foreground); border: 1px solid var(--border);
+    border-radius: var(--radius-card); padding: 24px; overflow-x: auto; margin: 0; }
+  figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-card);
+    background: var(--card); color: var(--muted-foreground); padding: 48px 24px;
+    text-align: center; font-size: 14px; line-height: 20px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h2>[NEED: what the code proves]</h2>
+  <p>[NEED: one sentence before the code: what to look for in the output]</p>
+  <pre><code>[NEED: real command]
+[NEED: real output, copied from a run]</code></pre>
+  <p class="small">[NEED: source or date of this output]</p>
+</main>
+</body>
+</html>
