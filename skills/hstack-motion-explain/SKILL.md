@@ -61,7 +61,7 @@ once. Tell the user before you start it.
 
 ### 4. Voice and word times
 Put the lines in `src/script.json`. Each line is `["name", "text", pause after it in seconds]`. Names are short: `p1`,
-`s1`. For now set `sounds.json` to your own lines: `starts`, an empty `hits` list and an empty `swishes` list. Then:
+`s1`. For now give `sounds.json` an empty `hits` list and an empty `swishes` list. Then:
 ```bash
 bash scripts/voice.sh
 ```
@@ -109,9 +109,12 @@ Fill `src/sounds.json`, then run `bash scripts/sound.sh`. One effect for each bi
 | Works | `chime` |
 | The result or the end | `chord`, with `rise` on the same word if there is time before it |
 
-`starts` is the word where the drums begin: the moment the solution appears. Before it there is only a ticking clock.
-`quiet` is a list of `[line, word, line, word]` spans with no drums, for a freeze or a question. `swishes` lists the
-first line of each scene.
+`swishes` lists the first line of each scene.
+
+**No music under the voice.** Keep `under_voice` at `false`: only effects play while the voice talks, and the music
+starts when the last word has ended. So leave at least 2.4 s after the last line. Set it to `true` only if the user asks
+for music all the way. Then `starts` is the word where the drums begin, and `quiet` is a list of
+`[line, word, line, word]` spans with no drums.
 
 ### 8. Render and check
 ```bash

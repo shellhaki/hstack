@@ -25,7 +25,8 @@ these are `stage.tsx` (tools and colours) and `shapes.tsx` (drawings).
 5. **Scenes as functions of words.** Every big move starts at `say(line, word)`.
 6. **Stills before video.** About 50 single frames were drawn and looked at on sheets. They showed a "?" too small on a
    black machine, a bug nobody could see on a black screen, a scene that was off centre, and counters that jumped back.
-7. **Sound from the same word list.** So a hit can't drift from its picture.
+7. **Sound from the same word list.** So a hit can't drift from its picture. Music first played under the whole voice.
+   It was taken out: now only effects play while the voice talks, and the music starts after the last word, at 82 s.
 8. **Render, then check the file:** length, loudness, still moments, and a recogniser that listens to the voice.
    Two faults came up. The name "virtax" sounded like "verdax", fixed by writing "Vir-tax" for the voice only. A few shots
    stood still for a second, fixed by the slow camera push that is now in `<Scene>`.

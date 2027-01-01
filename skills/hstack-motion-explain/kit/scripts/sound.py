@@ -32,14 +32,16 @@ def rise(s): t = t_(s); n = rng.normal(size=len(t)); return np.diff(n, prepend=0
 def swish(): t = t_(.42); return np.convolve(rng.normal(size=len(t)), np.ones(9) / 9, "same") * np.sin(np.pi * t / .42) ** 2
 H = lambda m: 440 * 2 ** ((m - 69) / 12)
 
-# Music: 120 beats a minute, four chords. Before "starts" there is only a ticking clock, which makes tension.
+# Music: 120 beats a minute, four chords. With "under_voice" false it starts only when the last word has ended.
+# With true it plays all the time: a ticking clock up to "starts", then drums.
 # "quiet" is a list of [line, word, line, word] spans that lose their drums: a freeze, a question, a reveal.
 BEAT, OFF = 15, 7
 ROOTS = [45, 41, 48, 43]; CHORDS = [[57, 60, 64, 67], [57, 60, 65, 69], [55, 60, 64, 67], [55, 59, 62, 67]]  # Am F C G
-starts = w(*plan["music"]["starts"])
-quiet = [(w(a, b), w(c, d)) for a, b, c, d in plan["music"]["quiet"]]
+under = plan["music"]["under_voice"]; talked = max(l["end"] for l in L.values())
+starts = w(*plan["music"]["starts"]) if under else 0
+quiet = [(w(a, b), w(c, d)) for a, b, c, d in plan["music"]["quiet"]] if under else []
 K, HAT, CLAP = kick(), noise(.05, .014), noise(.16, .05) + .5 * noise(.16, .04, False)
-for beat, f in enumerate(np.arange(OFF, end - 62, BEAT)):
+for beat, f in enumerate(np.arange(OFF if under else talked + 2, end - 24, BEAT)):
     bar = beat // 4; root, chord = ROOTS[(bar // 2) % 4], CHORDS[(bar // 2) % 4]
     still = any(a <= f < b for a, b in quiet)
     if f < starts:

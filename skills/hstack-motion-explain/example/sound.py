@@ -25,7 +25,9 @@ drop, freeze, wake, win = w("s1", "one"), w("h2", "freezes"), w("h3", "wakes"), 
 build, far = L["b1"]["at"], L["g1"]["at"]
 K, HAT, CLAP = kick(), noise(.05, .014), noise(.16, .05) + .5 * noise(.16, .04, False)
 beat = 0
-for f in np.arange(OFF, end - 62, BEAT):
+# No music under the voice. It starts when the last word has ended.
+talked = max(l["end"] for l in L.values())
+for f in np.arange(talked + 2, end - 24, BEAT):
     bar = beat // 4; root, chord = ROOTS[(bar // 2) % 4], CH[(bar // 2) % 4]
     intro, cold, quiet = f < drop, freeze <= f < wake, far <= f < w("g1", "forked")
     if intro:
@@ -69,7 +71,7 @@ for i in range(49): put(fx, a3 + (last - a3) * i / 49, note(H(48 + i * .8), .09,
 put(fx, win - 48, rise(1.6), .10)
 for m in (57, 64, 69, 72, 76, 81): put(fx, win, note(H(m), 2.6, .8), .08)
 for name in ("s1", "h1", "m1", "m2", "u1", "b1", "b3", "b5", "g1", "e1"): put(fx, L[name]["at"] - 11, swish(), .22)
-for m in (53, 60, 64, 69, 72, 76): put(fx, L["e1"]["at"] + 2, note(H(m), 4.5, 1.4), .07)
+for m in (53, 60, 64, 69, 72, 76): put(fx, talked + 2, note(H(m), 4.5, 1.4), .07)
 put(fx, credits - 6, swish(), .22)
 for i in range(3): thud(credits + 15 + i * 8, .45); click(67 + i * 5, .14)(credits + 15 + i * 8)
 for m in (53, 60, 64, 69, 72, 76): put(fx, credits + 31, note(H(m), 3, 1), .07)

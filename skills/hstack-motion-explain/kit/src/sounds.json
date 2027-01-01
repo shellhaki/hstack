@@ -1,5 +1,5 @@
 {
-  "music": { "starts": ["s1", "one"], "quiet": [] },
+  "music": { "under_voice": false, "starts": ["s1", "one"], "quiet": [] },
   "hits": [
     { "line": "p1", "word": "thirty", "nth": 1, "sound": "patter", "count": 30, "every": 0.5 },
     { "line": "s1", "word": "one", "sound": "thud" },
