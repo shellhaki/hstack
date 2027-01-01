@@ -29,7 +29,7 @@ If given only /hstack, stay ready for the next task. Repeat routing for each new
    checks get silently skipped. The only alternative is a recorded waiver: name the skipped guide
    and the reason in the work notes and final report. Never claim a check from a guide you did not load.
 3. **Visible UI or interaction** → always open ../hstack-ui/SKILL.md before designing or changing it.
-   Include mobile, accessibility, copy, spacing, visual critique and small CSS fixes. Video → ../hstack-motion/SKILL.md.
+   Include mobile, accessibility, copy, spacing, visual critique and small CSS fixes. Video → ../hstack-motion/SKILL.md. A video that explains how something works → ../hstack-motion-explain/SKILL.md.
    **Input, access or secrets** → engineering/security/SKILL.md. **Shared writes, money or migrations**
    → engineering/data/SKILL.md. These take precedence over size. Check unfamiliar APIs with think/sources/SKILL.md.
 4. Recheck routes when exploration reveals a new boundary, a check fails or the user redirects.

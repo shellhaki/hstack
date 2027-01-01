@@ -1,0 +1,30 @@
+{
+  "voice": "af_heart",
+  "speed": 1.12,
+  "max_seconds": 180,
+  "speak": { "Virtax": "Vir-tax" },
+  "lines": [
+    ["p1", "Thirty students. Thirty laptops. Thirty different problems.", 0.15],
+    ["p2", "And the lesson hasn't even started.", 0.35],
+    ["s1", "So the teacher sets up just one machine.", 0.1],
+    ["s2", "Files. A database. A server, already running.", 0.25],
+    ["s3", "Then, one click, and every student gets a live copy.", 0.35],
+    ["s4", "Not a fresh install. The same running machine, at the same instant.", 0.45],
+    ["h1", "How? A container only copies files. So every copy starts again, from zero.", 0.3],
+    ["h2", "Virtax freezes the whole machine. Processor, disk, and memory.", 0.25],
+    ["h3", "So every copy wakes up in the middle of what it was doing.", 0.35],
+    ["m1", "And the copies share their memory, until one of them changes something.", 0.3],
+    ["m2", "Twenty-eight machines were promised twenty-eight gigabytes. Hard at work, they added just two.", 0.45],
+    ["u1", "Stuck? The teacher forks the student's machine, and finds the bug in the copy, while the student keeps typing.", 0.3],
+    ["u2", "Broken? Reset. A fresh machine, in under a second.", 0.45],
+    ["b1", "Here's how we built it.", 0.15],
+    ["b2", "The browser talks to our Go server, live.", 0.2],
+    ["b3", "The server needs to talk to Virtax. But Virtax had no SDK for Go.", 0.25],
+    ["b4", "So we wrote one. Machines, forks, networks, live terminals.", 0.3],
+    ["b5", "And every student gets a private network, so nobody can reach anybody else.", 0.45],
+    ["g1", "So, how far can this go? We put a game inside one machine, and forked it twenty-four ways.", 0.25],
+    ["g2", "Keep the best one. Fork it again. And again. And again.", 0.5],
+    ["g3", "One thousand, one hundred and seventy-six computers later, it won. And the game never restarted.", 0.5],
+    ["e1", "Classfork. One live computer, for the whole class.", 2.4]
+  ]
+}
