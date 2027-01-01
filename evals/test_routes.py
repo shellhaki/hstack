@@ -64,6 +64,7 @@ class Routes(unittest.TestCase):
             ("Rig a character animation in Blender", "blender"),
             ("Render a turntable of chair.blend", "blender"),
             ("Export the 3D model as a GLB", "blender"),
+            ("Make an explainer video for our product", "motion motion-explain"),
             ("Fix the page transition animation", "ui interaction"),
             ("Deslop this dashboard, too much AI slop", "ui dashboard ui-deslop"),
             ("Replace the browser password popup with a calm sign-in page", "ui forms a11y security"),

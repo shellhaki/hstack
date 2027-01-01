@@ -1,0 +1,14 @@
+{
+  "music": { "starts": ["s1", "one"], "quiet": [] },
+  "hits": [
+    { "line": "p1", "word": "thirty", "nth": 1, "sound": "patter", "count": 30, "every": 0.5 },
+    { "line": "s1", "word": "one", "sound": "thud" },
+    { "line": "s2", "word": "files", "sound": "click", "note": 72 },
+    { "line": "s2", "word": "database", "sound": "click", "note": 76 },
+    { "line": "s2", "word": "server", "sound": "click", "note": 79 },
+    { "line": "s3", "word": "click", "sound": "tick" },
+    { "line": "s3", "word": "every", "sound": "climb", "count": 5, "every": 7, "plus": -8 },
+    { "line": "e1", "word": "classfork", "sound": "chord" }
+  ],
+  "swishes": ["s1", "e1"]
+}

@@ -113,7 +113,7 @@ the user can choose. Report the files, lengths and anything to check before publ
 rights).
 
 ## Not hstack-ui
-This skill runs only when the user invokes `/hstack-motion`. A video is not an interface: the
+For a video that explains how something works, `/hstack-motion-explain` is the shorter path. This skill runs only when the user invokes `/hstack-motion`. A video is not an interface: the
 `hstack-ui` rules (no typing animations, no fake terminals) don't apply here. Typed lines and real
 commands in a terminal window are core patterns of this skill. The monospace font is for commands and
 their output only, never for headlines or captions.

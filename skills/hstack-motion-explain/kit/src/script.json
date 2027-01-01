@@ -1,0 +1,13 @@
+{
+  "voice": "af_heart",
+  "speed": 1.12,
+  "max_seconds": 120,
+  "speak": { "Virtax": "Vir-tax" },
+  "lines": [
+    ["p1", "Thirty students. Thirty laptops. Thirty different problems.", 0.35],
+    ["s1", "So the teacher sets up just one machine.", 0.1],
+    ["s2", "Files. A database. A server, already running.", 0.25],
+    ["s3", "Then, one click, and every student gets a live copy.", 0.4],
+    ["e1", "Classfork. One live computer, for the whole class.", 2.4]
+  ]
+}

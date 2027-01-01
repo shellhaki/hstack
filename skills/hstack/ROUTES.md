@@ -109,5 +109,5 @@ For additional languages follow DOMAINS.md. Use hstack-stack for unlisted runtim
 - **Say what you didn't verify.** A gap you name is cheap; a gap the reviewer finds is expensive.
 
 ## Domains
-UI work: also follow `hstack-ui`. Videos: `hstack-motion`. Research before a decision:
+UI work: also follow `hstack-ui`. Videos: `hstack-motion`, or `hstack-motion-explain` to explain how something works. Research before a decision:
 `hstack-research`.
