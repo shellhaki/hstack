@@ -1,0 +1,144 @@
+{
+  "name": "carbon",
+  "useFor": "dense tables and admin screens",
+  "source": {
+    "package": "@carbon/themes + @carbon/layout + @carbon/type",
+    "version": "11.88.0 / 11.65.0 / 11.73.0",
+    "files": [
+      "@carbon/themes es/index.js (white and g100 themes)",
+      "@carbon/themes scss/generated/_button-tokens.scss",
+      "@carbon/layout es/index.js (spacing, container, borderRadius)",
+      "@carbon/type es/index.js (type styles, fontFamilies)"
+    ]
+  },
+  "license": "Apache-2.0",
+  "fontSans": "'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif",
+  "fontMono": "'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace",
+  "type": [
+    {
+      "role": "caption",
+      "size": 12,
+      "line": 16,
+      "weight": 400
+    },
+    {
+      "role": "body",
+      "size": 14,
+      "line": 18,
+      "weight": 400
+    },
+    {
+      "role": "body-large",
+      "size": 16,
+      "line": 24,
+      "weight": 400
+    },
+    {
+      "role": "heading-small",
+      "size": 14,
+      "line": 20,
+      "weight": 600
+    },
+    {
+      "role": "heading",
+      "size": 16,
+      "line": 24,
+      "weight": 600
+    },
+    {
+      "role": "heading-medium",
+      "size": 20,
+      "line": 28,
+      "weight": 400
+    },
+    {
+      "role": "heading-large",
+      "size": 28,
+      "line": 36,
+      "weight": 400
+    },
+    {
+      "role": "title",
+      "size": 32,
+      "line": 40,
+      "weight": 400
+    },
+    {
+      "role": "display",
+      "size": 42,
+      "line": 50,
+      "weight": 300
+    }
+  ],
+  "weights": [
+    300,
+    400,
+    600
+  ],
+  "spacing": [
+    2,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64,
+    80,
+    96,
+    160
+  ],
+  "radius": {
+    "small": 2,
+    "control": 0,
+    "card": 0,
+    "overlay": 0,
+    "pill": 999
+  },
+  "control": {
+    "height": 40,
+    "heightTouch": 48
+  },
+  "light": {
+    "background": "#ffffff",
+    "foreground": "#161616",
+    "card": "#f4f4f4",
+    "card-foreground": "#161616",
+    "popover": "#ffffff",
+    "popover-foreground": "#161616",
+    "primary": "#0f62fe",
+    "primary-foreground": "#ffffff",
+    "secondary": "#393939",
+    "secondary-foreground": "#ffffff",
+    "muted": "#f4f4f4",
+    "muted-foreground": "#525252",
+    "accent": "#e8e8e8",
+    "accent-foreground": "#161616",
+    "destructive": "#da1e28",
+    "border": "#c6c6c6",
+    "input": "#8d8d8d",
+    "ring": "#0f62fe"
+  },
+  "dark": {
+    "background": "#161616",
+    "foreground": "#f4f4f4",
+    "card": "#262626",
+    "card-foreground": "#f4f4f4",
+    "popover": "#393939",
+    "popover-foreground": "#f4f4f4",
+    "primary": "#0f62fe",
+    "primary-foreground": "#ffffff",
+    "secondary": "#6f6f6f",
+    "secondary-foreground": "#ffffff",
+    "muted": "#262626",
+    "muted-foreground": "#c6c6c6",
+    "accent": "#333333",
+    "accent-foreground": "#f4f4f4",
+    "destructive": "#fa4d56",
+    "border": "#525252",
+    "input": "#6f6f6f",
+    "ring": "#ffffff"
+  }
+}

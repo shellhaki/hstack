@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop fixture</title>
+<style>
+  body { margin: 0; background: #0a0a12; color: #f0f0f5; font-family: Arial, sans-serif; }
+  nav { font-family: monospace; padding: 16px 24px; }
+  nav a { color: #f0f0f5; padding: 12px; }
+  .hero { background: radial-gradient(circle at 50% 0%, #5b21b6, #0a0a12 70%); padding: 48px 24px; text-align: center; }
+  .badge { display: inline-block; text-transform: uppercase; font-size: 12px; letter-spacing: 2px;
+    background: #2a1a4a; color: #d8b4fe; padding: 8px 12px; border-radius: 999px; }
+  h1 { font-size: 40px; font-weight: 800; line-height: 48px; margin: 16px 0; }
+  .grad { background: linear-gradient(90deg, #a855f7, #ec4899);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cta { display: inline-block; font-size: 16px; font-weight: 600; color: #ffffff;
+    background: linear-gradient(90deg, #7c3aed, #db2777); padding: 16px 32px;
+    border-radius: 999px; box-shadow: 0 0 48px #a855f7; text-decoration: none; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    background: #22c55e; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  .num { font-size: 14px; color: #a855f7; }
+  .stats { display: flex; gap: 24px; justify-content: center; padding: 24px; }
+  .stat strong { font-size: 32px; display: block; }
+  .stat p { font-size: 14px; color: #c9c9d4; }
+  .cards { display: flex; gap: 24px; padding: 24px; flex-wrap: wrap; }
+  .card { background: #101018; border-left: 4px solid #a855f7; border-radius: 24px;
+    padding: 24px; flex: 1 1 200px; }
+  .card h3 { font-size: 20px; margin: 8px 0; }
+  .card p { font-size: 14px; color: #55556a; }
+</style>
+</head>
+<body>
+<nav><a href="#">Home</a><a href="#">Docs</a></nav>
+<section class="hero">
+  <span class="badge">✨ New AI features</span>
+  <h1>Build <span class="grad">faster</span> than ever</h1>
+  <p><span class="dot"></span> Live now for everyone</p>
+  <a class="cta btn" href="#">Get started</a>
+</section>
+<p class="num">01</p>
+<div class="stats">
+  <div class="stat"><strong>10k+</strong><p>happy users</p></div>
+  <div class="stat"><strong>99.9%</strong><p>uptime promised</p></div>
+  <div class="stat"><strong>24/7</strong><p>support always</p></div>
+</div>
+<section class="cards">
+  <article class="card"><div>🚀</div><h3>Fast</h3><p>Blazing speed for every workflow you can imagine today.</p></article>
+  <article class="card"><div>🔒</div><h3>Secure</h3><p>Enterprise grade security for teams of every size.</p></article>
+  <article class="card"><div>📈</div><h3>Scalable</h3><p>Grows with your company from seed to public listing.</p></article>
+</section>
+</body>
+</html>

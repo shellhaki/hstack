@@ -15,7 +15,7 @@ viewport, element, observed impact, specific repair and retest. In a review-only
 
 1. **System:** colors, fonts, sizes, radii and borders all come from the project's tokens or design record.
    No stray values. Pages match each other: same title place, same row, same main button.
-2. **Layout:** equal edges, one content width, consistent section rhythm, alignment on a shared grid.
+2. **Layout:** equal edges, one content width per section type, consistent section rhythm, alignment on a shared grid.
 3. **Hierarchy:** one obvious primary action per view; headings read in a clear order.
 4. **Phone (390px):** no horizontal scroll, nothing clipped, tap targets at least 44px, text not tiny.
    In mouse-first desktop tools 32px controls are fine, and 24 by 24 is the floor.

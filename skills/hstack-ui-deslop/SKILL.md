@@ -75,6 +75,9 @@ obsolete plumbing and zombie code behind it.
   (Paper, Figma, Subframe) when one is available. Wait for a choice when the user asked to choose;
   otherwise pick one, say why, and continue.
 - Study reference libraries such as Mobbin for patterns before inventing one.
+- Run `node ../hstack-ui/tools/gate.mjs --url <page> --tokens .hstack/ui/tokens.json`
+  before and after cleanup. Report the error count both times; never edit tokens,
+  the tools, or data-gate-allow just to pass.
 - Clean every page of the app, or name the ones you left. Half-cleaned is the most visible slop.
 - Verify with rendered screens at desktop and narrow widths before claiming the cleanup worked;
   see ../hstack-ui/SKILL.md and ../hstack-ui-test/SKILL.md.
